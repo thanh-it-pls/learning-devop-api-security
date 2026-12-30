@@ -1,0 +1,33 @@
+{
+  "file": "03-bao-mat-api/05-checklist.md",
+  "concepts": [
+    {
+      "id": "bola",
+      "name": "BOLA",
+      "desc": "Kiểm thử bằng hai người dùng.",
+      "quote": "Có test: người dùng B không đụng được dữ liệu của A",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "secret",
+      "name": "Quản lý secret",
+      "desc": "Không để trong repo, image, bundle.",
+      "quote": "Không có secret trong repo, image, bundle frontend",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "secret",
+      "relation": "không được nằm trong",
+      "target": "image"
+    },
+    {
+      "source": "sec",
+      "relation": "kiểm soát từng",
+      "target": "action"
+    }
+  ]
+}

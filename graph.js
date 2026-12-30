@@ -1,0 +1,1204 @@
+window.GRAPH = {
+  "nodes": [
+    {
+      "id": "sd",
+      "name": "System Design",
+      "desc": "Chọn đánh đổi phù hợp với yêu cầu.",
+      "quote": "Thiết kế hệ thống là chọn đánh đổi phù hợp với yêu cầu.",
+      "file": "02-system-design/01-quy-trinh-thiet-ke.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "sec",
+      "name": "Bảo mật API",
+      "desc": "Bộ tài liệu về lỗ hổng, xác thực, phòng thủ và Next.js.",
+      "quote": "Tài liệu DevOps, System Design, Bảo mật API",
+      "file": "README.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "desc": "Cùng một nhóm lo từ lúc viết code đến lúc phần mềm chạy ổn định.",
+      "quote": "DevOps là cách làm việc trong đó cùng một nhóm chịu trách nhiệm từ lúc viết code đến lúc phần mềm chạy ổn định cho người dùng.",
+      "file": "01-devops/01-tong-quan.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ci",
+      "name": "Continuous Integration",
+      "desc": "Mỗi lần gộp code đều được build và test tự động.",
+      "quote": "Gộp code thường xuyên; mỗi lần gộp đều được build và test tự động",
+      "file": "01-devops/01-tong-quan.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cd",
+      "name": "Continuous Delivery",
+      "desc": "Bản build luôn sẵn sàng để đưa lên production.",
+      "quote": "Bản build luôn sẵn sàng để deploy, con người bấm nút",
+      "file": "01-devops/01-tong-quan.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "artifact",
+      "name": "Artifact",
+      "desc": "Kết quả build, tạo một lần và dùng cho mọi môi trường.",
+      "quote": "build một lần rồi dùng cho mọi môi trường",
+      "file": "01-devops/01-tong-quan.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "dora",
+      "name": "DORA metrics",
+      "desc": "Năm chỉ số đo hiệu quả đưa phần mềm ra production.",
+      "quote": "DORA hiện dùng năm chỉ số, không còn là \"four keys\".",
+      "file": "01-devops/01-tong-quan.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "stateless",
+      "name": "Tiến trình không trạng thái",
+      "desc": "Dữ liệu nằm ngoài tiến trình để restart và chạy nhiều bản được.",
+      "quote": "Lưu trong RAM thì mất khi restart và sai khi chạy nhiều bản.",
+      "file": "01-devops/01-tong-quan.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "sigterm",
+      "name": "Tắt êm",
+      "desc": "Nhận SIGTERM, xử lý nốt request rồi mới thoát.",
+      "quote": "Nhận SIGTERM thì xử lý nốt request đang dở rồi mới thoát.",
+      "file": "01-devops/01-tong-quan.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "trunk",
+      "name": "Trunk-based",
+      "desc": "Nhánh sống ngắn, gộp vào main liên tục.",
+      "quote": "Trunk-based: nhánh sống ngắn (dưới 1–2 ngày), gộp vào main liên tục",
+      "file": "01-devops/02-ci-cd.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pinsha",
+      "name": "Ghim action theo SHA",
+      "desc": "Tránh việc tag bị trỏ sang mã độc.",
+      "quote": "Tag như @v7 có thể bị trỏ sang commit khác.",
+      "file": "01-devops/02-ci-cd.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "oidc",
+      "name": "OIDC cho CI",
+      "desc": "CI vào cloud mà không lưu khóa dài hạn.",
+      "quote": "thay vì lưu access key dài hạn trong GitHub Secrets.",
+      "file": "01-devops/02-ci-cd.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "rolling",
+      "name": "Rolling deploy",
+      "desc": "Thay dần từng bản sao của ứng dụng.",
+      "quote": "Thay dần từng bản sao",
+      "file": "01-devops/02-ci-cd.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "canary",
+      "name": "Canary",
+      "desc": "Tăng traffic từng bước và theo dõi chỉ số.",
+      "quote": "1% → 10% → 100%, theo dõi chỉ số mỗi bước",
+      "file": "01-devops/02-ci-cd.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "flag",
+      "name": "Feature flag",
+      "desc": "Bật tắt tính năng mà không cần deploy lại.",
+      "quote": "Tính năng lỗi thì tắt flag, không cần deploy lại.",
+      "file": "01-devops/02-ci-cd.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "expand",
+      "name": "Expand rồi contract",
+      "desc": "Đổi schema từng bước để code cũ và mới chạy cùng lúc.",
+      "quote": "Khi rolling deploy, code cũ và code mới chạy cùng lúc trên cùng DB.",
+      "file": "01-devops/02-ci-cd.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "image",
+      "name": "Docker image",
+      "desc": "Gói chỉ đọc chứa code, runtime và thư viện.",
+      "quote": "gói chỉ đọc gồm code, runtime, thư viện.",
+      "file": "01-devops/03-docker.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "container",
+      "name": "Container",
+      "desc": "Tiến trình cô lập chạy từ image.",
+      "quote": "một tiến trình chạy từ image, được cô lập.",
+      "file": "01-devops/03-docker.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "multistage",
+      "name": "Build nhiều stage",
+      "desc": "Giữ công cụ build ngoài image cuối.",
+      "quote": "công cụ build không lọt vào image cuối.",
+      "file": "01-devops/03-docker.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "standalone",
+      "name": "Next.js standalone",
+      "desc": "Chỉ gom các file cần để chạy.",
+      "quote": "Bật standalone để Next.js chỉ gom các file cần chạy",
+      "file": "01-devops/03-docker.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "iac",
+      "name": "Infrastructure as Code",
+      "desc": "Hạ tầng khai báo bằng code, review qua PR.",
+      "quote": "Khai báo hạ tầng bằng code, lưu trong Git, review qua PR.",
+      "file": "01-devops/04-ha-tang-va-kubernetes.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "k8s",
+      "name": "Kubernetes",
+      "desc": "Hợp khi có nhiều dịch vụ, cần co giãn và có người vận hành.",
+      "quote": "Dấu hiệu nên cân nhắc Kubernetes",
+      "file": "01-devops/04-ha-tang-va-kubernetes.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pod",
+      "name": "Pod",
+      "desc": "Đơn vị chạy nhỏ nhất trong Kubernetes.",
+      "quote": "Đơn vị chạy nhỏ nhất, gồm một hoặc vài container",
+      "file": "01-devops/04-ha-tang-va-kubernetes.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "gateway",
+      "name": "Gateway API",
+      "desc": "Cách đưa traffic vào cluster cho hệ thống mới.",
+      "quote": "Hệ thống mới nên dùng Gateway API",
+      "file": "01-devops/04-ha-tang-va-kubernetes.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "readiness",
+      "name": "Readiness probe",
+      "desc": "Thất bại thì Pod ngừng nhận traffic mới.",
+      "quote": "Pod bị rút khỏi Service, không nhận traffic mới. Không restart.",
+      "file": "01-devops/04-ha-tang-va-kubernetes.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "liveness",
+      "name": "Liveness probe",
+      "desc": "Thất bại thì container bị restart.",
+      "quote": "Liveness chỉ nên kiểm tra chính tiến trình đó.",
+      "file": "01-devops/04-ha-tang-va-kubernetes.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "gitops",
+      "name": "GitOps",
+      "desc": "Trạng thái mong muốn của cluster nằm trong Git.",
+      "quote": "Trạng thái mong muốn của cluster nằm trong Git.",
+      "file": "01-devops/04-ha-tang-va-kubernetes.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "metrics",
+      "name": "Metrics",
+      "desc": "Cho biết có vấn đề không và mức độ nào.",
+      "quote": "Có vấn đề không, mức độ nào?",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "traces",
+      "name": "Traces",
+      "desc": "Cho biết chậm hoặc lỗi ở đâu.",
+      "quote": "Chậm hoặc lỗi ở đâu?",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "logs",
+      "name": "Log có cấu trúc",
+      "desc": "JSON ra stdout, có requestId xuyên suốt.",
+      "quote": "Ghi JSON ra stdout, có requestId xuyên suốt các dịch vụ.",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "golden",
+      "name": "Four golden signals",
+      "desc": "Latency, traffic, errors, saturation.",
+      "quote": "latency, traffic, errors, saturation (mức độ đầy của tài nguyên).",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "slo",
+      "name": "SLO",
+      "desc": "Mục tiêu nội bộ cho độ tin cậy.",
+      "quote": "mục tiêu nội bộ. Ví dụ: 99,9% trong 30 ngày.",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "budget",
+      "name": "Error budget",
+      "desc": "Phần được phép hỏng.",
+      "quote": "phần được phép hỏng, bằng 100% trừ SLO.",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "postmortem",
+      "name": "Postmortem",
+      "desc": "Phân tích sự cố, không đổ lỗi cá nhân.",
+      "quote": "Mẫu postmortem (không đổ lỗi cá nhân)",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "backup",
+      "name": "Backup",
+      "desc": "Phải khôi phục thử mới tin được.",
+      "quote": "Backup chưa từng khôi phục thử thì chưa thể tin là dùng được.",
+      "file": "01-devops/05-giam-sat-va-su-co.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "slsa",
+      "name": "SBOM và SLSA",
+      "desc": "Ký image và ghi nguồn gốc build khi quy mô lớn.",
+      "quote": "SBOM, ký image, nguồn gốc build theo SLSA",
+      "file": "01-devops/06-checklist.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "req",
+      "name": "Yêu cầu phi chức năng",
+      "desc": "Quy mô, độ trễ, uptime, mức chấp nhận mất dữ liệu, ngân sách.",
+      "quote": "bao nhiêu người dùng, độ trễ chấp nhận được, uptime",
+      "file": "02-system-design/01-quy-trinh-thiet-ke.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "estimate",
+      "name": "Ước lượng",
+      "desc": "Biết hệ thống ở cỡ nào trước khi chọn kiến trúc.",
+      "quote": "Mục đích là biết hệ thống ở cỡ nào, sai số vài lần cũng không sao.",
+      "file": "02-system-design/01-quy-trinh-thiet-ke.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "adr",
+      "name": "ADR",
+      "desc": "Mỗi quyết định kiến trúc ghi trong một file ngắn.",
+      "quote": "mỗi quyết định một file ngắn",
+      "file": "02-system-design/01-quy-trinh-thiet-ke.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "monolith",
+      "name": "Modular monolith",
+      "desc": "Chia module rõ ràng trong một ứng dụng.",
+      "quote": "Hãy chia module rõ ràng trong một ứng dụng.",
+      "file": "02-system-design/01-quy-trinh-thiet-ke.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "micro",
+      "name": "Microservices",
+      "desc": "Nhiều dịch vụ deploy độc lập.",
+      "quote": "Nhiều nhóm cần deploy độc lập",
+      "file": "02-system-design/01-quy-trinh-thiet-ke.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "horizontal",
+      "name": "Mở rộng ngang",
+      "desc": "Thêm máy thay vì tăng cỡ máy.",
+      "quote": "Cần app không giữ trạng thái và có load balancer.",
+      "file": "02-system-design/02-mo-rong-va-cache.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "lb",
+      "name": "Load balancer",
+      "desc": "Phân phối request và loại máy hỏng.",
+      "quote": "Cần health check để loại máy hỏng.",
+      "file": "02-system-design/02-mo-rong-va-cache.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cdn",
+      "name": "CDN và header cache",
+      "desc": "Cache gần người dùng, nhanh nhưng khó xóa.",
+      "quote": "Càng gần người dùng càng nhanh, nhưng càng khó xóa.",
+      "file": "02-system-design/02-mo-rong-va-cache.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cacheaside",
+      "name": "Cache-aside",
+      "desc": "Đọc cache trước, không có thì đọc DB rồi ghi cache.",
+      "quote": "App đọc cache, không có thì đọc DB rồi ghi cache",
+      "file": "02-system-design/02-mo-rong-va-cache.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "stampede",
+      "name": "Cache stampede",
+      "desc": "Key nóng hết hạn làm request dồn vào DB.",
+      "quote": "Key nóng hết hạn, hàng nghìn request cùng vào DB",
+      "file": "02-system-design/02-mo-rong-va-cache.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "desc": "Lựa chọn mặc định cho database.",
+      "quote": "Chỉ thêm loại khác khi đo được nhu cầu cụ thể.",
+      "file": "02-system-design/03-du-lieu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "index",
+      "name": "Index",
+      "desc": "Đọc nhanh hơn, ghi chậm hơn.",
+      "quote": "Index giúp đọc nhanh, đổi lại ghi chậm hơn và tốn chỗ.",
+      "file": "02-system-design/03-du-lieu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cursor",
+      "name": "Phân trang bằng cursor",
+      "desc": "Tốc độ đều ở mọi trang, nhưng không nhảy trang được.",
+      "quote": "Đổi lại, không nhảy thẳng tới trang 57 được.",
+      "file": "02-system-design/03-du-lieu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "isolation",
+      "name": "Mức cô lập giao dịch",
+      "desc": "Phần của ACID hay gây lỗi khi chạy song song.",
+      "quote": "Phần hay gây lỗi là Isolation",
+      "file": "02-system-design/03-du-lieu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "replication",
+      "name": "Replication",
+      "desc": "Ghi vào bản chính, đọc từ bản sao.",
+      "quote": "ghi vào bản chính, đọc từ bản sao.",
+      "file": "02-system-design/03-du-lieu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "sharding",
+      "name": "Sharding",
+      "desc": "Chia dữ liệu theo khóa sang nhiều máy.",
+      "quote": "Chia dữ liệu theo khóa sang nhiều máy khi một máy không còn đủ",
+      "file": "02-system-design/03-du-lieu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cap",
+      "name": "CAP và PACELC",
+      "desc": "Chọn nhất quán hay sẵn sàng khi mạng bị chia cắt.",
+      "quote": "Quyết định theo từng tính năng, không phải cho cả hệ thống",
+      "file": "02-system-design/03-du-lieu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "retry",
+      "name": "Timeout và retry",
+      "desc": "Chỉ retry lỗi tạm thời, có giới hạn số lần.",
+      "quote": "để các client không cùng thử lại một lúc.",
+      "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "idem",
+      "name": "Idempotency",
+      "desc": "Gọi một hay nhiều lần đều cho cùng kết quả.",
+      "quote": "Gọi một lần hay nhiều lần đều cho cùng kết quả.",
+      "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "breaker",
+      "name": "Circuit breaker",
+      "desc": "Ngừng gọi dịch vụ đang hỏng một lúc.",
+      "quote": "Dịch vụ kia đang hỏng thì ngừng gọi một lúc, báo lỗi ngay",
+      "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "queue",
+      "name": "Hàng đợi",
+      "desc": "Đưa việc chậm ra khỏi request.",
+      "quote": "Đưa việc chậm hoặc không cần trả lời ngay ra khỏi request",
+      "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "dlq",
+      "name": "Dead-letter queue",
+      "desc": "Nơi giữ message lỗi nhiều lần.",
+      "quote": "cho message lỗi nhiều lần, và cảnh báo khi nó có message.",
+      "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "outbox",
+      "name": "Transactional outbox",
+      "desc": "Ghi dữ liệu và message trong cùng giao dịch.",
+      "quote": "Một tiến trình khác đọc outbox rồi gửi đi.",
+      "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "saga",
+      "name": "Saga",
+      "desc": "Giao dịch qua nhiều dịch vụ, mỗi bước có thao tác bù.",
+      "quote": "chia thành các bước, mỗi bước có thao tác bù.",
+      "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "shortlink",
+      "name": "Bài tập: rút gọn link",
+      "desc": "Trọng tâm là luồng đọc và cache.",
+      "quote": "Một DB là đủ; trọng tâm là cache.",
+      "file": "02-system-design/05-bai-tap-mau.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "optimistic",
+      "name": "Optimistic locking",
+      "desc": "Dùng cột version khi hai người cùng sửa.",
+      "quote": "Không có dòng nào đổi thì trả 409 và cho người dùng xem bản mới.",
+      "file": "02-system-design/05-bai-tap-mau.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "notify",
+      "name": "Bài tập: gửi thông báo",
+      "desc": "Mỗi kênh một hàng đợi riêng.",
+      "quote": "Mỗi kênh một hàng đợi riêng, để SMS nghẽn không kéo chậm email.",
+      "file": "02-system-design/05-bai-tap-mau.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "owasp",
+      "name": "OWASP API Top 10",
+      "desc": "Danh sách rủi ro dành riêng cho API, bản 2023.",
+      "quote": "ba trong năm mục đầu là lỗi phân quyền.",
+      "file": "03-bao-mat-api/01-owasp-api-top-10.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "bola",
+      "name": "BOLA",
+      "desc": "Đổi ID là xem được dữ liệu người khác.",
+      "quote": "Đổi ID trong URL là xem được dữ liệu người khác.",
+      "file": "03-bao-mat-api/01-owasp-api-top-10.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "massassign",
+      "name": "Mass assignment",
+      "desc": "Client gửi thêm trường và server lưu luôn.",
+      "quote": "client gửi thêm \"role\": \"admin\" và server lưu luôn.",
+      "file": "03-bao-mat-api/01-owasp-api-top-10.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ssrf",
+      "name": "SSRF",
+      "desc": "Server bị lừa gọi vào mạng nội bộ.",
+      "quote": "Server tải URL do người dùng đưa, kẻ tấn công trỏ vào mạng nội bộ",
+      "file": "03-bao-mat-api/01-owasp-api-top-10.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "authn",
+      "name": "Xác thực",
+      "desc": "Bạn là ai? Thất bại trả 401.",
+      "quote": "bạn là ai? Thất bại trả 401.",
+      "file": "03-bao-mat-api/02-xac-thuc-va-phan-quyen.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "authz",
+      "name": "Phân quyền",
+      "desc": "Bạn được làm gì? Mặc định từ chối.",
+      "quote": "Kiểm tra ở server, mỗi request, gần dữ liệu nhất.",
+      "file": "03-bao-mat-api/02-xac-thuc-va-phan-quyen.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "argon",
+      "name": "Argon2id",
+      "desc": "Thuật toán băm mật khẩu được khuyến nghị.",
+      "quote": "(tối thiểu 19 MiB bộ nhớ, 2 vòng, song song 1).",
+      "file": "03-bao-mat-api/02-xac-thuc-va-phan-quyen.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "session",
+      "name": "Session cookie",
+      "desc": "Phù hợp cho web app của chính bạn.",
+      "quote": "Đăng xuất phải xóa session ở server, không chỉ xóa cookie.",
+      "file": "03-bao-mat-api/02-xac-thuc-va-phan-quyen.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "jwt",
+      "name": "JWT",
+      "desc": "Token có chữ ký, ai cầm cũng đọc được.",
+      "quote": "JWT là token có chữ ký, không mã hóa: ai cầm cũng đọc được nội dung.",
+      "file": "03-bao-mat-api/02-xac-thuc-va-phan-quyen.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pkce",
+      "name": "OAuth + PKCE",
+      "desc": "Luồng ủy quyền nên dùng, thay implicit grant.",
+      "quote": "Dùng authorization code + PKCE với S256.",
+      "file": "03-bao-mat-api/02-xac-thuc-va-phan-quyen.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "validate",
+      "name": "Kiểm tra đầu vào",
+      "desc": "Kiểm tra ở server, từ chối trường lạ.",
+      "quote": "Liệt kê cái được phép thay vì chặn cái xấu.",
+      "file": "03-bao-mat-api/03-phong-thu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "injection",
+      "name": "Chống injection",
+      "desc": "Truy vấn dùng tham số, không ghép chuỗi.",
+      "quote": "không ghép chuỗi vào lệnh shell",
+      "file": "03-bao-mat-api/03-phong-thu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ratelimit",
+      "name": "Rate limiting",
+      "desc": "Giới hạn theo tài khoản và theo IP.",
+      "quote": "Đăng nhập cần giới hạn chặt hơn, theo cả hai.",
+      "file": "03-bao-mat-api/03-phong-thu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cors",
+      "name": "CORS",
+      "desc": "Nới lỏng same-origin, không phải lớp bảo vệ API.",
+      "quote": "Nó không phải lớp bảo vệ API",
+      "file": "03-bao-mat-api/03-phong-thu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "csrf",
+      "name": "CSRF",
+      "desc": "Lợi dụng việc trình duyệt tự gửi cookie.",
+      "quote": "Xảy ra khi trình duyệt tự gửi cookie.",
+      "file": "03-bao-mat-api/03-phong-thu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "secret",
+      "name": "Quản lý secret",
+      "desc": "Lộ thì thu hồi và thay khóa ngay.",
+      "quote": "Xóa khỏi lịch sử Git là chưa đủ, hãy coi như đã lộ.",
+      "file": "03-bao-mat-api/03-phong-thu.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "action",
+      "name": "Server Action",
+      "desc": "Là API công khai, phải kiểm tra quyền bên trong.",
+      "quote": "Người khác có thể gọi trực tiếp, không cần qua giao diện.",
+      "file": "03-bao-mat-api/04-nextjs.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "dal",
+      "name": "Data Access Layer",
+      "desc": "Một module server kiểm tra quyền và trả dữ liệu tối thiểu.",
+      "quote": "Module này kiểm tra quyền và chỉ trả các trường cần thiết.",
+      "file": "03-bao-mat-api/04-nextjs.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "proxy",
+      "name": "Next.js Proxy",
+      "desc": "Dùng để chuyển hướng sớm, không phải lớp phân quyền duy nhất.",
+      "quote": "Từ Next.js 16, middleware đổi tên thành proxy.",
+      "file": "03-bao-mat-api/04-nextjs.md",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "links": [
+    {
+      "source": "devops",
+      "target": "ci",
+      "relation": "dùng"
+    },
+    {
+      "source": "ci",
+      "target": "cd",
+      "relation": "mở đường cho"
+    },
+    {
+      "source": "ci",
+      "target": "artifact",
+      "relation": "tạo ra"
+    },
+    {
+      "source": "dora",
+      "target": "devops",
+      "relation": "đo hiệu quả của"
+    },
+    {
+      "source": "stateless",
+      "target": "devops",
+      "relation": "là nguyên tắc nền của"
+    },
+    {
+      "source": "sigterm",
+      "target": "devops",
+      "relation": "là nguyên tắc nền của"
+    },
+    {
+      "source": "trunk",
+      "target": "flag",
+      "relation": "cần"
+    },
+    {
+      "source": "trunk",
+      "target": "ci",
+      "relation": "là cách chia nhánh cho"
+    },
+    {
+      "source": "pinsha",
+      "target": "ci",
+      "relation": "bảo vệ"
+    },
+    {
+      "source": "oidc",
+      "target": "ci",
+      "relation": "bảo vệ"
+    },
+    {
+      "source": "cd",
+      "target": "rolling",
+      "relation": "triển khai bằng"
+    },
+    {
+      "source": "cd",
+      "target": "canary",
+      "relation": "triển khai bằng"
+    },
+    {
+      "source": "rolling",
+      "target": "expand",
+      "relation": "đòi hỏi"
+    },
+    {
+      "source": "image",
+      "target": "artifact",
+      "relation": "là một loại"
+    },
+    {
+      "source": "container",
+      "target": "image",
+      "relation": "chạy từ"
+    },
+    {
+      "source": "multistage",
+      "target": "image",
+      "relation": "làm gọn"
+    },
+    {
+      "source": "standalone",
+      "target": "image",
+      "relation": "làm gọn"
+    },
+    {
+      "source": "container",
+      "target": "sigterm",
+      "relation": "cần"
+    },
+    {
+      "source": "devops",
+      "target": "iac",
+      "relation": "dùng"
+    },
+    {
+      "source": "k8s",
+      "target": "pod",
+      "relation": "quản lý"
+    },
+    {
+      "source": "pod",
+      "target": "container",
+      "relation": "chứa"
+    },
+    {
+      "source": "gateway",
+      "target": "k8s",
+      "relation": "đưa traffic vào"
+    },
+    {
+      "source": "readiness",
+      "target": "pod",
+      "relation": "kiểm tra"
+    },
+    {
+      "source": "liveness",
+      "target": "pod",
+      "relation": "kiểm tra"
+    },
+    {
+      "source": "gitops",
+      "target": "k8s",
+      "relation": "đồng bộ"
+    },
+    {
+      "source": "k8s",
+      "target": "stateless",
+      "relation": "đòi hỏi app"
+    },
+    {
+      "source": "devops",
+      "target": "metrics",
+      "relation": "cần"
+    },
+    {
+      "source": "metrics",
+      "target": "traces",
+      "relation": "đi cùng"
+    },
+    {
+      "source": "traces",
+      "target": "logs",
+      "relation": "đi cùng"
+    },
+    {
+      "source": "golden",
+      "target": "metrics",
+      "relation": "là nhóm"
+    },
+    {
+      "source": "slo",
+      "target": "budget",
+      "relation": "xác định"
+    },
+    {
+      "source": "metrics",
+      "target": "slo",
+      "relation": "dùng để đo"
+    },
+    {
+      "source": "postmortem",
+      "target": "devops",
+      "relation": "là một bước xử lý sự cố của"
+    },
+    {
+      "source": "slsa",
+      "target": "artifact",
+      "relation": "bảo vệ"
+    },
+    {
+      "source": "devops",
+      "target": "backup",
+      "relation": "yêu cầu"
+    },
+    {
+      "source": "sd",
+      "target": "req",
+      "relation": "bắt đầu từ"
+    },
+    {
+      "source": "req",
+      "target": "estimate",
+      "relation": "dẫn tới"
+    },
+    {
+      "source": "sd",
+      "target": "adr",
+      "relation": "ghi lại bằng"
+    },
+    {
+      "source": "sd",
+      "target": "monolith",
+      "relation": "nên bắt đầu bằng"
+    },
+    {
+      "source": "monolith",
+      "target": "micro",
+      "relation": "tách ra khi cần thành"
+    },
+    {
+      "source": "micro",
+      "target": "traces",
+      "relation": "cần"
+    },
+    {
+      "source": "sd",
+      "target": "horizontal",
+      "relation": "mở rộng bằng"
+    },
+    {
+      "source": "horizontal",
+      "target": "lb",
+      "relation": "cần"
+    },
+    {
+      "source": "horizontal",
+      "target": "stateless",
+      "relation": "cần"
+    },
+    {
+      "source": "sd",
+      "target": "cacheaside",
+      "relation": "giảm tải bằng"
+    },
+    {
+      "source": "cdn",
+      "target": "cacheaside",
+      "relation": "là tầng ngoài của"
+    },
+    {
+      "source": "stampede",
+      "target": "cacheaside",
+      "relation": "là lỗi của"
+    },
+    {
+      "source": "sd",
+      "target": "postgres",
+      "relation": "lưu dữ liệu bằng"
+    },
+    {
+      "source": "index",
+      "target": "postgres",
+      "relation": "tăng tốc đọc cho"
+    },
+    {
+      "source": "cursor",
+      "target": "index",
+      "relation": "cần"
+    },
+    {
+      "source": "isolation",
+      "target": "postgres",
+      "relation": "là tính chất giao dịch của"
+    },
+    {
+      "source": "replication",
+      "target": "postgres",
+      "relation": "mở rộng đọc cho"
+    },
+    {
+      "source": "sharding",
+      "target": "replication",
+      "relation": "là bước sau"
+    },
+    {
+      "source": "cap",
+      "target": "replication",
+      "relation": "giải thích đánh đổi của"
+    },
+    {
+      "source": "sd",
+      "target": "retry",
+      "relation": "chịu lỗi bằng"
+    },
+    {
+      "source": "retry",
+      "target": "idem",
+      "relation": "chỉ an toàn khi có"
+    },
+    {
+      "source": "breaker",
+      "target": "retry",
+      "relation": "bổ sung cho"
+    },
+    {
+      "source": "sd",
+      "target": "queue",
+      "relation": "xử lý bất đồng bộ bằng"
+    },
+    {
+      "source": "queue",
+      "target": "idem",
+      "relation": "đòi hỏi consumer"
+    },
+    {
+      "source": "queue",
+      "target": "dlq",
+      "relation": "cần"
+    },
+    {
+      "source": "outbox",
+      "target": "queue",
+      "relation": "gửi message an toàn vào"
+    },
+    {
+      "source": "micro",
+      "target": "saga",
+      "relation": "có thể cần"
+    },
+    {
+      "source": "shortlink",
+      "target": "cacheaside",
+      "relation": "luyện tập"
+    },
+    {
+      "source": "shortlink",
+      "target": "ratelimit",
+      "relation": "dùng"
+    },
+    {
+      "source": "notify",
+      "target": "queue",
+      "relation": "luyện tập"
+    },
+    {
+      "source": "notify",
+      "target": "outbox",
+      "relation": "dùng"
+    },
+    {
+      "source": "optimistic",
+      "target": "postgres",
+      "relation": "tránh ghi đè trong"
+    },
+    {
+      "source": "sec",
+      "target": "owasp",
+      "relation": "học từ"
+    },
+    {
+      "source": "owasp",
+      "target": "bola",
+      "relation": "gồm"
+    },
+    {
+      "source": "owasp",
+      "target": "massassign",
+      "relation": "gồm"
+    },
+    {
+      "source": "owasp",
+      "target": "ssrf",
+      "relation": "gồm"
+    },
+    {
+      "source": "sec",
+      "target": "authn",
+      "relation": "cần"
+    },
+    {
+      "source": "sec",
+      "target": "authz",
+      "relation": "cần"
+    },
+    {
+      "source": "authn",
+      "target": "argon",
+      "relation": "lưu mật khẩu bằng"
+    },
+    {
+      "source": "authn",
+      "target": "session",
+      "relation": "duy trì bằng"
+    },
+    {
+      "source": "authn",
+      "target": "jwt",
+      "relation": "duy trì bằng"
+    },
+    {
+      "source": "pkce",
+      "target": "authn",
+      "relation": "cấp token cho"
+    },
+    {
+      "source": "authz",
+      "target": "bola",
+      "relation": "ngăn"
+    },
+    {
+      "source": "sec",
+      "target": "validate",
+      "relation": "phòng thủ bằng"
+    },
+    {
+      "source": "validate",
+      "target": "massassign",
+      "relation": "ngăn"
+    },
+    {
+      "source": "validate",
+      "target": "injection",
+      "relation": "hỗ trợ"
+    },
+    {
+      "source": "sec",
+      "target": "ratelimit",
+      "relation": "phòng thủ bằng"
+    },
+    {
+      "source": "sec",
+      "target": "cors",
+      "relation": "cấu hình đúng"
+    },
+    {
+      "source": "csrf",
+      "target": "session",
+      "relation": "lợi dụng"
+    },
+    {
+      "source": "sec",
+      "target": "secret",
+      "relation": "cần"
+    },
+    {
+      "source": "injection",
+      "target": "postgres",
+      "relation": "bảo vệ"
+    },
+    {
+      "source": "action",
+      "target": "dal",
+      "relation": "gọi qua"
+    },
+    {
+      "source": "dal",
+      "target": "authz",
+      "relation": "thực hiện"
+    },
+    {
+      "source": "proxy",
+      "target": "authz",
+      "relation": "không thay thế"
+    },
+    {
+      "source": "action",
+      "target": "validate",
+      "relation": "cần"
+    },
+    {
+      "source": "secret",
+      "target": "image",
+      "relation": "không được nằm trong"
+    },
+    {
+      "source": "sec",
+      "target": "action",
+      "relation": "kiểm soát từng"
+    }
+  ]
+};

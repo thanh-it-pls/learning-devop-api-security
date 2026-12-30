@@ -1,0 +1,95 @@
+{
+  "file": "03-bao-mat-api/03-phong-thu.md",
+  "concepts": [
+    {
+      "id": "validate",
+      "name": "Kiểm tra đầu vào",
+      "desc": "Kiểm tra ở server, từ chối trường lạ.",
+      "quote": "Liệt kê cái được phép thay vì chặn cái xấu.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "injection",
+      "name": "Chống injection",
+      "desc": "Truy vấn dùng tham số, không ghép chuỗi.",
+      "quote": "không ghép chuỗi vào lệnh shell",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ratelimit",
+      "name": "Rate limiting",
+      "desc": "Giới hạn theo tài khoản và theo IP.",
+      "quote": "Đăng nhập cần giới hạn chặt hơn, theo cả hai.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cors",
+      "name": "CORS",
+      "desc": "Nới lỏng same-origin, không phải lớp bảo vệ API.",
+      "quote": "Nó không phải lớp bảo vệ API",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "csrf",
+      "name": "CSRF",
+      "desc": "Lợi dụng việc trình duyệt tự gửi cookie.",
+      "quote": "Xảy ra khi trình duyệt tự gửi cookie.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "secret",
+      "name": "Quản lý secret",
+      "desc": "Lộ thì thu hồi và thay khóa ngay.",
+      "quote": "Xóa khỏi lịch sử Git là chưa đủ, hãy coi như đã lộ.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "sec",
+      "relation": "phòng thủ bằng",
+      "target": "validate"
+    },
+    {
+      "source": "validate",
+      "relation": "ngăn",
+      "target": "massassign"
+    },
+    {
+      "source": "validate",
+      "relation": "hỗ trợ",
+      "target": "injection"
+    },
+    {
+      "source": "sec",
+      "relation": "phòng thủ bằng",
+      "target": "ratelimit"
+    },
+    {
+      "source": "sec",
+      "relation": "cấu hình đúng",
+      "target": "cors"
+    },
+    {
+      "source": "csrf",
+      "relation": "lợi dụng",
+      "target": "session"
+    },
+    {
+      "source": "sec",
+      "relation": "cần",
+      "target": "secret"
+    },
+    {
+      "source": "injection",
+      "relation": "bảo vệ",
+      "target": "postgres"
+    }
+  ]
+}

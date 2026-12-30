@@ -1,0 +1,310 @@
+// Ví dụ 3D cho từng bài. Thêm ví dụ mới bằng cách thêm một mục vào bài tương ứng.
+// n(id, loại khối, nhãn, cột, hàng, chú thích)
+//   loại: user thief laptop server db queue doc wall layer tank ext box
+// s(lời giải thích, luồng, trạng thái)
+//   luồng: "a>b nhãn", "a>b! nhãn" bị chặn, "+a>b nhãn" chạy cùng lúc với luồng trước
+//   trạng thái: { id: "ok|chú thích|mức đầy 0-1" }, gồm ok warn bad new off normal
+window.EXAMPLES = (() => {
+  const n = (id, kind, label, x, z = 0, sub = "", y = 0) => ({ id, kind, label, x, z, sub, y });
+  const s = (text, flows = [], state = {}) => ({
+    text,
+    flows: flows.map((f) => {
+      const [, plus, from, to, bang, label] = f.match(/^(\+?)(\w+)>(\w+)(!?)\s*(.*)$/);
+      return { from, to, label, blocked: !!bang, together: !!plus };
+    }),
+    state: Object.fromEntries(Object.entries(state).map(([id, v]) => {
+      const [kind, text, level] = v.split("|");
+      return [id, { kind, text, level: level && Number(level) }];
+    })),
+  });
+  const ex = (title, intro, nodes, steps, lesson) => ({ title, intro, nodes, steps, lesson });
+
+  return {
+    "01-devops/01-tong-quan": [
+      ex("Một dòng code ra production", "Bạn sửa một lỗi chính tả trên trang chủ. Dòng code đó đi qua những đâu?",
+        [n("dev", "laptop", "Máy của bạn", 0), n("ci", "server", "CI", 1), n("reg", "box", "Kho image", 2), n("stg", "server", "Staging", 3, -0.5), n("prod", "server", "Production", 3, 0.5, "bản cũ")],
+        [
+          s("Bạn đẩy code lên. CI tự chạy lint và test, và một test bị lỗi. Quy trình dừng, người dùng không bị ảnh hưởng.", ["dev>ci git push", "ci>reg! test lỗi"], { ci: "bad|test lỗi" }),
+          s("Bạn sửa rồi đẩy lại. Lần này test qua, CI build ra image gắn mã commit a1b2c3.", ["dev>ci git push", "ci>reg a1b2c3"], { ci: "ok|đã qua", reg: "new|a1b2c3" }),
+          s("Image được đưa lên staging để thử như thật.", ["reg>stg a1b2c3"], { reg: "new|a1b2c3", stg: "ok|a1b2c3" }),
+          s("Chính image đó lên production, không build lại. Thứ bạn đã thử là thứ người dùng nhận.", ["reg>prod a1b2c3"], { reg: "new|a1b2c3", stg: "ok|a1b2c3", prod: "ok|a1b2c3" }),
+        ], "Build một lần, dùng cho mọi môi trường. Lỗi bị chặn càng sớm càng rẻ."),
+      ex("Ghi chú biến mất vì để trong RAM", "App chạy hai bản để chịu tải. Mỗi bản giữ ghi chú trong bộ nhớ riêng.",
+        [n("u", "user", "Bạn", 0), n("lb", "box", "Load balancer", 1), n("a", "server", "App 1", 2, -0.5), n("b", "server", "App 2", 2, 0.5), n("db", "db", "Database", 3)],
+        [
+          s("Bạn thêm ghi chú. Request rơi vào App 1 và được lưu trong RAM của App 1.", ["u>lb thêm ghi chú", "lb>a lưu"], { a: "ok|có ghi chú", b: "normal|trống", db: "off|chưa dùng" }),
+          s("Bạn tải lại trang. Lần này rơi vào App 2, nơi không có gì. Ghi chú như biến mất.", ["u>lb xem", "lb>b tìm", "b>u không có"], { a: "normal|có ghi chú", b: "bad|trống", db: "off|chưa dùng" }),
+          s("Sửa: cả hai bản cùng lưu vào database.", ["u>lb thêm ghi chú", "lb>a", "a>db lưu"], { db: "ok|có ghi chú" }),
+          s("Giờ vào bản nào cũng thấy ghi chú, và restart app không mất dữ liệu.", ["u>lb xem", "lb>b", "b>db tìm", "db>b có"], { b: "ok", db: "ok|có ghi chú" }),
+        ], "Tiến trình không giữ trạng thái thì mới chạy nhiều bản và restart thoải mái được."),
+    ],
+
+    "01-devops/02-ci-cd": [
+      ex("Canary: thử trên 1% người dùng", "Bản v2 đã qua test, nhưng bạn chưa chắc nó chạy tốt với người dùng thật.",
+        [n("u", "user", "Người dùng", 0), n("lb", "box", "Chia traffic", 1), n("v1", "server", "Bản v1", 2, -0.5), n("v2", "server", "Bản v2", 2, 0.5), n("m", "doc", "Theo dõi lỗi", 3)],
+        [
+          s("99% vẫn vào v1. Chỉ 1% vào v2.", ["u>lb", "lb>v1 99%", "+lb>v2 1%"], { v1: "ok|99%", v2: "new|1%" }),
+          s("Tỷ lệ lỗi của v2 vẫn thấp, nên nâng lên 10%.", ["lb>v1 90%", "+lb>v2 10%", "v2>m lỗi 0,1%"], { v1: "ok|90%", v2: "new|10%", m: "ok|bình thường" }),
+          s("Ở mức 10%, lỗi vọt lên 5%. Hệ thống theo dõi báo động.", ["lb>v2 10%", "v2>m lỗi 5%"], { v1: "ok|90%", v2: "bad|lỗi 5%", m: "bad|báo động" }),
+          s("Chuyển toàn bộ về v1. 90% người dùng chưa từng gặp lỗi này.", ["u>lb", "lb>v1 100%"], { v1: "ok|100%", v2: "off|đã rút", m: "ok|bình thường" }),
+        ], "Canary không ngăn được lỗi, nó thu nhỏ số người gặp lỗi."),
+      ex("Đổi tên cột mà không sập", "Đổi cột name thành full_name, trong khi code cũ và mới chạy cùng lúc.",
+        [n("old", "server", "Code cũ", 0, -0.5), n("new", "server", "Code mới", 0, 0.5), n("c1", "db", "Cột name", 1.4, -0.5), n("c2", "db", "Cột full_name", 1.4, 0.5)],
+        [
+          s("Cách sai: đổi tên ngay. Code cũ vẫn đang chạy và tìm cột name, nên lỗi hàng loạt.", ["old>c1! đọc name", "new>c2 đọc full_name"], { old: "bad|lỗi", c1: "off|không còn", c2: "ok" }),
+          s("Cách đúng, bước 1: chỉ thêm cột mới. Code cũ không bị ảnh hưởng.", ["old>c1 đọc, ghi"], { old: "ok", new: "off|chưa deploy", c1: "ok", c2: "new|còn trống" }),
+          s("Bước 2: code mới ghi cả hai cột. Dữ liệu cũ được chép dần sang.", ["new>c1 ghi", "+new>c2 ghi", "c1>c2 chép dữ liệu cũ"], { old: "ok", new: "ok", c1: "ok", c2: "new|đang đầy dần" }),
+          s("Bước 3: chuyển sang đọc cột mới, tắt hết code cũ, rồi mới xóa cột name.", ["new>c2 đọc, ghi"], { old: "off|đã tắt", new: "ok", c1: "off|đã xóa", c2: "ok|đầy đủ" }),
+        ], "Mở rộng trước, thu gọn sau. Trước khi xóa cột cũ, bước nào cũng quay lại được."),
+    ],
+
+    "01-devops/03-docker": [
+      ex("Vì sao copy package.json trước", "Image được xếp từ nhiều lớp. Docker dùng lại lớp cũ nếu lớp đó và mọi lớp bên dưới không đổi.",
+        [n("l1", "layer", "node:26-alpine", 1, 0, "", 0), n("l2", "layer", "package.json", 1, 0, "", 1.7), n("l3", "layer", "npm ci", 1, 0, "", 3.4), n("l4", "layer", "code của bạn", 1, 0, "", 5.1), n("l5", "layer", "npm run build", 1, 0, "", 6.8)],
+        [
+          s("Lần build đầu tiên: phải làm đủ mọi lớp, từ dưới lên.", [], { l1: "new|tạo mới", l2: "new|tạo mới", l3: "new|tạo mới, 40 giây", l4: "new|tạo mới", l5: "new|tạo mới" }),
+          s("Bạn chỉ sửa code. Ba lớp dưới dùng lại cache, không phải cài lại thư viện.", [], { l1: "ok|cache", l2: "ok|cache", l3: "ok|cache, 0 giây", l4: "warn|làm lại", l5: "warn|làm lại" }),
+          s("Bạn thêm một thư viện. package.json đổi, nên mọi lớp phía trên phải làm lại.", [], { l1: "ok|cache", l2: "warn|làm lại", l3: "warn|làm lại, 40 giây", l4: "warn|làm lại", l5: "warn|làm lại" }),
+        ], "Đặt thứ ít thay đổi ở dưới, thứ hay thay đổi ở trên."),
+      ex("Build nhiều stage", "Lúc build cần rất nhiều thứ. Lúc chạy thì không.",
+        [n("nm", "box", "node_modules", 0, -0.5, "đầy đủ"), n("src", "doc", "Mã nguồn", 0, 0.5), n("b", "server", "Stage build", 1.2), n("r", "server", "Stage run", 2.5), n("u", "box", "Kho image", 3.6)],
+        [
+          s("Stage build gom toàn bộ thư viện và mã nguồn để chạy next build.", ["nm>b", "+src>b"], { b: "warn|nặng", r: "off|trống" }),
+          s("Stage run bắt đầu từ image sạch và chỉ nhận ba thứ: standalone, static, public.", ["b>r standalone", "b>r static", "b>r public"], { b: "warn|nặng", r: "ok|gọn" }),
+          s("Chỉ stage cuối được đẩy đi. Công cụ build và mã nguồn gốc ở lại.", ["r>u push"], { nm: "off", src: "off", b: "off|bỏ lại", r: "ok|gọn", u: "ok" }),
+          s("Quên copy static: trang vẫn mở nhưng mất CSS và JS. Đây là lỗi hay gặp nhất.", ["b>r standalone", "b>r! static"], { b: "warn", r: "bad|thiếu static" }),
+        ], "Image nhỏ thì tải nhanh hơn và có ít thứ để bị tấn công hơn."),
+    ],
+
+    "01-devops/04-ha-tang-va-kubernetes": [
+      ex("Readiness và liveness khác gì nhau", "Ba Pod chạy sau một Service. Kubernetes liên tục hỏi thăm từng Pod.",
+        [n("sv", "box", "Service", 0), n("p1", "server", "Pod 1", 1.3, -1), n("p2", "server", "Pod 2", 1.3, 0), n("p3", "server", "Pod 3", 1.3, 1), n("db", "db", "Database", 2.7)],
+        [
+          s("Bình thường: cả ba Pod đều sẵn sàng và nhận traffic.", ["sv>p1", "+sv>p2", "+sv>p3"], { p1: "ok|sẵn sàng", p2: "ok|sẵn sàng", p3: "ok|sẵn sàng" }),
+          s("Pod 2 đang quá tải, readiness thất bại. Nó tạm ngừng nhận traffic mới, không bị restart.", ["sv>p1", "+sv>p2! tạm ngừng", "+sv>p3"], { p1: "ok|sẵn sàng", p2: "warn|chưa sẵn sàng", p3: "ok|sẵn sàng" }),
+          s("Pod 3 treo hẳn, liveness thất bại. Container bị restart.", ["sv>p1", "+sv>p3! treo"], { p1: "ok|sẵn sàng", p2: "ok|đã hồi phục", p3: "bad|đang restart" }),
+          s("Cái bẫy: liveness kiểm tra cả database. DB chậm một lúc là cả ba Pod cùng bị restart.", ["p1>db! chậm", "+p2>db! chậm", "+p3>db! chậm"], { p1: "bad|restart", p2: "bad|restart", p3: "bad|restart", db: "warn|chậm" }),
+        ], "Liveness chỉ hỏi về chính tiến trình đó, đừng hỏi về thứ khác."),
+      ex("Rolling update không gián đoạn", "Đang có 2 Pod chạy v1. Cấu hình maxUnavailable 0 và maxSurge 1.",
+        [n("sv", "box", "Service", 0), n("a", "server", "Pod A", 1.3, -1.05), n("b", "server", "Pod B", 1.3, -0.35), n("c", "server", "Pod C", 1.3, 0.35), n("d", "server", "Pod D", 1.3, 1.05)],
+        [
+          s("Tạo thêm Pod C chạy v2. Hai Pod cũ vẫn phục vụ.", ["sv>a", "+sv>b"], { a: "normal|v1", b: "normal|v1", c: "new|v2, đang lên", d: "off|chưa có" }),
+          s("Pod C sẵn sàng thì mới tắt Pod A. Pod A xử lý nốt request đang dở.", ["sv>b", "+sv>c"], { a: "off|đang tắt", b: "normal|v1", c: "ok|v2", d: "off|chưa có" }),
+          s("Lặp lại: Pod D lên thay cho Pod B.", ["sv>b", "+sv>c"], { a: "off|đã tắt", b: "normal|v1", c: "ok|v2", d: "new|v2, đang lên" }),
+          s("Xong. Trong suốt quá trình luôn có ít nhất 2 Pod phục vụ.", ["sv>c", "+sv>d"], { a: "off|đã tắt", b: "off|đã tắt", c: "ok|v2", d: "ok|v2" }),
+        ], "Có lúc v1 và v2 chạy song song, nên hai bản phải dùng được cùng một database."),
+    ],
+
+    "01-devops/05-giam-sat-va-su-co": [
+      ex("Trace tìm ra chỗ chậm", "Khách phàn nàn đặt hàng mất hơn một giây. Metrics chỉ nói “chậm”, không nói chậm ở đâu.",
+        [n("u", "user", "Khách", 0), n("api", "server", "API", 1), n("db", "db", "Database", 2.2, -0.5), n("mail", "ext", "Dịch vụ email", 2.2, 0.5), n("q", "queue", "Hàng đợi", 1.4, 1.1)],
+        [
+          s("Tổng thời gian là 1.150 ms. Nhìn từ ngoài thì không biết do đâu.", ["u>api đặt hàng", "api>u 1.150 ms"], { api: "warn|1.150 ms", q: "off" }),
+          s("Trace chia nhỏ từng chặng. Database chỉ mất 40 ms.", ["api>db ghi đơn", "db>api 40 ms"], { api: "warn|1.150 ms", db: "ok|40 ms", q: "off" }),
+          s("Gửi email mất 1.050 ms, và khách phải đứng chờ nó.", ["api>mail gửi email", "mail>api 1.050 ms"], { api: "warn|1.150 ms", db: "ok|40 ms", mail: "bad|1.050 ms", q: "off" }),
+          s("Sửa: đưa email vào hàng đợi, trả lời khách ngay. Còn khoảng 100 ms.", ["u>api đặt hàng", "api>db 40 ms", "api>q việc gửi email", "api>u 100 ms", "q>mail gửi sau"], { api: "ok|100 ms", db: "ok|40 ms", q: "ok" }),
+        ], "Metrics cho biết có vấn đề, trace cho biết ở đâu, log cho biết vì sao."),
+      ex("Error budget như một bình nước", "SLO 99,9% trong 30 ngày cho phép hỏng khoảng 43 phút.",
+        [n("t", "tank", "Ngân sách lỗi", 1), n("f", "server", "Ra tính năng mới", 0, 0), n("r", "server", "Sửa độ ổn định", 2, 0)],
+        [
+          s("Đầu kỳ: bình đầy. Cứ ra tính năng.", ["f>t deploy"], { t: "ok|còn 43 phút|1", f: "ok|chạy hết tốc lực", r: "normal" }),
+          s("Một lần deploy hỏng, mất 13 phút. Vẫn còn 30 phút.", ["f>t mất 13 phút"], { t: "ok|còn 30 phút|0.7", f: "ok|vẫn tiếp tục", r: "normal" }),
+          s("Database gặp sự cố 26 phút. Chỉ còn 4 phút, nên làm chậm lại.", ["f>t mất 26 phút"], { t: "warn|còn 4 phút|0.1", f: "warn|cẩn trọng", r: "new|tăng ưu tiên" }),
+          s("Hết ngân sách. Dừng ra tính năng, dồn sức vào độ ổn định.", ["f>t! tạm dừng", "r>t ưu tiên"], { t: "bad|hết|0", f: "off|tạm dừng", r: "ok|ưu tiên số 1" }),
+        ], "Error budget biến câu “nên nhanh hay nên chắc” thành một con số để quyết định."),
+    ],
+
+    "01-devops/06-checklist": [
+      ex("Backup có thật sự dùng được?", "Mỗi đêm hệ thống đều báo backup thành công. Rồi một ngày có người xóa nhầm bảng.",
+        [n("db", "db", "DB chính", 0, -0.5), n("rep", "db", "Bản sao", 1.4, -0.5), n("bk", "box", "Kho backup", 0, 0.6), n("test", "db", "DB thử nghiệm", 1.4, 0.6), n("m", "doc", "Biên bản", 2.6, 0.6)],
+        [
+          s("Lệnh xóa nhầm được sao chép sang bản sao ngay lập tức. Bản sao không cứu được bạn.", ["db>rep DELETE"], { db: "bad|mất dữ liệu", rep: "bad|cũng mất", test: "off" }),
+          s("Lấy backup ra thì file bị hỏng. Chưa ai từng mở thử nó.", ["bk>db! không khôi phục được"], { db: "bad|mất dữ liệu", rep: "bad|cũng mất", bk: "bad|file hỏng", test: "off" }),
+          s("Cách đúng: mỗi tháng khôi phục backup vào một DB riêng.", ["db>bk backup mỗi đêm", "bk>test khôi phục thử"], { db: "ok", rep: "ok", bk: "ok", test: "new|đang khôi phục" }),
+          s("Kiểm tra số dòng, đo thời gian khôi phục và ghi lại.", ["test>m 25 phút, đủ dữ liệu"], { db: "ok", rep: "ok", bk: "ok|đã kiểm chứng", test: "ok|đủ dữ liệu", m: "ok|RTO 25 phút" }),
+        ], "Chưa khôi phục thử thì chưa thể tin là có backup."),
+    ],
+
+    "02-system-design/01-quy-trinh-thiet-ke": [
+      ex("Tải tăng 10 lần, chỗ nào vỡ trước?", "App ghi chú đang phục vụ 200 lượt đọc mỗi giây. Giả sử DB này chịu được khoảng 1.000 lượt.",
+        [n("u", "user", "Người dùng", 0), n("lb", "box", "Load balancer", 1), n("a", "server", "App 1", 2, -0.5), n("b", "server", "App 2", 2, 0.5), n("c", "box", "Redis", 3, 0.5), n("db", "db", "Database", 3, -0.5)],
+        [
+          s("Hôm nay: 200 lượt mỗi giây. Một app, một DB là thoải mái.", ["u>lb 200/s", "lb>a", "a>db 200/s"], { a: "ok|200/s", b: "off", c: "off", db: "ok|tải 20%" }),
+          s("Tải lên 2.000. App quá tải trước, nên thêm App 2.", ["u>lb 2.000/s", "lb>a 1.000/s", "+lb>b 1.000/s"], { a: "warn|1.000/s", b: "new|1.000/s", c: "off", db: "warn" }),
+          s("Nút thắt chuyển sang database: 2.000 lượt trong khi chỉ chịu được 1.000.", ["a>db 1.000/s", "+b>db! 1.000/s"], { a: "ok", b: "ok", c: "off", db: "bad|tải 200%" }),
+          s("Thêm Redis. Nếu 90% lượt đọc trúng cache, DB chỉ còn 200 lượt.", ["a>c 1.000/s", "+b>c 1.000/s", "a>db 100/s", "+b>db 100/s"], { a: "ok", b: "ok", c: "ok|trúng 90%", db: "ok|tải 20%" }),
+        ], "Sửa xong một nút thắt thì nút thắt kế tiếp lộ ra. Luôn đo trước khi thêm."),
+    ],
+
+    "02-system-design/02-mo-rong-va-cache": [
+      ex("Cache-aside: trúng, trượt và xóa", "Trang ghi chú số 7 được xem liên tục.",
+        [n("u", "user", "Người dùng", 0), n("app", "server", "App", 1.1), n("c", "box", "Redis", 2.3, -0.55), n("db", "db", "Database", 2.3, 0.55)],
+        [
+          s("Lần đầu: cache trống. App phải đọc DB, rồi cất một bản vào cache.", ["u>app xem ghi chú 7", "app>c có không?", "app>db đọc", "app>c cất lại"], { c: "warn|trượt", db: "normal|20 ms" }),
+          s("Các lần sau: lấy thẳng từ cache, DB được nghỉ.", ["u>app xem ghi chú 7", "app>c có không?", "c>app có"], { c: "ok|trúng, 1 ms", db: "off|nghỉ" }),
+          s("Ghi chú được sửa: ghi DB trước, rồi xóa bản trong cache.", ["u>app sửa", "app>db ghi", "app>c xóa"], { c: "warn|đã xóa", db: "ok|bản mới" }),
+          s("Quên xóa cache thì người dùng còn thấy bản cũ cho tới khi hết hạn. Vì vậy luôn đặt TTL.", ["u>app xem", "c>app bản cũ"], { c: "bad|bản cũ", db: "ok|bản mới" }),
+        ], "Cache dễ thêm, khó ở chỗ biết khi nào phải xóa."),
+      ex("Stampede: hết hạn đúng giờ cao điểm", "Trang chủ được cache 60 giây, đang có hàng nghìn người xem.",
+        [n("a", "user", "Người 1", 0, -1), n("b", "user", "Người 2", 0, 0), n("d", "user", "Người 3", 0, 1), n("c", "box", "Cache", 1.3), n("db", "db", "Database", 2.6)],
+        [
+          s("Cache còn hạn: mọi người đều lấy từ cache.", ["a>c", "+b>c", "+d>c"], { c: "ok|còn hạn", db: "off|nghỉ" }),
+          s("Cache hết hạn. Tất cả cùng lúc đổ xuống DB để tính lại cùng một thứ.", ["a>c", "+b>c", "+d>c", "c>db lượt 1", "+c>db lượt 2", "+c>db lượt 3"], { c: "bad|hết hạn", db: "bad|quá tải" }),
+          s("Thêm khóa: chỉ một lượt được đi tính lại. Người khác tạm nhận bản cũ.", ["a>c", "+b>c", "+d>c", "c>db một lượt"], { c: "warn|đưa bản cũ", db: "ok|1 truy vấn" }),
+          s("Bản mới về, cache lại phục vụ mọi người.", ["db>c bản mới", "c>a", "+c>b", "+c>d"], { c: "ok|còn hạn", db: "ok" }),
+        ], "Một key nóng cần được bảo vệ đúng vào khoảnh khắc nó hết hạn."),
+    ],
+
+    "02-system-design/03-du-lieu": [
+      ex("Vừa lưu xong mà không thấy đâu", "Ghi vào DB chính, đọc từ bản sao. Bản sao trễ khoảng một giây.",
+        [n("u", "user", "Bạn", 0), n("app", "server", "App", 1.1), n("p", "db", "DB chính", 2.4, -0.55), n("r", "db", "Bản sao", 2.4, 0.55)],
+        [
+          s("Bạn đổi tên thành “An”. Lệnh ghi vào DB chính.", ["u>app đổi tên", "app>p ghi An"], { p: "ok|An", r: "normal|tên cũ" }),
+          s("Trang tải lại ngay và đọc từ bản sao, nơi chưa kịp cập nhật.", ["app>r đọc", "r>app tên cũ"], { p: "ok|An", r: "bad|tên cũ" }),
+          s("Một giây sau dữ liệu mới sang tới bản sao. Nhưng bạn đã kịp bực mình.", ["p>r sao chép"], { p: "ok|An", r: "ok|An" }),
+          s("Sửa: trong vài giây sau khi ghi, cho riêng bạn đọc từ DB chính. Người khác vẫn đọc bản sao.", ["app>p đọc", "p>app An"], { p: "ok|An", r: "normal|tên cũ" }),
+        ], "Bản sao giúp chia tải đọc, đổi lại là dữ liệu có thể cũ một chút."),
+      ex("Rút tiền hai lần cùng lúc", "Tài khoản có 100. Hai request rút 100 đến gần như đồng thời.",
+        [n("a", "laptop", "Request A", 0, -0.55, "rút 100"), n("b", "laptop", "Request B", 0, 0.55, "rút 100"), n("db", "db", "Số dư", 1.6)],
+        [
+          s("Cách sai: cả hai cùng đọc số dư và đều thấy 100.", ["db>a 100", "+db>b 100"], { db: "normal|100" }),
+          s("Cả hai đều nghĩ là đủ tiền, rồi ghi số dư mới là 0. Đã chi 200 từ tài khoản có 100.", ["a>db ghi 0", "+b>db ghi 0"], { a: "bad|nhận 100", b: "bad|nhận 100", db: "bad|0, mất 100" }),
+          s("Cách đúng: để DB vừa kiểm tra vừa trừ trong một câu lệnh. A đến trước và thành công.", ["a>db trừ nếu đủ"], { a: "ok|nhận 100", db: "ok|0" }),
+          s("Tới lượt B, điều kiện không còn đúng nên không dòng nào bị đổi. B bị từ chối.", ["b>db! trừ nếu đủ"], { a: "ok|nhận 100", b: "warn|không đủ tiền", db: "ok|0" }),
+        ], "Đừng đọc, tính ở app, rồi ghi lại. Hãy để database làm trong một bước."),
+      ex("Chọn khóa để chia shard", "Dữ liệu quá lớn cho một máy, phải chia ra ba máy.",
+        [n("app", "server", "App", 0), n("s1", "db", "Shard 1", 1.6, -1), n("s2", "db", "Shard 2", 1.6, 0), n("s3", "db", "Shard 3", 1.6, 1)],
+        [
+          s("Chia theo tháng: mọi lượt ghi hôm nay đều vào shard của tháng này. Hai máy kia ngồi chơi.", ["app>s3 ghi", "app>s3 ghi", "app>s3 ghi"], { s1: "off|tháng 10", s2: "off|tháng 11", s3: "bad|tháng 12, quá tải" }),
+          s("Chia theo hash của mã khách hàng: lượt ghi rải đều.", ["app>s1 khách A", "+app>s2 khách B", "+app>s3 khách C"], { s1: "ok|1/3 tải", s2: "ok|1/3 tải", s3: "ok|1/3 tải" }),
+          s("Xem đơn của khách B: chỉ cần hỏi một shard.", ["app>s2 khách B", "s2>app kết quả"], { s2: "ok|trả lời" }),
+          s("Cái giá: thống kê toàn hệ thống phải hỏi cả ba rồi gộp lại.", ["app>s1", "+app>s2", "+app>s3", "s1>app", "+s2>app", "+s3>app"], { app: "warn|phải gộp", s1: "normal", s2: "normal", s3: "normal" }),
+        ], "Khóa tốt vừa rải đều tải, vừa có mặt trong hầu hết truy vấn."),
+    ],
+
+    "02-system-design/04-do-tin-cay-va-bat-dong-bo": [
+      ex("Mạng rớt lúc thanh toán", "Khách bấm trả 500.000đ. Server trừ tiền xong thì mất mạng.",
+        [n("u", "user", "Khách", 0), n("api", "server", "API thanh toán", 1.4), n("db", "db", "Sổ giao dịch", 2.8)],
+        [
+          s("Server đã trừ tiền, nhưng câu trả lời không về tới khách.", ["u>api trả 500k", "api>db trừ 500k", "api>u! mất mạng"], { u: "warn|không biết kết quả", db: "ok|trừ 1 lần" }),
+          s("Không có khóa: app tự thử lại, và khách bị trừ tiền lần hai.", ["u>api trả 500k", "api>db trừ 500k"], { u: "bad|mất 1 triệu", db: "bad|trừ 2 lần" }),
+          s("Có Idempotency-Key: lần đầu, server lưu khóa K1 cùng với giao dịch.", ["u>api K1, 500k", "api>db trừ và lưu K1", "api>u! mất mạng"], { u: "warn|không biết kết quả", db: "ok|K1: đã trừ" }),
+          s("Thử lại với cùng K1: server thấy khóa đã có, trả kết quả cũ mà không trừ thêm.", ["u>api K1, 500k", "api>db K1 có chưa?", "db>api có rồi", "api>u thành công"], { u: "ok|trả đúng 500k", db: "ok|trừ 1 lần" }),
+        ], "Không nhận được trả lời không có nghĩa là thất bại. Muốn thử lại an toàn thì phải idempotent."),
+      ex("Circuit breaker như cầu dao điện", "Trang sản phẩm gọi dịch vụ gợi ý. Dịch vụ đó đang treo.",
+        [n("u", "user", "Khách", 0), n("app", "server", "Trang sản phẩm", 1.1), n("cb", "wall", "Cầu dao", 2.1), n("s", "ext", "Dịch vụ gợi ý", 3.1)],
+        [
+          s("Cầu dao đóng: mọi thứ bình thường, request đi qua.", ["u>app", "app>cb", "cb>s", "s>app gợi ý"], { cb: "ok|đóng", s: "ok" }),
+          s("Dịch vụ treo. Lượt nào cũng chờ 2 giây rồi lỗi, và lỗi dồn tới ngưỡng.", ["app>cb", "cb>s! chờ 2 giây"], { app: "warn|chậm theo", cb: "warn|đếm lỗi: 5", s: "bad|treo" }),
+          s("Cầu dao mở: không gọi nữa. Trang ẩn phần gợi ý và vẫn chạy nhanh.", ["u>app", "app>cb! báo lỗi ngay", "app>u trang không gợi ý"], { app: "ok|nhanh", cb: "bad|mở", s: "off|được nghỉ" }),
+          s("Sau 30 giây cho một request đi thử. Thành công thì đóng cầu dao lại.", ["app>cb thử 1 lượt", "cb>s", "s>app ổn rồi"], { app: "ok", cb: "warn|nửa mở", s: "ok|đã hồi phục" }),
+        ], "Báo lỗi nhanh tốt hơn chờ lâu rồi mới lỗi, cho cả hai phía."),
+    ],
+
+    "02-system-design/05-bai-tap-mau": [
+      ex("Bấm vào một link rút gọn", "Chuyển hướng phải nhanh, còn đếm lượt bấm thì chậm một chút cũng được.",
+        [n("u", "user", "Người bấm", 0), n("app", "server", "Dịch vụ", 1.1), n("c", "box", "Redis", 2.2, -0.9), n("db", "db", "Database", 3.3, -0.2), n("q", "queue", "Hàng đợi", 1.5, 1), n("w", "server", "Worker", 2.8, 1)],
+        [
+          s("Người dùng mở /aB3xY9k. Dịch vụ tìm mã này trong Redis trước.", ["u>app /aB3xY9k", "app>c tìm", "c>app có"], { c: "ok|trúng" }),
+          s("Trả về 302 ngay, đồng thời thả một sự kiện vào hàng đợi.", ["app>u 302", "+app>q +1 lượt"], { app: "ok|vài ms", q: "new|có việc" }),
+          s("Worker gom nhiều lượt bấm rồi cộng vào DB một lần.", ["q>w 500 lượt", "w>db cộng 500"], { w: "ok|gom lô", db: "ok|1 lần ghi" }),
+          s("Mã chưa có trong cache: đọc DB rồi cất vào Redis cho lần sau.", ["u>app /mới", "app>c! không có", "app>db tìm", "app>c cất lại"], { c: "warn|trượt", db: "ok" }),
+        ], "Tách việc phải nhanh khỏi việc có thể làm sau."),
+      ex("OTP không phải chờ email quảng cáo", "Đang gửi 1 triệu email khuyến mãi thì có người cần mã OTP để đăng nhập.",
+        [n("s", "server", "Hệ thống", 0), n("q1", "queue", "Hàng đợi OTP", 1.5, -0.6), n("q2", "queue", "Hàng đợi quảng cáo", 1.5, 0.6), n("w", "server", "Worker", 2.9), n("u", "user", "Người dùng", 4)],
+        [
+          s("Dùng chung một hàng đợi: OTP đứng sau 1 triệu email.", ["s>q2 1 triệu email", "s>q2 OTP", "q2>w email số 1"], { q1: "off", q2: "bad|OTP chờ rất lâu", u: "bad|không vào được" }),
+          s("Tách hai hàng đợi. OTP có lối đi riêng.", ["s>q1 OTP", "+s>q2 email"], { q1: "ok|gần như trống", q2: "normal|1 triệu" }),
+          s("Worker luôn lấy hàng đợi OTP trước.", ["q1>w OTP", "w>u mã 6 số"], { q1: "ok", q2: "normal|1 triệu", u: "ok|vài giây" }),
+          s("Email quảng cáo vẫn đi, lúc rảnh.", ["q2>w email", "w>u khuyến mãi"], { q1: "ok|trống", q2: "ok|vơi dần" }),
+        ], "Việc gấp và việc nhiều không nên đứng chung một hàng."),
+    ],
+
+    "03-bao-mat-api/01-owasp-api-top-10": [
+      ex("BOLA: chỉ cần đổi một con số", "An có ghi chú số 7. Bình có tài khoản hợp lệ và tò mò.",
+        [n("an", "user", "An", 0, -0.55), n("binh", "thief", "Bình", 0, 0.55), n("api", "server", "API", 1.4), n("db", "db", "Ghi chú", 2.8, 0, "số 7 của An")],
+        [
+          s("An xem ghi chú của mình. Đúng quyền.", ["an>api GET /notes/7", "api>db id = 7", "api>an nội dung"], { an: "ok", db: "ok|số 7 của An" }),
+          s("Bình cũng gọi đúng địa chỉ đó. API chỉ kiểm tra đã đăng nhập, nên trả luôn ghi chú của An.", ["binh>api GET /notes/7", "api>db id = 7", "api>binh nội dung"], { api: "bad|thiếu kiểm tra", db: "bad|bị lộ" }),
+          s("Sửa: truy vấn kèm điều kiện chủ sở hữu.", ["binh>api GET /notes/7", "api>db id = 7, chủ = Bình", "db>api 0 dòng"], { api: "ok|có kiểm tra", db: "ok|không khớp" }),
+          s("Bình nhận 404, không biết ghi chú số 7 có tồn tại hay không.", ["api>binh! 404"], { api: "ok|có kiểm tra", db: "ok|an toàn" }),
+        ], "Đăng nhập rồi chưa có nghĩa là được xem. Kiểm tra quyền trên từng đối tượng."),
+      ex("SSRF: mượn tay server", "App có tính năng dán link để lấy ảnh xem trước.",
+        [n("t", "thief", "Kẻ tấn công", 0), n("app", "server", "Server của bạn", 1.3), n("w", "wall", "Bộ lọc URL", 2.2), n("web", "ext", "Trang web ngoài", 3.3, -0.6), n("meta", "box", "Metadata nội bộ", 3.3, 0.6, "chứa khóa cloud")],
+        [
+          s("Cách dùng bình thường: server tải ảnh từ một trang bên ngoài.", ["t>app link ảnh", "app>web tải ảnh", "web>app ảnh"], { w: "off|chưa có", web: "ok" }),
+          s("Kẻ tấn công dán địa chỉ nội bộ 169.254.169.254. Từ ngoài không vào được, nhưng server của bạn thì có thể.", ["t>app 169.254.169.254", "app>meta tải", "meta>app khóa cloud", "app>t khóa cloud"], { app: "bad|bị lợi dụng", w: "off|chưa có", meta: "bad|lộ khóa" }),
+          s("Thêm bộ lọc: kiểm tra IP thực sự kết nối tới, chặn mọi địa chỉ nội bộ.", ["t>app 169.254.169.254", "app>w! IP nội bộ"], { app: "ok", w: "ok|chặn", meta: "ok|an toàn" }),
+          s("Link hợp lệ vẫn đi qua bình thường.", ["t>app link ảnh", "app>w", "w>web tải ảnh"], { app: "ok", w: "ok|cho qua", web: "ok", meta: "ok|an toàn" }),
+        ], "Nếu được, chỉ cho phép danh sách trang định sẵn. Đó là cách chắc nhất."),
+    ],
+
+    "03-bao-mat-api/02-xac-thuc-va-phan-quyen": [
+      ex("PKCE: trộm được mã cũng vô dụng", "App đăng nhập qua một nhà cung cấp. Mã đăng nhập đi qua trình duyệt nên có thể bị trộm.",
+        [n("app", "laptop", "App", 0, -0.5), n("t", "thief", "Kẻ trộm", 0.9, 0.7), n("as", "server", "Máy chủ đăng nhập", 2.4, -0.5)],
+        [
+          s("App tự nghĩ ra một bí mật và chỉ gửi đi hash của nó.", ["app>as hash bí mật"], { app: "ok|giữ bí mật", as: "normal|nhớ hash", t: "off" }),
+          s("Người dùng đăng nhập xong, máy chủ trả về một mã dùng một lần. Kẻ trộm chép được mã này.", ["as>app mã", "as>t mã"], { app: "ok|giữ bí mật", as: "normal|nhớ hash", t: "warn|có mã" }),
+          s("Kẻ trộm đem mã đi đổi token. Không có bí mật nên bị từ chối.", ["t>as! mã, thiếu bí mật"], { app: "ok|giữ bí mật", as: "ok|từ chối", t: "bad|thất bại" }),
+          s("App gửi mã kèm bí mật. Máy chủ hash lại, thấy khớp và cấp token.", ["app>as mã + bí mật", "as>app token"], { app: "ok|đã đăng nhập", as: "ok|khớp", t: "off" }),
+        ], "Bí mật không đi qua trình duyệt cho tới khi app đổi mã, nên chỉ có mã là chưa đủ."),
+      ex("Đăng xuất: session và JWT", "Laptop bị mất. Bạn bấm “đăng xuất mọi thiết bị”.",
+        [n("t", "thief", "Người nhặt được", 0), n("api", "server", "API", 1.4), n("db", "db", "Bảng session", 2.8)],
+        [
+          s("Session: mỗi request đều tra trong DB. Session còn đó thì vẫn vào được.", ["t>api cookie", "api>db còn không?", "db>api còn"], { t: "warn|vào được", db: "warn|còn hiệu lực" }),
+          s("Bạn xóa session ở server. Request kế tiếp bị từ chối ngay.", ["t>api cookie", "api>db còn không?", "db>api không", "api>t! 401"], { t: "ok|bị đẩy ra", api: "ok", db: "ok|đã xóa" }),
+          s("JWT: API chỉ kiểm tra chữ ký, không hỏi DB. Token vẫn dùng được sau khi bạn đăng xuất.", ["t>api JWT", "api>t vẫn vào được"], { t: "bad|vào được", api: "warn|chữ ký hợp lệ", db: "off|không hỏi" }),
+          s("Vì vậy access token nên sống ngắn, 5 đến 15 phút. Hết hạn là phải xin lại và bị chặn.", ["t>api! JWT hết hạn"], { t: "ok|bị đẩy ra", api: "ok|đã hết hạn", db: "off|không hỏi" }),
+        ], "Web app thông thường nên dùng session, vì thu hồi được ngay."),
+    ],
+
+    "03-bao-mat-api/03-phong-thu": [
+      ex("Token bucket: xô đựng lượt gọi", "Xô chứa tối đa 5 lượt và được rót thêm 1 lượt mỗi giây.",
+        [n("u", "user", "Client", 0), n("t", "tank", "Xô token", 1.4), n("api", "server", "API", 2.8)],
+        [
+          s("Xô đầy 5 token. Client được gọi dồn vài lượt.", ["u>t gọi", "t>api lấy 1 token"], { t: "ok|còn 4/5|0.8", api: "ok" }),
+          s("Gọi liên tiếp 5 lượt trong tích tắc: xô cạn.", ["u>t gọi", "t>api", "u>t gọi", "t>api"], { t: "warn|còn 0/5|0", api: "ok" }),
+          s("Lượt thứ 6 bị từ chối: 429, kèm Retry-After 1 giây.", ["u>t! 429"], { u: "warn|chờ 1 giây", t: "bad|còn 0/5|0", api: "ok|không bị ảnh hưởng" }),
+          s("Ba giây sau xô có lại 3 token, client gọi tiếp được.", ["u>t gọi", "t>api"], { u: "ok", t: "ok|còn 2/5|0.4", api: "ok" }),
+        ], "Cho phép dồn ngắn hạn, nhưng về lâu dài không vượt quá tốc độ rót."),
+      ex("Request đi qua nhiều lớp cửa", "Mỗi lớp chặn một kiểu tấn công khác nhau.",
+        [n("t", "thief", "Bên ngoài", 0), n("r", "wall", "Rate limit", 1), n("v", "wall", "Kiểm tra input", 2), n("z", "wall", "Phân quyền", 3), n("db", "db", "Database", 4)],
+        [
+          s("Bot thử 10.000 mật khẩu: dừng ở lớp đầu tiên.", ["t>r! 10.000 lượt"], { r: "ok|chặn", db: "ok" }),
+          s("Gửi title dài 50 MB: qua được rate limit, dừng ở kiểm tra input.", ["t>r", "r>v! title 50 MB"], { r: "normal|cho qua", v: "ok|chặn", db: "ok" }),
+          s("Request đúng định dạng nhưng đòi xóa ghi chú của người khác: dừng ở phân quyền.", ["t>r", "r>v", "v>z! xóa của người khác"], { r: "normal|cho qua", v: "normal|cho qua", z: "ok|chặn", db: "ok" }),
+          s("Bỏ lớp phân quyền: hai lớp kia không thấy gì bất thường, và dữ liệu mất.", ["t>r", "r>v", "v>db xóa"], { r: "normal|cho qua", v: "normal|cho qua", z: "off|đã bỏ", db: "bad|mất dữ liệu" }),
+        ], "Các lớp bổ sung cho nhau, không lớp nào thay được lớp khác."),
+    ],
+
+    "03-bao-mat-api/04-nextjs": [
+      ex("Gọi thẳng Server Action", "Nút Xóa chỉ hiện với chủ ghi chú. Như vậy đã an toàn chưa?",
+        [n("u", "user", "Chủ ghi chú", 0, -0.55), n("t", "thief", "Người khác", 0, 0.55), n("ui", "laptop", "Giao diện", 1.1, -0.55), n("ac", "server", "deleteNote", 2.2), n("dal", "wall", "DAL", 3.1), n("db", "db", "Database", 4)],
+        [
+          s("Chủ ghi chú bấm nút Xóa trên giao diện. Đúng như thiết kế.", ["u>ui bấm Xóa", "ui>ac POST", "ac>db xóa"], { dal: "off|chưa có", db: "ok" }),
+          s("Người khác không thấy nút, nhưng gửi thẳng POST tới action. Giao diện bị bỏ qua hoàn toàn.", ["t>ac POST", "ac>db xóa"], { ac: "bad|không kiểm tra", dal: "off|chưa có", db: "bad|mất ghi chú" }),
+          s("Thêm DAL: mọi truy cập dữ liệu phải qua đây, và DAL kiểm tra chủ sở hữu.", ["t>ac POST", "ac>dal! không phải chủ"], { ac: "normal", dal: "ok|chặn", db: "ok|an toàn" }),
+          s("Chủ ghi chú vẫn xóa được như thường.", ["u>ui bấm Xóa", "ui>ac POST", "ac>dal đúng chủ", "dal>db xóa"], { dal: "ok|cho qua", db: "ok" }),
+        ], "Ẩn nút là để giao diện gọn. Bảo mật nằm ở server."),
+      ex("Prop mang theo mật khẩu", "Trang hồ sơ chỉ hiện tên. Nhưng server gửi gì xuống trình duyệt?",
+        [n("db", "db", "Bảng users", 0), n("sv", "server", "Server Component", 1.2), n("br", "laptop", "Trình duyệt", 2.5), n("t", "thief", "Ai mở DevTools", 3.6)],
+        [
+          s("Server đọc cả dòng dữ liệu, gồm tên, email và hash mật khẩu.", ["db>sv tên, email, hash"], { t: "off" }),
+          s("Truyền cả object user làm prop. Màn hình chỉ hiện tên, nhưng mọi trường đều đã xuống trình duyệt.", ["sv>br cả object user"], { sv: "bad|user={user}", br: "warn|chỉ hiện tên", t: "off" }),
+          s("Ai xem response cũng đọc được hash mật khẩu.", ["br>t hash mật khẩu"], { sv: "bad|user={user}", br: "bad|chứa hash", t: "bad|đọc được" }),
+          s("Sửa: chỉ truyền đúng trường cần hiện.", ["db>sv chỉ lấy tên", "sv>br tên", "br>t! không có gì"], { sv: "ok|chỉ có name", br: "ok|chỉ có tên", t: "normal" }),
+        ], "Mọi prop đưa sang Client Component đều là công khai."),
+    ],
+
+    "03-bao-mat-api/05-checklist": [
+      ex("Webhook thật và webhook giả", "Cổng thanh toán gọi về báo “đơn 88 đã trả tiền”. Làm sao biết đúng là họ?",
+        [n("pay", "ext", "Cổng thanh toán", 0, -0.6), n("t", "thief", "Kẻ giả mạo", 0, 0.6), n("w", "wall", "Kiểm chữ ký", 1.3), n("api", "server", "Server của bạn", 2.3), n("db", "db", "Đơn hàng", 3.5)],
+        [
+          s("Không kiểm tra: ai cũng gửi được tin “đã trả tiền” và nhận hàng miễn phí.", ["t>api đơn 88 đã trả", "api>db giao hàng"], { w: "off|chưa có", api: "bad|tin ngay", db: "bad|mất hàng" }),
+          s("Có chữ ký: cổng thanh toán ký nội dung bằng khóa chung, server tính lại và thấy khớp.", ["pay>w đơn 88 + chữ ký", "w>api khớp", "api>db đã trả"], { pay: "ok", w: "ok|khớp", db: "ok|đã trả" }),
+          s("Kẻ giả mạo không có khóa nên không tạo được chữ ký đúng.", ["t>w! chữ ký sai"], { w: "ok|chặn", db: "ok|an toàn" }),
+          s("Hắn chép một tin thật rồi gửi lại. Mã sự kiện đã xử lý rồi nên bị bỏ qua.", ["t>w tin cũ", "w>api chữ ký đúng", "api>db! trùng mã sự kiện"], { w: "normal|khớp", api: "ok|phát hiện trùng", db: "ok|không đổi" }),
+        ], "Kiểm tra chữ ký trên body gốc, và nhớ những sự kiện đã xử lý."),
+    ],
+  };
+})();

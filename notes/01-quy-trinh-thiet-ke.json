@@ -1,0 +1,85 @@
+{
+  "file": "02-system-design/01-quy-trinh-thiet-ke.md",
+  "concepts": [
+    {
+      "id": "sd",
+      "name": "System Design",
+      "desc": "Chọn đánh đổi phù hợp với yêu cầu.",
+      "quote": "Thiết kế hệ thống là chọn đánh đổi phù hợp với yêu cầu.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "req",
+      "name": "Yêu cầu phi chức năng",
+      "desc": "Quy mô, độ trễ, uptime, mức chấp nhận mất dữ liệu, ngân sách.",
+      "quote": "bao nhiêu người dùng, độ trễ chấp nhận được, uptime",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "estimate",
+      "name": "Ước lượng",
+      "desc": "Biết hệ thống ở cỡ nào trước khi chọn kiến trúc.",
+      "quote": "Mục đích là biết hệ thống ở cỡ nào, sai số vài lần cũng không sao.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "adr",
+      "name": "ADR",
+      "desc": "Mỗi quyết định kiến trúc ghi trong một file ngắn.",
+      "quote": "mỗi quyết định một file ngắn",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "monolith",
+      "name": "Modular monolith",
+      "desc": "Chia module rõ ràng trong một ứng dụng.",
+      "quote": "Hãy chia module rõ ràng trong một ứng dụng.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "micro",
+      "name": "Microservices",
+      "desc": "Nhiều dịch vụ deploy độc lập.",
+      "quote": "Nhiều nhóm cần deploy độc lập",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "sd",
+      "relation": "bắt đầu từ",
+      "target": "req"
+    },
+    {
+      "source": "req",
+      "relation": "dẫn tới",
+      "target": "estimate"
+    },
+    {
+      "source": "sd",
+      "relation": "ghi lại bằng",
+      "target": "adr"
+    },
+    {
+      "source": "sd",
+      "relation": "nên bắt đầu bằng",
+      "target": "monolith"
+    },
+    {
+      "source": "monolith",
+      "relation": "tách ra khi cần thành",
+      "target": "micro"
+    },
+    {
+      "source": "micro",
+      "relation": "cần",
+      "target": "traces"
+    }
+  ]
+}

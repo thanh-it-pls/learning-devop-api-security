@@ -1,0 +1,22 @@
+{
+  "file": "README.md",
+  "concepts": [
+    {
+      "id": "sd",
+      "name": "System Design",
+      "desc": "Bộ tài liệu về quy trình thiết kế, mở rộng, dữ liệu và độ tin cậy.",
+      "quote": "Ôn phỏng vấn system design",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "sec",
+      "name": "Bảo mật API",
+      "desc": "Bộ tài liệu về lỗ hổng, xác thực, phòng thủ và Next.js.",
+      "quote": "Tài liệu DevOps, System Design, Bảo mật API",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

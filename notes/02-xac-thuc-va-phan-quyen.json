@@ -1,0 +1,90 @@
+{
+  "file": "03-bao-mat-api/02-xac-thuc-va-phan-quyen.md",
+  "concepts": [
+    {
+      "id": "authn",
+      "name": "Xác thực",
+      "desc": "Bạn là ai? Thất bại trả 401.",
+      "quote": "bạn là ai? Thất bại trả 401.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "authz",
+      "name": "Phân quyền",
+      "desc": "Bạn được làm gì? Mặc định từ chối.",
+      "quote": "Kiểm tra ở server, mỗi request, gần dữ liệu nhất.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "argon",
+      "name": "Argon2id",
+      "desc": "Thuật toán băm mật khẩu được khuyến nghị.",
+      "quote": "(tối thiểu 19 MiB bộ nhớ, 2 vòng, song song 1).",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "session",
+      "name": "Session cookie",
+      "desc": "Phù hợp cho web app của chính bạn.",
+      "quote": "Đăng xuất phải xóa session ở server, không chỉ xóa cookie.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "jwt",
+      "name": "JWT",
+      "desc": "Token có chữ ký, ai cầm cũng đọc được.",
+      "quote": "JWT là token có chữ ký, không mã hóa: ai cầm cũng đọc được nội dung.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pkce",
+      "name": "OAuth + PKCE",
+      "desc": "Luồng ủy quyền nên dùng, thay implicit grant.",
+      "quote": "Dùng authorization code + PKCE với S256.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "sec",
+      "relation": "cần",
+      "target": "authn"
+    },
+    {
+      "source": "sec",
+      "relation": "cần",
+      "target": "authz"
+    },
+    {
+      "source": "authn",
+      "relation": "lưu mật khẩu bằng",
+      "target": "argon"
+    },
+    {
+      "source": "authn",
+      "relation": "duy trì bằng",
+      "target": "session"
+    },
+    {
+      "source": "authn",
+      "relation": "duy trì bằng",
+      "target": "jwt"
+    },
+    {
+      "source": "pkce",
+      "relation": "cấp token cho",
+      "target": "authn"
+    },
+    {
+      "source": "authz",
+      "relation": "ngăn",
+      "target": "bola"
+    }
+  ]
+}

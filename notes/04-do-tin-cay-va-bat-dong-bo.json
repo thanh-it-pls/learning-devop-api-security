@@ -1,0 +1,103 @@
+{
+  "file": "02-system-design/04-do-tin-cay-va-bat-dong-bo.md",
+  "concepts": [
+    {
+      "id": "retry",
+      "name": "Timeout và retry",
+      "desc": "Chỉ retry lỗi tạm thời, có giới hạn số lần.",
+      "quote": "để các client không cùng thử lại một lúc.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "idem",
+      "name": "Idempotency",
+      "desc": "Gọi một hay nhiều lần đều cho cùng kết quả.",
+      "quote": "Gọi một lần hay nhiều lần đều cho cùng kết quả.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "breaker",
+      "name": "Circuit breaker",
+      "desc": "Ngừng gọi dịch vụ đang hỏng một lúc.",
+      "quote": "Dịch vụ kia đang hỏng thì ngừng gọi một lúc, báo lỗi ngay",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "queue",
+      "name": "Hàng đợi",
+      "desc": "Đưa việc chậm ra khỏi request.",
+      "quote": "Đưa việc chậm hoặc không cần trả lời ngay ra khỏi request",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "dlq",
+      "name": "Dead-letter queue",
+      "desc": "Nơi giữ message lỗi nhiều lần.",
+      "quote": "cho message lỗi nhiều lần, và cảnh báo khi nó có message.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "outbox",
+      "name": "Transactional outbox",
+      "desc": "Ghi dữ liệu và message trong cùng giao dịch.",
+      "quote": "Một tiến trình khác đọc outbox rồi gửi đi.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "saga",
+      "name": "Saga",
+      "desc": "Giao dịch qua nhiều dịch vụ, mỗi bước có thao tác bù.",
+      "quote": "chia thành các bước, mỗi bước có thao tác bù.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "sd",
+      "relation": "chịu lỗi bằng",
+      "target": "retry"
+    },
+    {
+      "source": "retry",
+      "relation": "chỉ an toàn khi có",
+      "target": "idem"
+    },
+    {
+      "source": "breaker",
+      "relation": "bổ sung cho",
+      "target": "retry"
+    },
+    {
+      "source": "sd",
+      "relation": "xử lý bất đồng bộ bằng",
+      "target": "queue"
+    },
+    {
+      "source": "queue",
+      "relation": "đòi hỏi consumer",
+      "target": "idem"
+    },
+    {
+      "source": "queue",
+      "relation": "cần",
+      "target": "dlq"
+    },
+    {
+      "source": "outbox",
+      "relation": "gửi message an toàn vào",
+      "target": "queue"
+    },
+    {
+      "source": "micro",
+      "relation": "có thể cần",
+      "target": "saga"
+    }
+  ]
+}

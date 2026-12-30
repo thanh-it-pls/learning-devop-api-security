@@ -1,0 +1,103 @@
+{
+  "file": "01-devops/04-ha-tang-va-kubernetes.md",
+  "concepts": [
+    {
+      "id": "iac",
+      "name": "Infrastructure as Code",
+      "desc": "Hạ tầng khai báo bằng code, review qua PR.",
+      "quote": "Khai báo hạ tầng bằng code, lưu trong Git, review qua PR.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "k8s",
+      "name": "Kubernetes",
+      "desc": "Hợp khi có nhiều dịch vụ, cần co giãn và có người vận hành.",
+      "quote": "Dấu hiệu nên cân nhắc Kubernetes",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pod",
+      "name": "Pod",
+      "desc": "Đơn vị chạy nhỏ nhất trong Kubernetes.",
+      "quote": "Đơn vị chạy nhỏ nhất, gồm một hoặc vài container",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "gateway",
+      "name": "Gateway API",
+      "desc": "Cách đưa traffic vào cluster cho hệ thống mới.",
+      "quote": "Hệ thống mới nên dùng Gateway API",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "readiness",
+      "name": "Readiness probe",
+      "desc": "Thất bại thì Pod ngừng nhận traffic mới.",
+      "quote": "Pod bị rút khỏi Service, không nhận traffic mới. Không restart.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "liveness",
+      "name": "Liveness probe",
+      "desc": "Thất bại thì container bị restart.",
+      "quote": "Liveness chỉ nên kiểm tra chính tiến trình đó.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "gitops",
+      "name": "GitOps",
+      "desc": "Trạng thái mong muốn của cluster nằm trong Git.",
+      "quote": "Trạng thái mong muốn của cluster nằm trong Git.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "devops",
+      "relation": "dùng",
+      "target": "iac"
+    },
+    {
+      "source": "k8s",
+      "relation": "quản lý",
+      "target": "pod"
+    },
+    {
+      "source": "pod",
+      "relation": "chứa",
+      "target": "container"
+    },
+    {
+      "source": "gateway",
+      "relation": "đưa traffic vào",
+      "target": "k8s"
+    },
+    {
+      "source": "readiness",
+      "relation": "kiểm tra",
+      "target": "pod"
+    },
+    {
+      "source": "liveness",
+      "relation": "kiểm tra",
+      "target": "pod"
+    },
+    {
+      "source": "gitops",
+      "relation": "đồng bộ",
+      "target": "k8s"
+    },
+    {
+      "source": "k8s",
+      "relation": "đòi hỏi app",
+      "target": "stateless"
+    }
+  ]
+}

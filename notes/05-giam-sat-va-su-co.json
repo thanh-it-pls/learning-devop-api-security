@@ -1,0 +1,106 @@
+{
+  "file": "01-devops/05-giam-sat-va-su-co.md",
+  "concepts": [
+    {
+      "id": "metrics",
+      "name": "Metrics",
+      "desc": "Cho biết có vấn đề không và mức độ nào.",
+      "quote": "Có vấn đề không, mức độ nào?",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "traces",
+      "name": "Traces",
+      "desc": "Cho biết chậm hoặc lỗi ở đâu.",
+      "quote": "Chậm hoặc lỗi ở đâu?",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "logs",
+      "name": "Log có cấu trúc",
+      "desc": "JSON ra stdout, có requestId xuyên suốt.",
+      "quote": "Ghi JSON ra stdout, có requestId xuyên suốt các dịch vụ.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "golden",
+      "name": "Four golden signals",
+      "desc": "Latency, traffic, errors, saturation.",
+      "quote": "latency, traffic, errors, saturation (mức độ đầy của tài nguyên).",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "slo",
+      "name": "SLO",
+      "desc": "Mục tiêu nội bộ cho độ tin cậy.",
+      "quote": "mục tiêu nội bộ. Ví dụ: 99,9% trong 30 ngày.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "budget",
+      "name": "Error budget",
+      "desc": "Phần được phép hỏng.",
+      "quote": "phần được phép hỏng, bằng 100% trừ SLO.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "postmortem",
+      "name": "Postmortem",
+      "desc": "Phân tích sự cố, không đổ lỗi cá nhân.",
+      "quote": "Mẫu postmortem (không đổ lỗi cá nhân)",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "backup",
+      "name": "Backup",
+      "desc": "Phải khôi phục thử mới tin được.",
+      "quote": "Backup chưa từng khôi phục thử thì chưa thể tin là dùng được.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "devops",
+      "relation": "cần",
+      "target": "metrics"
+    },
+    {
+      "source": "metrics",
+      "relation": "đi cùng",
+      "target": "traces"
+    },
+    {
+      "source": "traces",
+      "relation": "đi cùng",
+      "target": "logs"
+    },
+    {
+      "source": "golden",
+      "relation": "là nhóm",
+      "target": "metrics"
+    },
+    {
+      "source": "slo",
+      "relation": "xác định",
+      "target": "budget"
+    },
+    {
+      "source": "metrics",
+      "relation": "dùng để đo",
+      "target": "slo"
+    },
+    {
+      "source": "postmortem",
+      "relation": "là một bước xử lý sự cố của",
+      "target": "devops"
+    }
+  ]
+}

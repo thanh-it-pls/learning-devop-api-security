@@ -1,0 +1,51 @@
+{
+  "file": "03-bao-mat-api/04-nextjs.md",
+  "concepts": [
+    {
+      "id": "action",
+      "name": "Server Action",
+      "desc": "Là API công khai, phải kiểm tra quyền bên trong.",
+      "quote": "Người khác có thể gọi trực tiếp, không cần qua giao diện.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "dal",
+      "name": "Data Access Layer",
+      "desc": "Một module server kiểm tra quyền và trả dữ liệu tối thiểu.",
+      "quote": "Module này kiểm tra quyền và chỉ trả các trường cần thiết.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "proxy",
+      "name": "Next.js Proxy",
+      "desc": "Dùng để chuyển hướng sớm, không phải lớp phân quyền duy nhất.",
+      "quote": "Từ Next.js 16, middleware đổi tên thành proxy.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "action",
+      "relation": "gọi qua",
+      "target": "dal"
+    },
+    {
+      "source": "dal",
+      "relation": "thực hiện",
+      "target": "authz"
+    },
+    {
+      "source": "proxy",
+      "relation": "không thay thế",
+      "target": "authz"
+    },
+    {
+      "source": "action",
+      "relation": "cần",
+      "target": "validate"
+    }
+  ]
+}

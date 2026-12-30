@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bản đồ kiến thức 3D</title>
+<style>
+  body { margin: 0; font-family: sans-serif; background: #f4ebe0; }
+  #info { position: fixed; top: 10px; right: 10px; width: 300px; max-height: 90vh;
+          overflow: auto; padding: 12px; background: #fff; color: #111;
+          border-radius: 8px; white-space: pre-wrap; }
+</style>
+<a href="index.html" style="position:fixed;top:14px;left:14px;z-index:1;color:#1d1b18">← Về danh sách bài</a>
+<div id="graph"></div>
+<div id="info">Bấm vào một khái niệm để xem chi tiết.</div>
+<script src="3d-force-graph.min.js"></script>
+<script src="graph.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const g = new ForceGraph3D(document.getElementById('graph'))
+  .graphData(window.GRAPH)
+  .backgroundColor('#f4ebe0')
+  .linkColor(() => '#4a4238')
+  .nodeAutoColorBy('file')
+  .nodeLabel(n => esc(n.name))
+  .linkLabel(l => esc(l.relation))
+  .linkDirectionalArrowLength(4)
+  .linkDirectionalArrowRelPos(1)
+  .onNodeClick(n => {
+    document.getElementById('info').textContent =
+      `${n.name}\n\n${n.desc}\n\nNguồn: ${n.file}, trang ${n.page ?? '?'}\n“${n.quote}”\n` +
+      (n.verified ? '✔ Trích dẫn khớp' : '⚠ Cần kiểm tra lại');
+    g.cameraPosition({ x: n.x, y: n.y, z: n.z + 150 }, n, 1000);
+  });
+</script>

@@ -1,0 +1,98 @@
+{
+  "file": "01-devops/02-ci-cd.md",
+  "concepts": [
+    {
+      "id": "trunk",
+      "name": "Trunk-based",
+      "desc": "Nhánh sống ngắn, gộp vào main liên tục.",
+      "quote": "Trunk-based: nhánh sống ngắn (dưới 1–2 ngày), gộp vào main liên tục",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pinsha",
+      "name": "Ghim action theo SHA",
+      "desc": "Tránh việc tag bị trỏ sang mã độc.",
+      "quote": "Tag như @v7 có thể bị trỏ sang commit khác.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "oidc",
+      "name": "OIDC cho CI",
+      "desc": "CI vào cloud mà không lưu khóa dài hạn.",
+      "quote": "thay vì lưu access key dài hạn trong GitHub Secrets.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "rolling",
+      "name": "Rolling deploy",
+      "desc": "Thay dần từng bản sao của ứng dụng.",
+      "quote": "Thay dần từng bản sao",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "canary",
+      "name": "Canary",
+      "desc": "Tăng traffic từng bước và theo dõi chỉ số.",
+      "quote": "1% → 10% → 100%, theo dõi chỉ số mỗi bước",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "flag",
+      "name": "Feature flag",
+      "desc": "Bật tắt tính năng mà không cần deploy lại.",
+      "quote": "Tính năng lỗi thì tắt flag, không cần deploy lại.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "expand",
+      "name": "Expand rồi contract",
+      "desc": "Đổi schema từng bước để code cũ và mới chạy cùng lúc.",
+      "quote": "Khi rolling deploy, code cũ và code mới chạy cùng lúc trên cùng DB.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "trunk",
+      "relation": "cần",
+      "target": "flag"
+    },
+    {
+      "source": "trunk",
+      "relation": "là cách chia nhánh cho",
+      "target": "ci"
+    },
+    {
+      "source": "pinsha",
+      "relation": "bảo vệ",
+      "target": "ci"
+    },
+    {
+      "source": "oidc",
+      "relation": "bảo vệ",
+      "target": "ci"
+    },
+    {
+      "source": "cd",
+      "relation": "triển khai bằng",
+      "target": "rolling"
+    },
+    {
+      "source": "cd",
+      "relation": "triển khai bằng",
+      "target": "canary"
+    },
+    {
+      "source": "rolling",
+      "relation": "đòi hỏi",
+      "target": "expand"
+    }
+  ]
+}

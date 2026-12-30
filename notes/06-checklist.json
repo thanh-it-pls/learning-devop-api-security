@@ -1,0 +1,33 @@
+{
+  "file": "01-devops/06-checklist.md",
+  "concepts": [
+    {
+      "id": "backup",
+      "name": "Backup",
+      "desc": "Phải khôi phục thử mới tin được.",
+      "quote": "Backup DB tự động và đã khôi phục thử",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "slsa",
+      "name": "SBOM và SLSA",
+      "desc": "Ký image và ghi nguồn gốc build khi quy mô lớn.",
+      "quote": "SBOM, ký image, nguồn gốc build theo SLSA",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "slsa",
+      "relation": "bảo vệ",
+      "target": "artifact"
+    },
+    {
+      "source": "devops",
+      "relation": "yêu cầu",
+      "target": "backup"
+    }
+  ]
+}

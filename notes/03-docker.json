@@ -1,0 +1,64 @@
+{
+  "file": "01-devops/03-docker.md",
+  "concepts": [
+    {
+      "id": "image",
+      "name": "Docker image",
+      "desc": "Gói chỉ đọc chứa code, runtime và thư viện.",
+      "quote": "gói chỉ đọc gồm code, runtime, thư viện.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "container",
+      "name": "Container",
+      "desc": "Tiến trình cô lập chạy từ image.",
+      "quote": "một tiến trình chạy từ image, được cô lập.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "multistage",
+      "name": "Build nhiều stage",
+      "desc": "Giữ công cụ build ngoài image cuối.",
+      "quote": "công cụ build không lọt vào image cuối.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "standalone",
+      "name": "Next.js standalone",
+      "desc": "Chỉ gom các file cần để chạy.",
+      "quote": "Bật standalone để Next.js chỉ gom các file cần chạy",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "image",
+      "relation": "là một loại",
+      "target": "artifact"
+    },
+    {
+      "source": "container",
+      "relation": "chạy từ",
+      "target": "image"
+    },
+    {
+      "source": "multistage",
+      "relation": "làm gọn",
+      "target": "image"
+    },
+    {
+      "source": "standalone",
+      "relation": "làm gọn",
+      "target": "image"
+    },
+    {
+      "source": "container",
+      "relation": "cần",
+      "target": "sigterm"
+    }
+  ]
+}

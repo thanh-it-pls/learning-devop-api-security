@@ -1,0 +1,98 @@
+{
+  "file": "02-system-design/03-du-lieu.md",
+  "concepts": [
+    {
+      "id": "postgres",
+      "name": "PostgreSQL",
+      "desc": "Lựa chọn mặc định cho database.",
+      "quote": "Chỉ thêm loại khác khi đo được nhu cầu cụ thể.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "index",
+      "name": "Index",
+      "desc": "Đọc nhanh hơn, ghi chậm hơn.",
+      "quote": "Index giúp đọc nhanh, đổi lại ghi chậm hơn và tốn chỗ.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cursor",
+      "name": "Phân trang bằng cursor",
+      "desc": "Tốc độ đều ở mọi trang, nhưng không nhảy trang được.",
+      "quote": "Đổi lại, không nhảy thẳng tới trang 57 được.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "isolation",
+      "name": "Mức cô lập giao dịch",
+      "desc": "Phần của ACID hay gây lỗi khi chạy song song.",
+      "quote": "Phần hay gây lỗi là Isolation",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "replication",
+      "name": "Replication",
+      "desc": "Ghi vào bản chính, đọc từ bản sao.",
+      "quote": "ghi vào bản chính, đọc từ bản sao.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "sharding",
+      "name": "Sharding",
+      "desc": "Chia dữ liệu theo khóa sang nhiều máy.",
+      "quote": "Chia dữ liệu theo khóa sang nhiều máy khi một máy không còn đủ",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cap",
+      "name": "CAP và PACELC",
+      "desc": "Chọn nhất quán hay sẵn sàng khi mạng bị chia cắt.",
+      "quote": "Quyết định theo từng tính năng, không phải cho cả hệ thống",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "sd",
+      "relation": "lưu dữ liệu bằng",
+      "target": "postgres"
+    },
+    {
+      "source": "index",
+      "relation": "tăng tốc đọc cho",
+      "target": "postgres"
+    },
+    {
+      "source": "cursor",
+      "relation": "cần",
+      "target": "index"
+    },
+    {
+      "source": "isolation",
+      "relation": "là tính chất giao dịch của",
+      "target": "postgres"
+    },
+    {
+      "source": "replication",
+      "relation": "mở rộng đọc cho",
+      "target": "postgres"
+    },
+    {
+      "source": "sharding",
+      "relation": "là bước sau",
+      "target": "replication"
+    },
+    {
+      "source": "cap",
+      "relation": "giải thích đánh đổi của",
+      "target": "replication"
+    }
+  ]
+}

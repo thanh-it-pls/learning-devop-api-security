@@ -1,0 +1,93 @@
+{
+  "file": "01-devops/01-tong-quan.md",
+  "concepts": [
+    {
+      "id": "devops",
+      "name": "DevOps",
+      "desc": "Cùng một nhóm lo từ lúc viết code đến lúc phần mềm chạy ổn định.",
+      "quote": "DevOps là cách làm việc trong đó cùng một nhóm chịu trách nhiệm từ lúc viết code đến lúc phần mềm chạy ổn định cho người dùng.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ci",
+      "name": "Continuous Integration",
+      "desc": "Mỗi lần gộp code đều được build và test tự động.",
+      "quote": "Gộp code thường xuyên; mỗi lần gộp đều được build và test tự động",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cd",
+      "name": "Continuous Delivery",
+      "desc": "Bản build luôn sẵn sàng để đưa lên production.",
+      "quote": "Bản build luôn sẵn sàng để deploy, con người bấm nút",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "artifact",
+      "name": "Artifact",
+      "desc": "Kết quả build, tạo một lần và dùng cho mọi môi trường.",
+      "quote": "build một lần rồi dùng cho mọi môi trường",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "dora",
+      "name": "DORA metrics",
+      "desc": "Năm chỉ số đo hiệu quả đưa phần mềm ra production.",
+      "quote": "DORA hiện dùng năm chỉ số, không còn là \"four keys\".",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "stateless",
+      "name": "Tiến trình không trạng thái",
+      "desc": "Dữ liệu nằm ngoài tiến trình để restart và chạy nhiều bản được.",
+      "quote": "Lưu trong RAM thì mất khi restart và sai khi chạy nhiều bản.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "sigterm",
+      "name": "Tắt êm",
+      "desc": "Nhận SIGTERM, xử lý nốt request rồi mới thoát.",
+      "quote": "Nhận SIGTERM thì xử lý nốt request đang dở rồi mới thoát.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "devops",
+      "relation": "dùng",
+      "target": "ci"
+    },
+    {
+      "source": "ci",
+      "relation": "mở đường cho",
+      "target": "cd"
+    },
+    {
+      "source": "ci",
+      "relation": "tạo ra",
+      "target": "artifact"
+    },
+    {
+      "source": "dora",
+      "relation": "đo hiệu quả của",
+      "target": "devops"
+    },
+    {
+      "source": "stateless",
+      "relation": "là nguyên tắc nền của",
+      "target": "devops"
+    },
+    {
+      "source": "sigterm",
+      "relation": "là nguyên tắc nền của",
+      "target": "devops"
+    }
+  ]
+}

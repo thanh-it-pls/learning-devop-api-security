@@ -1,0 +1,56 @@
+{
+  "file": "02-system-design/05-bai-tap-mau.md",
+  "concepts": [
+    {
+      "id": "shortlink",
+      "name": "Bài tập: rút gọn link",
+      "desc": "Trọng tâm là luồng đọc và cache.",
+      "quote": "Một DB là đủ; trọng tâm là cache.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "optimistic",
+      "name": "Optimistic locking",
+      "desc": "Dùng cột version khi hai người cùng sửa.",
+      "quote": "Không có dòng nào đổi thì trả 409 và cho người dùng xem bản mới.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "notify",
+      "name": "Bài tập: gửi thông báo",
+      "desc": "Mỗi kênh một hàng đợi riêng.",
+      "quote": "Mỗi kênh một hàng đợi riêng, để SMS nghẽn không kéo chậm email.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "shortlink",
+      "relation": "luyện tập",
+      "target": "cacheaside"
+    },
+    {
+      "source": "shortlink",
+      "relation": "dùng",
+      "target": "ratelimit"
+    },
+    {
+      "source": "notify",
+      "relation": "luyện tập",
+      "target": "queue"
+    },
+    {
+      "source": "notify",
+      "relation": "dùng",
+      "target": "outbox"
+    },
+    {
+      "source": "optimistic",
+      "relation": "tránh ghi đè trong",
+      "target": "postgres"
+    }
+  ]
+}

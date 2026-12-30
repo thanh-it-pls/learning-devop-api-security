@@ -1,0 +1,59 @@
+{
+  "file": "03-bao-mat-api/01-owasp-api-top-10.md",
+  "concepts": [
+    {
+      "id": "owasp",
+      "name": "OWASP API Top 10",
+      "desc": "Danh sách rủi ro dành riêng cho API, bản 2023.",
+      "quote": "ba trong năm mục đầu là lỗi phân quyền.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "bola",
+      "name": "BOLA",
+      "desc": "Đổi ID là xem được dữ liệu người khác.",
+      "quote": "Đổi ID trong URL là xem được dữ liệu người khác.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "massassign",
+      "name": "Mass assignment",
+      "desc": "Client gửi thêm trường và server lưu luôn.",
+      "quote": "client gửi thêm \"role\": \"admin\" và server lưu luôn.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ssrf",
+      "name": "SSRF",
+      "desc": "Server bị lừa gọi vào mạng nội bộ.",
+      "quote": "Server tải URL do người dùng đưa, kẻ tấn công trỏ vào mạng nội bộ",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "sec",
+      "relation": "học từ",
+      "target": "owasp"
+    },
+    {
+      "source": "owasp",
+      "relation": "gồm",
+      "target": "bola"
+    },
+    {
+      "source": "owasp",
+      "relation": "gồm",
+      "target": "massassign"
+    },
+    {
+      "source": "owasp",
+      "relation": "gồm",
+      "target": "ssrf"
+    }
+  ]
+}

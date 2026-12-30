@@ -1,0 +1,77 @@
+{
+  "file": "02-system-design/02-mo-rong-va-cache.md",
+  "concepts": [
+    {
+      "id": "horizontal",
+      "name": "Mở rộng ngang",
+      "desc": "Thêm máy thay vì tăng cỡ máy.",
+      "quote": "Cần app không giữ trạng thái và có load balancer.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "lb",
+      "name": "Load balancer",
+      "desc": "Phân phối request và loại máy hỏng.",
+      "quote": "Cần health check để loại máy hỏng.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cdn",
+      "name": "CDN và header cache",
+      "desc": "Cache gần người dùng, nhanh nhưng khó xóa.",
+      "quote": "Càng gần người dùng càng nhanh, nhưng càng khó xóa.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "cacheaside",
+      "name": "Cache-aside",
+      "desc": "Đọc cache trước, không có thì đọc DB rồi ghi cache.",
+      "quote": "App đọc cache, không có thì đọc DB rồi ghi cache",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "stampede",
+      "name": "Cache stampede",
+      "desc": "Key nóng hết hạn làm request dồn vào DB.",
+      "quote": "Key nóng hết hạn, hàng nghìn request cùng vào DB",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": [
+    {
+      "source": "sd",
+      "relation": "mở rộng bằng",
+      "target": "horizontal"
+    },
+    {
+      "source": "horizontal",
+      "relation": "cần",
+      "target": "lb"
+    },
+    {
+      "source": "horizontal",
+      "relation": "cần",
+      "target": "stateless"
+    },
+    {
+      "source": "sd",
+      "relation": "giảm tải bằng",
+      "target": "cacheaside"
+    },
+    {
+      "source": "cdn",
+      "relation": "là tầng ngoài của",
+      "target": "cacheaside"
+    },
+    {
+      "source": "stampede",
+      "relation": "là lỗi của",
+      "target": "cacheaside"
+    }
+  ]
+}
