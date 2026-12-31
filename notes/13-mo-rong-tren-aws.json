@@ -1,0 +1,22 @@
+{
+  "file": "02-system-design/13-mo-rong-tren-aws.md",
+  "concepts": [
+    {
+      "id": "13-0",
+      "name": "Mở rộng theo điểm nghẽn",
+      "desc": "Đo rồi mới sửa đúng chỗ.",
+      "quote": "đo tải → tìm chỗ nghẽn → sửa đúng chỗ đó → đo lại",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "13-1",
+      "name": "Autoscaling",
+      "desc": "Tự thêm bớt máy theo tải.",
+      "quote": "Tải lên xuống theo giờ",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

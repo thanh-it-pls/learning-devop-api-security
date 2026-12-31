@@ -1,0 +1,30 @@
+{
+  "file": "02-system-design/11-pastebin-va-mint.md",
+  "concepts": [
+    {
+      "id": "11-0",
+      "name": "Base62",
+      "desc": "Mã hóa dùng chữ và số, hợp cho URL.",
+      "quote": "chữ và số, dùng được trong URL",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "11-1",
+      "name": "Object storage",
+      "desc": "Nơi giữ nội dung file lớn.",
+      "quote": "giữ nội dung.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "11-2",
+      "name": "Phân loại giao dịch",
+      "desc": "Bảng tra người bán ra danh mục.",
+      "quote": "bảng tra người bán → danh mục",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

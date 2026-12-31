@@ -350,6 +350,198 @@ window.CONTENT = [
      }
     ],
     "md": "Hãy tự làm 20–30 phút theo [sáu bước](01-quy-trinh-thiet-ke.md) trước khi đọc lời giải. Mỗi lời giải là một phương án hợp lý, không phải đáp án duy nhất.\n\n## Bài 1: Rút gọn link\n\n**Yêu cầu:** tạo link ngắn, chuyển hướng, đếm lượt bấm. 10 triệu link mới mỗi tháng, đọc gấp 100 lần ghi.\n\n**Ước lượng:** ghi khoảng 4 req/s, đọc khoảng 400 req/s, cao điểm vài nghìn. Mỗi link 500 byte: khoảng 60 GB mỗi năm. Một DB là đủ; trọng tâm là cache.\n\n**Sinh mã ngắn:**\n\n| Cách | Ưu | Nhược |\n|---|---|---|\n| Hash URL rồi cắt ngắn | Không cần bộ đếm | Trùng, phải xử lý va chạm |\n| Số tăng dần đổi sang base62 | Ngắn, không trùng | Đoán được link kế tiếp |\n| 7 ký tự base62 ngẫu nhiên, có ràng buộc unique | Khó đoán, đơn giản | Hiếm khi phải sinh lại |\n\nChọn cách ngẫu nhiên: 62⁷ ≈ 3,5 nghìn tỷ khả năng. Phải dùng bộ sinh ngẫu nhiên an toàn, không dùng `Math.random()`.\n\n**Luồng đọc:** CDN hoặc Redis → DB → trả `302`. Dùng `301` thì trình duyệt nhớ luôn, không đếm được các lần sau và không đổi đích được.\n\n**Đếm lượt bấm:** đẩy sự kiện vào hàng đợi, worker cộng dồn theo lô. Không ghi DB trong luồng chuyển hướng.\n\n**Bảo mật:** chỉ cho phép `http` và `https`, rate limit việc tạo, kiểm tra danh sách link lừa đảo.\n\n## Bài 2: Mở rộng app ghi chú\n\n**Yêu cầu:** từ app chạy một máy lên 100.000 người dùng mỗi ngày, có đăng nhập, chia sẻ, tìm kiếm.\n\n| Giai đoạn | Kiến trúc | Vì sao |\n|---|---|---|\n| Học tập | Mảng trong RAM | Nhanh để thử, mất khi restart |\n| Có người dùng thật | Next.js + Postgres được quản lý | Dữ liệu bền, có backup |\n| Vài nghìn người dùng mỗi ngày | Thêm CDN, giám sát, hàng đợi email | Trải nghiệm và vận hành |\n| 100.000 người dùng mỗi ngày | 2–4 bản app, Redis dùng chung, replica đọc | Chịu lỗi, giảm tải DB |\n\n**Mô hình dữ liệu:**\n\n```sql\nCREATE TABLE notes (\n  id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),\n  owner_id    uuid NOT NULL REFERENCES users(id),\n  title       text NOT NULL CHECK (length(title) BETWEEN 1 AND 200),\n  content     text NOT NULL DEFAULT '',\n  version     int  NOT NULL DEFAULT 1,\n  created_at  timestamptz NOT NULL DEFAULT now(),\n  updated_at  timestamptz NOT NULL DEFAULT now()\n);\nCREATE INDEX notes_owner_created ON notes (owner_id, created_at DESC, id DESC);\n\nCREATE TABLE note_shares (\n  note_id  uuid NOT NULL REFERENCES notes(id) ON DELETE CASCADE,\n  user_id  uuid NOT NULL REFERENCES users(id) ON DELETE CASCADE,\n  role     text NOT NULL CHECK (role IN ('viewer', 'editor')),\n  PRIMARY KEY (note_id, user_id)\n);\n```\n\n**Hai người cùng sửa:** dùng optimistic locking. `UPDATE ... SET version = version + 1 WHERE id = $1 AND version = $2`. Không có dòng nào đổi thì trả `409` và cho người dùng xem bản mới. Muốn cùng gõ thời gian thực thì mới cần CRDT hoặc OT, phức tạp hơn nhiều.\n\n**Tìm kiếm:** bắt đầu bằng full-text của Postgres. Tiếng Việt cần thêm bước bỏ dấu (extension `unaccent`).\n\n## Bài 3: Gửi thông báo\n\n**Yêu cầu:** gửi email, push, SMS; không gửi trùng; tôn trọng tùy chọn của người dùng.\n\n```mermaid\nflowchart LR\n  S[Dịch vụ nghiệp vụ] --> O[(Outbox)]\n  O --> Q[[Hàng đợi]]\n  Q --> D[Lọc theo tùy chọn, chống trùng]\n  D --> E[[Email]] --> EP[Nhà cung cấp email]\n  D --> P[[Push]] --> PP[APNs / FCM]\n  D --> M[[SMS]] --> MP[Nhà cung cấp SMS]\n```\n\n- Mỗi kênh một hàng đợi riêng, để SMS nghẽn không kéo chậm email.\n- Chống trùng bằng khóa unique `(event_id, user_id, channel)`. Tuyệt đối không trùng là không thể: gửi xong mà chết trước khi ghi nhận thì sẽ gửi lại. Dùng idempotency key của nhà cung cấp nếu có.\n- Tách hàng đợi ưu tiên: mã OTP không phải chờ sau 1 triệu email quảng cáo.\n- Retry với backoff, lỗi mãi thì vào dead-letter queue.\n\n## Tự kiểm tra thiết kế\n\n- [ ] Yêu cầu và con số được ghi ra\n- [ ] Biết từng thành phần chết thì chuyện gì xảy ra\n- [ ] Mọi lời gọi mạng có timeout\n- [ ] Retry chỉ dùng cho thao tác idempotent\n- [ ] Biết dữ liệu nào được phép cũ, và cũ bao lâu\n- [ ] Biết nút thắt đầu tiên khi tải tăng 10 lần\n- [ ] Phân quyền nằm trong thiết kế, không để làm sau\n- [ ] Không có thành phần nào mà bạn không giải thích được lý do\n"
+   },
+   {
+    "id": "06-san-sang-va-nhat-quan",
+    "title": "Hiệu năng, sẵn sàng và nhất quán",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Latency và throughput",
+      "desc": "Thời gian một việc và số việc mỗi đơn vị thời gian."
+     },
+     {
+      "name": "Mức nhất quán",
+      "desc": "Yếu, cuối cùng, mạnh."
+     },
+     {
+      "name": "Failover",
+      "desc": "Máy dự phòng tiếp quản khi máy chính chết."
+     },
+     {
+      "name": "Nối tiếp và song song",
+      "desc": "Cách ghép ảnh hưởng tới độ sẵn sàng."
+     }
+    ],
+    "md": "## Hiệu năng khác khả năng mở rộng\n\n- **Vấn đề hiệu năng**: hệ thống chậm ngay cả khi chỉ có một người dùng.\n- **Vấn đề mở rộng**: một người dùng thì nhanh, đông người thì chậm.\n\nHệ thống mở rộng được khi thêm tài nguyên thì sức phục vụ tăng tương ứng.\n\n## Độ trễ và thông lượng\n\n- **Latency**: thời gian để xong một việc.\n- **Throughput**: số việc xong trong một đơn vị thời gian.\n\nMục tiêu thường gặp là thông lượng cao nhất trong khi độ trễ vẫn chấp nhận được. Gom lô làm tăng thông lượng nhưng từng việc phải chờ lâu hơn.\n\n## Ba mức nhất quán\n\n| Mức | Sau khi ghi, lần đọc sau | Ví dụ |\n|---|---|---|\n| Yếu | Có thể thấy, có thể không | Gọi video, game thời gian thực |\n| Cuối cùng | Sẽ thấy, sau một lúc | DNS, email |\n| Mạnh | Thấy ngay | Database quan hệ, hệ thống file |\n\n## Chuyển đổi dự phòng (failover)\n\n- **Active-passive**: một máy phục vụ, một máy chờ. Máy chờ theo dõi nhịp tim (heartbeat); mất nhịp thì tiếp quản địa chỉ. Máy chờ đang bật sẵn thì gián đoạn ngắn hơn máy phải khởi động.\n- **Active-active**: cả hai cùng phục vụ và chia tải. Phía gọi, DNS hoặc load balancer phải biết cả hai.\n\nCái giá: thêm máy, thêm phức tạp, và có thể mất dữ liệu chưa kịp sao chép khi máy chính chết.\n\n## Sẵn sàng tính bằng số 9\n\n| Mức | Ngừng tối đa mỗi năm | Mỗi tháng |\n|---|---|---|\n| 99,9% | khoảng 8 giờ 46 phút | khoảng 44 phút |\n| 99,99% | khoảng 53 phút | khoảng 4 phút 23 giây |\n\n## Nối tiếp và song song\n\n- **Nối tiếp** (cần cả hai): nhân các tỷ lệ. 99,9% × 99,9% ≈ **99,8%**.\n- **Song song** (cần một trong hai): 1 − (0,1% × 0,1%) = **99,9999%**.\n\nCông thức song song giả định hai máy hỏng độc lập. Cùng nguồn điện, cùng vùng hoặc cùng bản code lỗi thì thực tế thấp hơn nhiều.\n\n## CAP nhắc lại\n\nPrimer phát biểu CAP là chọn hai trong ba. Cách hiểu chính xác hơn nằm ở [bài Dữ liệu](03-du-lieu.md): khi mạng chia cắt thì phải chọn **CP** (báo lỗi để giữ đúng) hoặc **AP** (vẫn trả lời, có thể cũ).\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú.\n"
+   },
+   {
+    "id": "07-dns-cdn-proxy",
+    "title": "DNS, CDN, reverse proxy và tầng ứng dụng",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "DNS",
+      "desc": "Đổi tên miền thành địa chỉ IP, cache theo TTL."
+     },
+     {
+      "name": "Push và Pull CDN",
+      "desc": "Bạn đẩy file lên, hoặc CDN tự kéo."
+     },
+     {
+      "name": "Reverse proxy",
+      "desc": "Mặt tiền đứng trước server."
+     },
+     {
+      "name": "Service discovery",
+      "desc": "Giúp các dịch vụ tìm thấy nhau."
+     }
+    ],
+    "md": "## DNS\n\nDNS đổi tên miền thành địa chỉ IP. Kết quả được cache ở trình duyệt, hệ điều hành và máy chủ DNS trung gian theo **TTL**, nên đổi bản ghi không có hiệu lực ngay.\n\n| Bản ghi | Ý nghĩa |\n|---|---|\n| A | Tên trỏ tới địa chỉ IPv4 |\n| AAAA | Tên trỏ tới địa chỉ IPv6 |\n| CNAME | Tên trỏ tới một tên khác |\n| NS | Máy chủ DNS quản lý tên miền |\n| MX | Máy chủ nhận email |\n\nDịch vụ DNS có thể định tuyến theo trọng số, theo độ trễ hoặc theo vị trí địa lý.\n\n## CDN: đẩy hay kéo\n\n| | Push CDN | Pull CDN |\n|---|---|---|\n| Ai đưa file lên | Bạn tải lên khi file đổi | CDN tự lấy khi có người hỏi lần đầu |\n| Ưu | Kiểm soát được, ít lưu lượng về máy gốc | Ít việc phải làm, chỉ giữ file được dùng |\n| Nhược | Tốn chỗ, phải tự quản | Lượt đầu chậm; hết TTL có thể kéo lại file không đổi |\n| Hợp với | Ít traffic, nội dung ít đổi | Traffic lớn |\n\n## Reverse proxy và load balancer\n\n**Reverse proxy** đứng trước server, là mặt tiền duy nhất mà client thấy. Nó che giấu máy phía sau, kết thúc TLS, nén, cache và phục vụ file tĩnh.\n\n| | Reverse proxy | Load balancer |\n|---|---|---|\n| Có ích khi | Chỉ một server cũng đáng dùng | Có nhiều server cùng việc |\n| Việc chính | Bảo vệ, cache, nén, TLS | Chia tải, loại máy hỏng |\n\nnginx và HAProxy làm được cả hai. Một proxy đơn lẻ vẫn là điểm hỏng duy nhất.\n\n## Tầng ứng dụng và service discovery\n\nTách tầng web khỏi tầng ứng dụng để mở rộng và cấu hình riêng. Khi có nhiều dịch vụ nhỏ, chúng cần tìm nhau: **service discovery** (Consul, etcd, ZooKeeper, hoặc DNS của Kubernetes) giữ danh sách tên, địa chỉ, cổng và kiểm tra sức khỏe.\n\nChỉ tách dịch vụ khi có lý do cụ thể, vì vận hành phức tạp hơn nhiều.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú.\n"
+   },
+   {
+    "id": "08-mo-rong-database",
+    "title": "Mở rộng database",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Federation",
+      "desc": "Chia database theo chức năng."
+     },
+     {
+      "name": "Denormalization",
+      "desc": "Chép thừa dữ liệu để đọc nhanh."
+     },
+     {
+      "name": "Bốn loại NoSQL",
+      "desc": "Key-value, document, wide column, graph."
+     }
+    ],
+    "md": "## Các cách mở rộng database quan hệ\n\n| Cách | Ý tưởng | Cái giá |\n|---|---|---|\n| Primary-replica | Ghi một nơi, đọc nhiều nơi | Bản sao trễ; phải đưa bản sao lên khi máy chính chết |\n| Primary-primary | Hai máy cùng nhận ghi | Xử lý xung đột, hoặc ghi chậm vì phải đồng bộ |\n| Federation | Chia database theo chức năng | Join giữa các database khó |\n| Sharding | Chia dữ liệu một bảng theo khóa | Truy vấn qua nhiều shard phức tạp, dễ lệch tải |\n| Denormalization | Chép thừa dữ liệu để đọc nhanh | Phải giữ các bản chép khớp nhau |\n\nTài liệu gốc dùng từ master/slave; nay thường gọi là primary/replica.\n\n## Federation\n\nThay một database khổng lồ bằng ba database: người dùng, sản phẩm, diễn đàn. Mỗi cái nhỏ hơn, ít tải hơn và ghi song song được.\n\n## Denormalization\n\nKhi đọc nhiều hơn ghi rất xa (100:1 trở lên), lưu sẵn kết quả join, ví dụ cột `author_name` trong bảng bài viết, hoặc dùng materialized view.\n\n## Tối ưu SQL\n\nĐo trước, sửa sau: bật slow query log, chạy thử tải, đọc `EXPLAIN`.\n\n- Đánh index cho cột hay dùng ở `WHERE`, `JOIN`, `ORDER BY`.\n- Dùng `DECIMAL` cho tiền, đặt `NOT NULL` khi được.\n- Không nhét file lớn vào database; lưu đường dẫn tới object storage.\n- Tách phần nóng của bảng ra riêng để nằm gọn trong bộ nhớ.\n\nVài mẹo trong tài liệu gốc riêng cho MySQL đời cũ, ví dụ chỉnh query cache: MySQL 8.0 đã bỏ tính năng này.\n\n## Bốn loại NoSQL\n\n| Loại | Hình dung | Ví dụ |\n|---|---|---|\n| Key-value | Bảng băm | Redis, DynamoDB |\n| Document | Khóa trỏ tới tài liệu JSON | MongoDB |\n| Wide column | Bảng băm lồng nhau, sắp theo khóa | Cassandra, HBase, Bigtable |\n| Graph | Đỉnh và cạnh | Neo4j |\n\nNoSQL thường theo **BASE**: cơ bản là sẵn sàng, trạng thái có thể đổi dần, nhất quán cuối cùng.\n\n## SQL hay NoSQL\n\n- **SQL**: dữ liệu có cấu trúc, nhiều quan hệ, cần join và giao dịch.\n- **NoSQL**: schema linh hoạt, không cần join phức tạp, lượng ghi hoặc dung lượng rất lớn. Ví dụ: log click, bảng xếp hạng, giỏ hàng tạm.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú.\n"
+   },
+   {
+    "id": "09-giao-tiep-va-qua-tai",
+    "title": "Giao tiếp, chiến lược cache và quá tải",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "TCP và UDP",
+      "desc": "Đảm bảo đầy đủ, hoặc nhanh và chấp nhận mất."
+     },
+     {
+      "name": "RPC và REST",
+      "desc": "Xoay quanh hành động, hoặc tài nguyên."
+     },
+     {
+      "name": "Back pressure",
+      "desc": "Giới hạn hàng đợi khi quá tải."
+     }
+    ],
+    "md": "## HTTP\n\n| Method | Dùng để | Idempotent | Safe |\n|---|---|---|---|\n| GET | Đọc | Có | Có |\n| POST | Tạo hoặc kích hoạt xử lý | Không | Không |\n| PUT | Tạo hoặc thay toàn bộ | Có | Không |\n| PATCH | Sửa một phần | Không | Không |\n| DELETE | Xóa | Có | Không |\n\n## TCP và UDP\n\n| | TCP | UDP |\n|---|---|---|\n| Kết nối | Bắt tay trước | Gửi luôn |\n| Đảm bảo | Đủ, đúng thứ tự, gửi lại khi mất | Không |\n| Dùng khi | Web, database, email | Gọi video, game, khi dữ liệu trễ còn tệ hơn mất |\n\nGiữ nhiều kết nối TCP tốn bộ nhớ, nên dùng **connection pool**.\n\n## RPC và REST\n\n| | RPC | REST |\n|---|---|---|\n| Xoay quanh | Hành động | Tài nguyên |\n| Ví dụ | `POST /resign` | `DELETE /persons/1234` |\n| Hợp với | Gọi nội bộ, cần hiệu năng (gRPC, Thrift) | API công khai |\n| Nhược | Client gắn chặt với server | Nhiều lượt gọi cho một màn hình |\n\n## Bốn chiến lược cập nhật cache\n\n| Chiến lược | Ai ghi database | Hợp khi |\n|---|---|---|\n| Cache-aside | Ứng dụng | Đa số trường hợp |\n| Write-through | Cache, ghi ngay | Cần cache luôn mới |\n| Write-behind | Cache, ghi sau | Ghi rất nhiều, chấp nhận rủi ro mất |\n| Refresh-ahead | Cache tự làm mới trước khi hết hạn | Đoán được key nào sắp được đọc |\n\nChi tiết cache-aside ở [bài Mở rộng và cache](02-mo-rong-va-cache.md).\n\n## Task queue và back pressure\n\n**Task queue** (ví dụ Celery) nhận việc, chạy, trả kết quả, có thể hẹn giờ.\n\nHàng đợi dài vô hạn thì tràn bộ nhớ và mọi việc đều chậm. **Back pressure**: giới hạn độ dài hàng đợi; đầy thì trả `503` để client thử lại sau với exponential backoff.\n\n## Bảo mật tối thiểu\n\nMã hóa khi truyền và khi lưu, kiểm tra mọi đầu vào, dùng truy vấn tham số, cấp quyền tối thiểu. Đầy đủ hơn xem bộ Bảo mật API.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú.\n"
+   },
+   {
+    "id": "10-con-so-va-bai-toan",
+    "title": "Con số cần nhớ và bài toán kinh điển",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Bảng độ trễ",
+      "desc": "Bậc độ lớn của các thao tác."
+     },
+     {
+      "name": "Fan-out",
+      "desc": "Chép sẵn lúc ghi, hoặc gom lúc đọc."
+     },
+     {
+      "name": "LRU cache",
+      "desc": "Đầy thì bỏ mục lâu không dùng."
+     }
+    ],
+    "md": "## Lũy thừa của 2\n\n| Mũ | Xấp xỉ | Dung lượng |\n|---|---|---|\n| 10 | 1 nghìn | 1 KB |\n| 20 | 1 triệu | 1 MB |\n| 30 | 1 tỷ | 1 GB |\n| 40 | 1 nghìn tỷ | 1 TB |\n\n## Độ trễ (bậc độ lớn)\n\n| Thao tác | Thời gian |\n|---|---|\n| Đọc L1 cache | 0,5 ns |\n| Đọc RAM | 100 ns |\n| Đọc ngẫu nhiên 4 KB từ SSD | 150 µs |\n| Đi về trong cùng trung tâm dữ liệu | 500 µs |\n| Đọc liền 1 MB từ SSD | 1 ms |\n| Ổ cứng quay tìm vị trí | 10 ms |\n| Gói tin California → Hà Lan → California | 150 ms |\n\nĐây là số liệu cũ, phần cứng mới nhanh hơn. Giá trị của bảng là **tỷ lệ**: RAM nhanh hơn SSD rất xa, SSD hơn ổ quay rất xa, còn khoảng cách địa lý thì không tối ưu bằng code được.\n\n## Đổi số request\n\nMột tháng làm tròn 2,5 triệu giây. 1 req/s ≈ 2,5 triệu mỗi tháng; 400 req/s ≈ 1 tỷ mỗi tháng.\n\n## Bảng tin kiểu Twitter\n\n**Giả định:** 100 triệu người dùng hoạt động, 500 triệu bài mỗi ngày (khoảng 6.000 bài mỗi giây), đọc nhiều hơn ghi.\n\n| Cách dựng bảng tin | Lúc đăng | Lúc đọc |\n|---|---|---|\n| Fan-out khi ghi | Chép bài vào bảng tin của từng người theo dõi | Rất nhanh |\n| Fan-out khi đọc | Chỉ lưu bài | Phải gom từ mọi người đang theo dõi |\n\nNgười có hàng triệu người theo dõi làm fan-out khi ghi quá đắt. Cách lai: người thường thì chép sẵn, người nổi tiếng thì gộp vào lúc đọc.\n\n## Web crawler\n\n**Giả định:** 1 tỷ link cần thu thập, khoảng 1.600 trang mỗi giây.\n\nVòng lặp: lấy link ưu tiên cao nhất → kiểm tra đã thấy nội dung tương tự chưa → tải và lưu → đưa link mới vào hàng đợi → đẩy sang hàng đợi lập chỉ mục. Phải phát hiện vòng lặp bằng cách so chữ ký nội dung, và tôn trọng `robots.txt` cùng giới hạn tốc độ của từng trang.\n\n## Cache kết quả tìm kiếm\n\n**Giả định:** 10 tỷ lượt tìm mỗi tháng (khoảng 4.000 mỗi giây), bộ nhớ có hạn.\n\nDùng cache key-value với chính sách **LRU**: đầy thì bỏ mục lâu nhất không ai dùng. Chuẩn hóa câu tìm (chữ thường, bỏ khoảng trắng thừa) để tăng tỷ lệ trúng. Nhiều máy cache thì dùng consistent hashing.\n\nCác bài tiếp theo: [Pastebin và Mint](11-pastebin-va-mint.md), [mạng xã hội và xếp hạng](12-mang-xa-hoi-va-xep-hang.md), [mở rộng trên AWS](13-mo-rong-tren-aws.md).\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú.\n"
+   },
+   {
+    "id": "11-pastebin-va-mint",
+    "title": "Bài toán: Pastebin và Mint",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Base62",
+      "desc": "Mã hóa dùng chữ và số, hợp cho URL."
+     },
+     {
+      "name": "Object storage",
+      "desc": "Nơi giữ nội dung file lớn."
+     },
+     {
+      "name": "Phân loại giao dịch",
+      "desc": "Bảng tra người bán ra danh mục."
+     }
+    ],
+    "md": "## Pastebin (hoặc rút gọn link)\n\n**Yêu cầu:** dán một đoạn chữ, nhận một link; mở link thì đọc được. Có thể đặt hạn xóa, đếm lượt xem theo tháng. Không cần đăng nhập.\n\n**Ước lượng:** 10 triệu bài ghi và 100 triệu lượt đọc mỗi tháng, tức khoảng 4 ghi và 40 đọc mỗi giây. Mỗi bài cỡ 1,27 KB, sau 3 năm khoảng 450 GB và 360 triệu link.\n\n**Lưu gì ở đâu:** database quan hệ giữ link, hạn dùng và đường dẫn file; **object storage** giữ nội dung.\n\n**Sinh link:** lấy MD5 của địa chỉ IP cộng thời gian, mã hóa **Base62** (chữ và số, dùng được trong URL), cắt 7 ký tự. Có 62^7 khả năng, khoảng 3.500 tỷ. Trùng thì sinh lại.\n\n**Việc chạy nền:** đếm lượt xem bằng cách gom log (không cần tức thời); định kỳ quét và xóa bài hết hạn.\n\n## Mint (quản lý chi tiêu)\n\n**Yêu cầu:** nối tài khoản ngân hàng, lấy giao dịch mỗi ngày, tự phân loại, gợi ý ngân sách, báo khi sắp vượt.\n\n**Ước lượng:** 10 triệu người, 5 tỷ giao dịch mỗi tháng (khoảng 2.000 mỗi giây), khoảng 200 lượt đọc mỗi giây. Đây là hệ thống **ghi nhiều hơn đọc**, tỷ lệ 10:1.\n\n**Luồng:** yêu cầu lấy giao dịch được xếp vào hàng đợi → dịch vụ trích xuất lấy từ ngân hàng → lưu log thô vào object storage → phân loại → cộng chi tiêu theo tháng → báo người dùng.\n\nChỉ tự cập nhật cho người có hoạt động trong 30 ngày gần nhất.\n\n**Phân loại:** bảng tra người bán → danh mục cho khoảng 50.000 người bán, chỉ cỡ 12 MB nên để trong bộ nhớ. Người bán chưa có trong bảng thì dựa vào cách người dùng tự sửa nhiều nhất.\n\nDữ liệu ngân hàng rất nhạy cảm: cần mã hóa, và ưu tiên token do ngân hàng hoặc bên trung gian cấp thay vì lưu mật khẩu của người dùng.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú; đoạn code viết lại bằng JavaScript.\n"
+   },
+   {
+    "id": "12-mang-xa-hoi-va-xep-hang",
+    "title": "Bài toán: mạng xã hội và xếp hạng bán hàng",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "BFS",
+      "desc": "Duyệt đồ thị theo từng lớp gần trước."
+     },
+     {
+      "name": "MapReduce",
+      "desc": "Chia việc tính toán lớn ra nhiều máy rồi gộp."
+     }
+    ],
+    "md": "## Tìm đường ngắn nhất giữa hai người\n\n**Yêu cầu:** tìm một người và thấy chuỗi bạn bè ngắn nhất nối tới họ.\n\n**Ước lượng:** 100 triệu người, trung bình 50 bạn, tức 5 tỷ quan hệ; khoảng 400 lượt tìm mỗi giây. Đồ thị không vừa một máy.\n\n**Cách làm:** duyệt theo chiều rộng (**BFS**): xét bạn của mình trước, rồi bạn của bạn. Dữ liệu người dùng chia ra nhiều máy, một **dịch vụ tra cứu** cho biết ai nằm ở máy nào.\n\n```js\nfunction path(start, goal, friends) {\n  const seen = new Set([start]);\n  const queue = [[start]];\n  while (queue.length) {\n    const route = queue.shift();\n    const last = route.at(-1);\n    if (last === goal) return route;\n    for (const next of friends[last] ?? []) {\n      if (!seen.has(next)) {\n        seen.add(next);\n        queue.push([...route, next]);\n      }\n    }\n  }\n  return null;\n}\n```\n\n**Tối ưu:** gom các lần hỏi cùng một máy; tìm từ hai đầu cùng lúc; cache kết quả hay dùng; giới hạn số bước.\n\n## Xếp hạng bán chạy theo danh mục\n\n**Yêu cầu:** xem sản phẩm bán chạy nhất tuần qua trong từng danh mục, cập nhật mỗi giờ.\n\n**Ước lượng:** 10 triệu sản phẩm, 1.000 danh mục, 1 tỷ giao dịch mỗi tháng; đọc khoảng 40.000 lượt mỗi giây, gấp 100 lần ghi.\n\n**Cách làm:** không tính lúc người dùng hỏi. Ghi log bán hàng vào object storage, chạy **MapReduce** định kỳ: cộng số lượng theo (danh mục, sản phẩm), rồi sắp xếp. Kết quả ghi vào bảng `sales_rank` để API đọc thẳng, kèm cache.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú; đoạn code viết lại bằng JavaScript.\n"
+   },
+   {
+    "id": "13-mo-rong-tren-aws",
+    "title": "Bài toán: từ một người dùng tới hàng triệu trên AWS",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Mở rộng theo điểm nghẽn",
+      "desc": "Đo rồi mới sửa đúng chỗ."
+     },
+     {
+      "name": "Autoscaling",
+      "desc": "Tự thêm bớt máy theo tải."
+     }
+    ],
+    "md": "Vòng lặp chung: **đo tải → tìm chỗ nghẽn → sửa đúng chỗ đó → đo lại**. Đừng dựng sẵn kiến trúc lớn khi chưa cần.\n\n**Đích:** 10 triệu người, 1 tỷ lượt ghi và 100 tỷ lượt đọc mỗi tháng (khoảng 400 ghi và 40.000 đọc mỗi giây).\n\n| Giai đoạn | Vấn đề | Thay đổi |\n|---|---|---|\n| Một máy | Mới có vài người | Một EC2 chạy cả web và MySQL, IP tĩnh, DNS, chỉ mở cổng cần thiết |\n| Tách ra | Một máy gánh quá nhiều | Database sang RDS, file tĩnh sang S3, đặt trong VPC |\n| Thêm máy | Web server nghẽn giờ cao điểm | Load balancer, nhiều web server ở nhiều vùng, database có máy dự phòng, CDN |\n| Cache và bản đọc | Database bị đọc quá nhiều | ElastiCache, read replica, đưa session ra ngoài để web server không giữ trạng thái |\n| Tự co giãn | Tải lên xuống theo giờ | Autoscaling, tự động hóa triển khai và giám sát |\n| Dữ liệu lớn | Database phình to | Dữ liệu cũ sang kho phân tích (Redshift), rồi federation, sharding, hàng đợi cho việc nặng |\n\nCách chia giai đoạn này áp dụng được cho nhà cung cấp khác; chỉ tên dịch vụ đổi.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú; đoạn code viết lại bằng JavaScript.\n"
+   },
+   {
+    "id": "14-oop-hashmap-lru-bai-do-xe",
+    "title": "Thiết kế hướng đối tượng: hash map, LRU, bãi đỗ xe",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Hash map",
+      "desc": "Hàm băm chọn ô, đụng độ thì nối chuỗi."
+     },
+     {
+      "name": "Thiết kế hướng đối tượng",
+      "desc": "Chia trách nhiệm cho các lớp."
+     }
+    ],
+    "md": "Cách làm chung: chốt giả định → tìm các đối tượng → giao trách nhiệm cho từng lớp → viết phương thức.\n\n## Hash map\n\nMảng nhiều ô; **hàm băm** `key % size` chọn ô. Hai key rơi vào cùng ô (đụng độ) thì nối thành danh sách trong ô đó (**chaining**).\n\n```js\nclass HashTable {\n  constructor(size) { this.table = Array.from({ length: size }, () => []); }\n  bucket(key) { return this.table[key % this.table.length]; }\n  set(key, value) {\n    const item = this.bucket(key).find((i) => i.key === key);\n    if (item) item.value = value;\n    else this.bucket(key).push({ key, value });\n  }\n  get(key) { return this.bucket(key).find((i) => i.key === key)?.value; }\n}\n```\n\n## LRU cache\n\nCần hai cấu trúc: **bảng tra** để tìm nhanh và **danh sách liên kết đôi** để giữ thứ tự dùng. Cả đọc lẫn ghi đều O(1). Trong JavaScript, `Map` giữ thứ tự chèn nên viết gọn được:\n\n```js\nclass LRU {\n  constructor(max) { this.max = max; this.map = new Map(); }\n  get(key) {\n    if (!this.map.has(key)) return undefined;\n    const value = this.map.get(key);\n    this.set(key, value);\n    return value;\n  }\n  set(key, value) {\n    this.map.delete(key);\n    this.map.set(key, value);\n    if (this.map.size > this.max) this.map.delete(this.map.keys().next().value);\n  }\n}\n```\n\n## Bãi đỗ xe\n\n**Giả định:** xe máy, ô tô, xe buýt; nhiều tầng. Xe buýt cần 5 chỗ lớn liền nhau.\n\n| Xe | Đỗ được ở |\n|---|---|\n| Xe máy | Chỗ xe máy, chỗ nhỏ, chỗ lớn |\n| Ô tô | Chỗ nhỏ, chỗ lớn |\n| Xe buýt | 5 chỗ lớn liên tiếp |\n\n**Các lớp:** `Vehicle` (lớp cha của `Motorcycle`, `Car`, `Bus`) biết mình vừa chỗ nào; `ParkingSpot` giữ một xe; `Level` tìm chỗ trong một tầng; `ParkingLot` hỏi lần lượt từng tầng. Thêm loại xe mới chỉ cần thêm lớp con.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú; đoạn code viết lại bằng JavaScript.\n"
+   },
+   {
+    "id": "15-oop-tong-dai-bo-bai-chat",
+    "title": "Thiết kế hướng đối tượng: tổng đài, bộ bài, ứng dụng chat",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Chuỗi trách nhiệm",
+      "desc": "Cấp này không xử lý được thì chuyển cấp trên."
+     },
+     {
+      "name": "Kế thừa lớp",
+      "desc": "Luật riêng đặt ở lớp con."
+     }
+    ],
+    "md": "## Tổng đài (call center)\n\n**Giả định:** ba cấp `Operator`, `Supervisor`, `Director`. Cuộc gọi vào operator trước; bận hoặc không xử lý được thì chuyển cấp trên. Không ai rảnh thì xếp hàng.\n\n**Các lớp:** `Employee` (lớp cha, có `takeCall`, `completeCall`, `escalateCall`), `Call` (mang cấp độ yêu cầu), `CallCenter` (phân cuộc gọi). Đây là mẫu **chuỗi trách nhiệm**: mỗi cấp xử lý được thì làm, không thì chuyển lên.\n\n## Bộ bài\n\n**Giả định:** 52 lá, 4 chất; làm bộ bài chung rồi mở rộng cho xì dách (blackjack).\n\n**Các lớp:** `Card`, `BlackJackCard` (kế thừa), `Hand`, `BlackJackHand`, `Deck`. Luật riêng nằm ở lớp con: át tính 1 hoặc 11, J Q K tính 10, điểm được chọn là mức cao nhất không quá 21.\n\n```js\nfunction score(values) { // át ghi là 1, J Q K ghi là 10\n  const sum = values.reduce((a, b) => a + b, 0);\n  return values.includes(1) && sum + 10 <= 21 ? sum + 10 : sum;\n}\n```\n\n## Ứng dụng chat\n\n**Phạm vi:** chỉ chữ; thêm bạn (gửi lời mời, chấp nhận, từ chối), chat riêng và chat nhóm. Chưa lo mở rộng.\n\n**Các lớp:** `UserService`, `User`, `Chat` (lớp cha của `PrivateChat` và `GroupChat`), `Message`, `AddRequest` cùng trạng thái của nó.\n\nLời mời kết bạn là một đối tượng riêng có trạng thái, không phải một cờ đúng sai. Nhờ vậy biết được đã từ chối hay còn đang chờ.\n\n## Nguồn\n\nTổng hợp và viết lại từ [The System Design Primer](https://github.com/donnemartin/system-design-primer) của Donne Martin, giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Nội dung đã được tóm lược, dịch và bổ sung ghi chú; đoạn code viết lại bằng JavaScript.\n"
    }
   ]
  },

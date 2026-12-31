@@ -1,0 +1,38 @@
+{
+  "file": "02-system-design/06-san-sang-va-nhat-quan.md",
+  "concepts": [
+    {
+      "id": "06-0",
+      "name": "Latency và throughput",
+      "desc": "Thời gian một việc và số việc mỗi đơn vị thời gian.",
+      "quote": "thời gian để xong một việc.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "06-1",
+      "name": "Mức nhất quán",
+      "desc": "Yếu, cuối cùng, mạnh.",
+      "quote": "Có thể thấy, có thể không",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "06-2",
+      "name": "Failover",
+      "desc": "Máy dự phòng tiếp quản khi máy chính chết.",
+      "quote": "Máy chờ theo dõi nhịp tim (heartbeat)",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "06-3",
+      "name": "Nối tiếp và song song",
+      "desc": "Cách ghép ảnh hưởng tới độ sẵn sàng.",
+      "quote": "giả định hai máy hỏng độc lập.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

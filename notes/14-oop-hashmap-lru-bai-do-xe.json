@@ -1,0 +1,22 @@
+{
+  "file": "02-system-design/14-oop-hashmap-lru-bai-do-xe.md",
+  "concepts": [
+    {
+      "id": "14-0",
+      "name": "Hash map",
+      "desc": "Hàm băm chọn ô, đụng độ thì nối chuỗi.",
+      "quote": "hàm băm key % size chọn ô.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "14-1",
+      "name": "Thiết kế hướng đối tượng",
+      "desc": "Chia trách nhiệm cho các lớp.",
+      "quote": "chốt giả định → tìm các đối tượng → giao trách nhiệm cho từng lớp",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

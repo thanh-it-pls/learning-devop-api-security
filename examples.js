@@ -306,5 +306,170 @@ window.EXAMPLES = (() => {
           s("Hắn chép một tin thật rồi gửi lại. Mã sự kiện đã xử lý rồi nên bị bỏ qua.", ["t>w tin cũ", "w>api chữ ký đúng", "api>db! trùng mã sự kiện"], { w: "normal|khớp", api: "ok|phát hiện trùng", db: "ok|không đổi" }),
         ], "Kiểm tra chữ ký trên body gốc, và nhớ những sự kiện đã xử lý."),
     ],
+
+    "02-system-design/06-san-sang-va-nhat-quan": [
+      ex("Máy chính chết, máy chờ lên thay", "Kiểu active-passive: chỉ một máy phục vụ, máy kia chờ.",
+        [n("u", "user", "Người dùng", 0), n("a", "server", "Máy chính", 1.5, -0.55), n("b", "server", "Máy chờ", 1.5, 0.55), n("db", "db", "Dữ liệu", 3)],
+        [
+          s("Bình thường: máy chính phục vụ, máy chờ chỉ nghe nhịp tim.", ["u>a request", "a>db", "+a>b nhịp tim"], { a: "ok|đang phục vụ", b: "off|chờ" }),
+          s("Máy chính chết. Nhịp tim tắt và request bị lỗi trong lúc này.", ["u>a! lỗi"], { a: "bad|đã chết", b: "warn|mất nhịp tim" }),
+          s("Máy chờ nhận địa chỉ của máy chính và phục vụ tiếp.", ["u>b request", "b>db"], { a: "off|đã chết", b: "ok|đang phục vụ" }),
+        ], "Gián đoạn dài hay ngắn tùy máy chờ đã bật sẵn hay chưa."),
+      ex("Nối tiếp giảm, song song tăng", "Mỗi máy sẵn sàng 99,9%.",
+        [n("u", "user", "Người dùng", 0), n("a", "server", "Máy A", 1.4, -0.55), n("b", "server", "Máy B", 2.8, 0.55)],
+        [
+          s("Nối tiếp: phải qua A rồi B. Một máy hỏng là hỏng cả, còn khoảng 99,8%.", ["u>a", "a>b"], { a: "ok|99,9%", b: "ok|99,9%" }),
+          s("A hỏng trong chuỗi nối tiếp: request không tới được B.", ["u>a! lỗi"], { a: "bad|hỏng", b: "warn|vô dụng" }),
+          s("Song song: A hay B đều phục vụ được. A hỏng thì B gánh, đạt khoảng 99,9999%.", ["u>b"], { a: "bad|hỏng", b: "ok|gánh thay" }),
+        ], "Muốn tăng độ sẵn sàng thì thêm đường dự phòng, đừng thêm mắt xích."),
+    ],
+
+    "02-system-design/07-dns-cdn-proxy": [
+      ex("Gõ tên miền rồi chuyện gì xảy ra", "Trình duyệt chỉ biết tên, chưa biết địa chỉ.",
+        [n("u", "laptop", "Trình duyệt", 0), n("dns", "doc", "DNS", 1.3, -0.6), n("px", "wall", "Reverse proxy", 1.6, 0.55), n("app", "server", "App", 3)],
+        [
+          s("Trình duyệt hỏi DNS địa chỉ của example.com.", ["u>dns example.com?", "dns>u địa chỉ IP"], { dns: "ok|trả lời" }),
+          s("Trình duyệt gọi tới địa chỉ đó. Nó gặp reverse proxy, không gặp app trực tiếp.", ["u>px HTTPS", "px>app chuyển tiếp"], { px: "ok|giải mã TLS", app: "ok" }),
+          s("Lần sau địa chỉ đã nằm trong cache cho tới khi hết TTL, không phải hỏi lại.", ["u>px HTTPS"], { dns: "off|không hỏi", px: "ok" }),
+        ], "Đổi địa chỉ thì phải chờ TTL cũ hết hạn."),
+      ex("Pull CDN: lượt đầu chậm, sau đó nhanh", "Ảnh sản phẩm nằm ở máy gốc bên Mỹ, người xem ở Việt Nam.",
+        [n("u", "user", "Người xem", 0), n("cdn", "box", "CDN gần bạn", 1.4), n("o", "server", "Máy gốc", 3)],
+        [
+          s("Lượt đầu: CDN chưa có ảnh nên phải về máy gốc lấy.", ["u>cdn ảnh?", "cdn>o lấy về", "o>cdn ảnh", "cdn>u ảnh"], { cdn: "warn|chưa có", o: "normal" }),
+          s("Các lượt sau lấy ngay từ CDN.", ["u>cdn ảnh?", "cdn>u ảnh"], { cdn: "ok|đã cache", o: "off|nghỉ" }),
+          s("Ảnh đổi ở máy gốc nhưng CDN còn giữ bản cũ đến hết TTL.", ["cdn>u bản cũ"], { cdn: "bad|bản cũ", o: "new|ảnh mới" }),
+        ], "Đặt tên file kèm mã hash để mỗi bản mới là một địa chỉ mới."),
+    ],
+
+    "02-system-design/08-mo-rong-database": [
+      ex("Federation: chia theo chức năng", "Một database đang gánh cả người dùng, sản phẩm và diễn đàn.",
+        [n("app", "server", "App", 0), n("u", "db", "Người dùng", 1.8, -1), n("p", "db", "Sản phẩm", 1.8, 0), n("f", "db", "Diễn đàn", 1.8, 1)],
+        [
+          s("Tách thành ba database. Mỗi loại dữ liệu đi một nơi.", ["app>u", "+app>p", "+app>f"], { u: "ok", p: "ok", f: "ok" }),
+          s("Diễn đàn quá tải thì chỉ diễn đàn bị ảnh hưởng.", ["app>u", "+app>p", "+app>f! quá tải"], { u: "ok", p: "ok", f: "bad|quá tải" }),
+          s("Cái giá: muốn ghép người dùng với bài viết thì app phải tự làm.", ["app>u ai viết?", "u>app tên", "app>f bài nào?"], { app: "warn|tự ghép", p: "off" }),
+        ], "Chia theo chức năng trước, chia theo khóa (sharding) sau."),
+      ex("Primary-primary và xung đột", "Hai máy đều nhận ghi và đồng bộ cho nhau.",
+        [n("a", "user", "An", 0, -0.55), n("b", "user", "Bình", 0, 0.55), n("x", "db", "Primary 1", 1.6, -0.55), n("y", "db", "Primary 2", 1.6, 0.55)],
+        [
+          s("Cùng lúc, An và Bình sửa một tiêu đề ở hai máy khác nhau.", ["a>x Tên A", "+b>y Tên B"], { x: "new|Tên A", y: "new|Tên B" }),
+          s("Khi đồng bộ, hai máy phát hiện hai giá trị khác nhau.", ["x>y Tên A", "+y>x Tên B"], { x: "bad|xung đột", y: "bad|xung đột" }),
+          s("Phải có luật phân xử, ví dụ lần ghi sau thắng. Thay đổi còn lại bị mất.", ["y>x giữ Tên B"], { x: "ok|Tên B", y: "ok|Tên B", a: "warn|bị ghi đè" }),
+        ], "Thêm nơi ghi là thêm bài toán xung đột."),
+    ],
+
+    "02-system-design/09-giao-tiep-va-qua-tai": [
+      ex("TCP gửi lại, UDP bỏ qua", "Một gói tin bị rơi giữa đường.",
+        [n("a", "laptop", "Người gửi", 0), n("net", "ext", "Mạng", 1.4), n("b", "laptop", "Người nhận", 2.8)],
+        [
+          s("TCP: gói số 2 bị rơi.", ["a>net gói 1", "net>b gói 1", "a>net! gói 2"], { net: "warn|rơi gói" }),
+          s("TCP không thấy xác nhận nên gửi lại. Đủ dữ liệu nhưng chậm hơn.", ["a>net gói 2 lại", "net>b gói 2", "b>a đã nhận"], { b: "ok|đủ" }),
+          s("UDP: rơi thì thôi, gửi tiếp. Video giật một nhịp rồi chạy tiếp.", ["a>net! khung 2", "a>net khung 3", "net>b khung 3"], { b: "warn|thiếu khung 2" }),
+        ], "Chọn theo việc dữ liệu trễ còn giá trị hay không."),
+      ex("Back pressure: đầy thì từ chối", "Hàng đợi giới hạn 100 việc.",
+        [n("u", "user", "Client", 0), n("q", "tank", "Hàng đợi", 1.4), n("w", "server", "Worker", 2.8)],
+        [
+          s("Việc vào chậm hơn tốc độ xử lý, hàng đợi gần trống.", ["u>q việc", "q>w"], { q: "ok|10/100|0.1", w: "ok" }),
+          s("Việc dồn tới nhanh hơn worker làm, hàng đợi đầy dần.", ["u>q việc", "+u>q việc", "q>w"], { q: "warn|80/100|0.8", w: "warn|bận" }),
+          s("Đầy rồi: trả 503 ngay. Việc đã nhận vẫn được làm đúng hạn.", ["u>q! 503", "q>w"], { u: "warn|thử lại sau", q: "bad|100/100|1", w: "ok|vẫn chạy" }),
+        ], "Từ chối sớm tốt hơn nhận hết rồi chậm hết."),
+    ],
+
+    "02-system-design/10-con-so-va-bai-toan": [
+      ex("Bảng tin: chép sẵn hay gom sau", "Đăng một bài, người theo dõi nhìn thấy bằng cách nào?",
+        [n("a", "user", "Người đăng", 0), n("f", "server", "Fan-out", 1.2), n("feed", "db", "Bảng tin", 2.4), n("r", "user", "Người đọc", 3.6)],
+        [
+          s("Người thường đăng bài: chép ngay vào bảng tin của từng người theo dõi.", ["a>f bài mới", "f>feed chép 200 nơi"], { f: "ok", feed: "new|có sẵn" }),
+          s("Người đọc mở app là có ngay.", ["r>feed mở", "feed>r bảng tin"], { feed: "ok|đọc nhanh" }),
+          s("Người có 10 triệu người theo dõi: chép 10 triệu lần là quá đắt.", ["a>f bài mới", "f>feed! 10 triệu bản"], { a: "warn|nổi tiếng", f: "bad|nghẽn" }),
+          s("Nên bài của họ được lưu một chỗ và gộp vào lúc đọc.", ["r>feed mở", "feed>r gộp thêm bài"], { f: "off|bỏ qua", feed: "ok|gộp khi đọc" }),
+        ], "Cân giữa công lúc ghi và công lúc đọc."),
+      ex("LRU: cache đầy thì bỏ ai?", "Cache chỉ chứa được ba câu tìm.",
+        [n("u", "user", "Người tìm", 0), n("c", "box", "Cache 3 chỗ", 1.5), n("db", "db", "Chỉ mục", 3)],
+        [
+          s("Cache đang giữ cá, mèo, chó, câu mới dùng đứng trước. Tìm “mèo” thì trúng, và “mèo” thành mới dùng nhất.", ["u>c mèo", "c>u kết quả"], { c: "ok|mèo, cá, chó", db: "off" }),
+          s("Tìm “chim” thì trượt, phải hỏi chỉ mục.", ["u>c chim", "c>db chim"], { c: "warn|đã đầy", db: "ok|tìm" }),
+          s("Bỏ “chó” vì lâu nhất không ai dùng, rồi cất “chim”.", ["db>c chim"], { c: "new|chim, mèo, cá" }),
+        ], "Cache nhỏ vẫn hiệu quả nếu giữ đúng thứ hay được hỏi."),
+    ],
+
+    "02-system-design/11-pastebin-va-mint": [
+      ex("Pastebin: tạo link rồi đọc", "Nội dung và thông tin về bài nằm ở hai nơi.",
+        [n("u", "user", "Người dùng", 0), n("api", "server", "API", 1.5), n("db", "db", "Database", 3, -0.6), n("os", "box", "Kho file", 3, 0.6)],
+        [
+          s("Người dùng dán đoạn chữ. API sinh mã Base62 dài 7 ký tự.", ["u>api đoạn chữ"], { api: "new|aB3xY9k" }),
+          s("Link và đường dẫn vào database, nội dung vào kho file.", ["api>db link", "+api>os nội dung"], { db: "ok|đã lưu", os: "ok|đã lưu" }),
+          s("Có người mở link: tra database rồi lấy nội dung.", ["u>api mở link", "api>db ở đâu?", "api>os lấy", "api>u đoạn chữ"], { db: "ok", os: "ok" }),
+        ], "Tách thứ nhỏ cần tra cứu khỏi thứ lớn chỉ cần cất."),
+      ex("Mint: lấy giao dịch chạy nền", "Ngân hàng trả lời chậm, người dùng không nên phải chờ.",
+        [n("u", "user", "Người dùng", 0), n("api", "server", "API", 1.3), n("q", "queue", "Hàng đợi", 2.6), n("w", "server", "Trích xuất", 3.9), n("bank", "ext", "Ngân hàng", 5.2)],
+        [
+          s("Bấm làm mới: API xếp việc vào hàng đợi và trả lời ngay.", ["u>api làm mới", "api>q việc", "api>u đã nhận"], { q: "warn|có việc" }),
+          s("Worker lấy việc rồi gọi ngân hàng.", ["q>w", "w>bank hỏi", "bank>w giao dịch"], { w: "ok|đang lấy", q: "ok|trống" }),
+          s("Phân loại, cộng theo tháng, vượt ngân sách thì báo.", ["w>u sắp vượt"], { w: "ok|phân loại", u: "warn|được báo" }),
+        ], "Việc chậm và phụ thuộc bên ngoài thì đưa ra chạy nền."),
+    ],
+
+    "02-system-design/12-mang-xa-hoi-va-xep-hang": [
+      ex("BFS: tìm đường ngắn nhất", "An muốn biết mình quen Dũng qua ai.",
+        [n("a", "user", "An", 0), n("b", "user", "Bình", 1.4, -0.7), n("c", "user", "Chi", 1.4, 0.7), n("d", "user", "Dũng", 2.8)],
+        [
+          s("Lớp 1: xét bạn của An là Bình và Chi.", ["a>b", "+a>c"], { b: "ok|lớp 1", c: "ok|lớp 1", d: "off|chưa thấy" }),
+          s("Lớp 2: xét bạn của Bình, gặp Dũng.", ["b>d"], { b: "ok", d: "new|tìm thấy" }),
+          s("Đường ngắn nhất: An, Bình, Dũng. Không cần xét sâu hơn.", ["a>b", "b>d"], { a: "ok", b: "ok", d: "ok", c: "off" }),
+        ], "Duyệt theo lớp nên đường tìm được đầu tiên là ngắn nhất."),
+      ex("Xếp hạng bán chạy: tính trước, đọc sau", "40.000 lượt xem mỗi giây, không thể cộng lại mỗi lần.",
+        [n("log", "doc", "Log bán", 0), n("mr", "server", "MapReduce", 1.4), n("db", "db", "sales_rank", 2.8), n("u", "user", "Khách", 4.2)],
+        [
+          s("Mỗi giờ, MapReduce đọc log và cộng số lượng theo sản phẩm.", ["log>mr giao dịch"], { mr: "warn|đang tính" }),
+          s("Sắp xếp xong thì ghi bảng xếp hạng.", ["mr>db thứ hạng"], { mr: "ok", db: "new|đã cập nhật" }),
+          s("Khách xem: chỉ đọc bảng đã tính sẵn.", ["u>db top?", "db>u danh sách"], { db: "ok|đọc nhanh", mr: "off|nghỉ" }),
+        ], "Đánh đổi độ mới (tối đa một giờ) lấy tốc độ đọc."),
+    ],
+
+    "02-system-design/13-mo-rong-tren-aws": [
+      ex("Lớn dần từng bước", "Mỗi lần chỉ sửa đúng chỗ đang nghẽn.",
+        [n("u", "user", "Người dùng", 0), n("lb", "lb", "Load balancer", 1.4), n("w1", "server", "Web 1", 2.8, -0.55), n("w2", "server", "Web 2", 2.8, 0.55), n("db", "db", "Database", 4.2)],
+        [
+          s("Ban đầu một máy làm tất cả.", ["u>w1"], { lb: "off|chưa có", w2: "off|chưa có", db: "off|chung máy", w1: "warn|gánh hết" }),
+          s("Tách database ra dịch vụ riêng.", ["u>w1", "w1>db"], { lb: "off|chưa có", w2: "off|chưa có", db: "new|máy riêng", w1: "ok" }),
+          s("Web nghẽn giờ cao điểm: thêm load balancer và máy thứ hai.", ["u>lb", "lb>w1", "+lb>w2", "w1>db", "+w2>db"], { lb: "new", w2: "new|mới thêm", w1: "ok", db: "ok" }),
+          s("Ban đêm ít khách: autoscaling tắt bớt để đỡ tốn tiền.", ["u>lb", "lb>w1", "w1>db"], { w2: "off|đã tắt", lb: "ok", w1: "ok" }),
+        ], "Đo trước, sửa sau."),
+    ],
+
+    "02-system-design/14-oop-hashmap-lru-bai-do-xe": [
+      ex("Hash map: đụng độ thì nối chuỗi", "Bảng có 2 ô, ô được chọn bằng key % 2.",
+        [n("k", "doc", "Key", 0), n("h", "server", "Hàm băm", 1.4), n("b0", "box", "Ô 0", 2.8, -0.55), n("b1", "box", "Ô 1", 2.8, 0.55)],
+        [
+          s("Thêm key 4: 4 % 2 = 0, vào ô 0.", ["k>h 4", "h>b0"], { b0: "new|4", b1: "off|trống" }),
+          s("Thêm key 7: dư 1, vào ô 1.", ["k>h 7", "h>b1"], { b0: "ok|4", b1: "new|7" }),
+          s("Thêm key 10: lại rơi vào ô 0. Nối tiếp sau 4.", ["k>h 10", "h>b0"], { b0: "warn|4, 10", b1: "ok|7" }),
+        ], "Ô càng dài thì tìm càng chậm, nên bảng thật sẽ nới rộng khi đầy."),
+      ex("Bãi xe: tìm chỗ vừa", "Mỗi loại xe chỉ vừa một số chỗ.",
+        [n("car", "user", "Ô tô", 0), n("lv", "server", "Tầng 1", 1.5), n("m", "box", "Chỗ xe máy", 3, -0.9), n("c", "box", "Chỗ nhỏ", 3, 0), n("l", "box", "Chỗ lớn", 3, 0.9)],
+        [
+          s("Ô tô vào. Tầng tìm chỗ vừa.", ["car>lv xin chỗ"], { m: "ok|trống", c: "ok|trống", l: "ok|trống" }),
+          s("Chỗ xe máy không vừa ô tô.", ["lv>m! không vừa"], { m: "off|bỏ qua" }),
+          s("Chỗ nhỏ vừa: ô tô đỗ vào đó.", ["lv>c đỗ"], { c: "new|có xe", m: "off" }),
+        ], "Để từng loại xe tự biết mình vừa chỗ nào."),
+    ],
+
+    "02-system-design/15-oop-tong-dai-bo-bai-chat": [
+      ex("Tổng đài: chuyển lên cấp trên", "Mỗi cấp không xử lý được thì chuyển tiếp.",
+        [n("u", "user", "Người gọi", 0), n("op", "user", "Operator", 1.4), n("sv", "user", "Supervisor", 2.8), n("dr", "user", "Director", 4.2)],
+        [
+          s("Cuộc gọi vào operator trước.", ["u>op gọi"], { op: "ok|nghe máy" }),
+          s("Vượt quyền operator: chuyển lên supervisor.", ["op>sv chuyển"], { op: "ok|rảnh", sv: "warn|đang nghe" }),
+          s("Vẫn chưa xong: director nhận và xử lý.", ["sv>dr chuyển"], { sv: "ok|rảnh", dr: "new|xử lý xong" }),
+        ], "Người gọi không cần biết ai sẽ là người xử lý."),
+      ex("Lời mời kết bạn có trạng thái", "Một cờ đúng sai không đủ diễn tả.",
+        [n("a", "user", "An", 0), n("s", "server", "UserService", 1.6), n("b", "user", "Bình", 3.2)],
+        [
+          s("An gửi lời mời. Tạo AddRequest đang chờ.", ["a>s mời", "s>b lời mời"], { s: "warn|đang chờ" }),
+          s("Bình chấp nhận. Trạng thái đổi và hai người thành bạn.", ["b>s đồng ý", "s>a đã là bạn"], { s: "ok|chấp nhận", a: "ok", b: "ok" }),
+          s("Giờ mới mở được chat riêng.", ["a>s tin nhắn", "s>b tin nhắn"], { s: "ok" }),
+        ], "Việc có nhiều giai đoạn thì lưu thành đối tượng có trạng thái."),
+    ],
   };
 })();

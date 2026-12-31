@@ -1,0 +1,22 @@
+{
+  "file": "02-system-design/15-oop-tong-dai-bo-bai-chat.md",
+  "concepts": [
+    {
+      "id": "15-0",
+      "name": "Chuỗi trách nhiệm",
+      "desc": "Cấp này không xử lý được thì chuyển cấp trên.",
+      "quote": "mỗi cấp xử lý được thì làm, không thì chuyển lên.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "15-1",
+      "name": "Kế thừa lớp",
+      "desc": "Luật riêng đặt ở lớp con.",
+      "quote": "Luật riêng nằm ở lớp con",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

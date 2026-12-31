@@ -1,0 +1,30 @@
+{
+  "file": "02-system-design/09-giao-tiep-va-qua-tai.md",
+  "concepts": [
+    {
+      "id": "09-0",
+      "name": "TCP và UDP",
+      "desc": "Đảm bảo đầy đủ, hoặc nhanh và chấp nhận mất.",
+      "quote": "Đủ, đúng thứ tự, gửi lại khi mất",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "09-1",
+      "name": "RPC và REST",
+      "desc": "Xoay quanh hành động, hoặc tài nguyên.",
+      "quote": "Client gắn chặt với server",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "09-2",
+      "name": "Back pressure",
+      "desc": "Giới hạn hàng đợi khi quá tải.",
+      "quote": "giới hạn độ dài hàng đợi",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

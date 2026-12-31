@@ -1,0 +1,30 @@
+{
+  "file": "02-system-design/08-mo-rong-database.md",
+  "concepts": [
+    {
+      "id": "08-0",
+      "name": "Federation",
+      "desc": "Chia database theo chức năng.",
+      "quote": "Thay một database khổng lồ bằng ba database",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "08-1",
+      "name": "Denormalization",
+      "desc": "Chép thừa dữ liệu để đọc nhanh.",
+      "quote": "lưu sẵn kết quả join",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "08-2",
+      "name": "Bốn loại NoSQL",
+      "desc": "Key-value, document, wide column, graph.",
+      "quote": "Khóa trỏ tới tài liệu JSON",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

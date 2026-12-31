@@ -1,0 +1,22 @@
+{
+  "file": "02-system-design/12-mang-xa-hoi-va-xep-hang.md",
+  "concepts": [
+    {
+      "id": "12-0",
+      "name": "BFS",
+      "desc": "Duyệt đồ thị theo từng lớp gần trước.",
+      "quote": "xét bạn của mình trước, rồi bạn của bạn.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "12-1",
+      "name": "MapReduce",
+      "desc": "Chia việc tính toán lớn ra nhiều máy rồi gộp.",
+      "quote": "cộng số lượng theo (danh mục, sản phẩm), rồi sắp xếp.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

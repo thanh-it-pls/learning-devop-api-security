@@ -1,0 +1,38 @@
+{
+  "file": "02-system-design/07-dns-cdn-proxy.md",
+  "concepts": [
+    {
+      "id": "07-0",
+      "name": "DNS",
+      "desc": "Đổi tên miền thành địa chỉ IP, cache theo TTL.",
+      "quote": "DNS đổi tên miền thành địa chỉ IP.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "07-1",
+      "name": "Push và Pull CDN",
+      "desc": "Bạn đẩy file lên, hoặc CDN tự kéo.",
+      "quote": "CDN tự lấy khi có người hỏi lần đầu",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "07-2",
+      "name": "Reverse proxy",
+      "desc": "Mặt tiền đứng trước server.",
+      "quote": "là mặt tiền duy nhất mà client thấy.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "07-3",
+      "name": "Service discovery",
+      "desc": "Giúp các dịch vụ tìm thấy nhau.",
+      "quote": "giữ danh sách tên, địa chỉ, cổng và kiểm tra sức khỏe.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

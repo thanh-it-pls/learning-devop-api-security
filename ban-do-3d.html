@@ -8,6 +8,12 @@
           border-radius: 8px; white-space: pre-wrap; }
 </style>
 <a href="index.html" style="position:fixed;top:14px;left:14px;z-index:1;color:#1d1b18">← Về danh sách bài</a>
+<select id="topic" aria-label="Chọn chủ đề" style="position:fixed;top:42px;left:14px;z-index:1;font:inherit;padding:6px">
+  <option value="">Tất cả chủ đề</option>
+  <option value="01-devops/">DevOps</option>
+  <option value="02-system-design/">System Design</option>
+  <option value="03-bao-mat-api/">Bảo mật API</option>
+</select>
 <div id="graph"></div>
 <div id="info">Bấm vào một khái niệm để xem chi tiết.</div>
 <script src="3d-force-graph.min.js"></script>
@@ -16,7 +22,7 @@
 const esc = s => String(s).replace(/[&<>"]/g, c =>
   ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const g = new ForceGraph3D(document.getElementById('graph'))
-  .graphData(window.GRAPH)
+  .graphData(structuredClone(window.GRAPH))
   .backgroundColor('#f4ebe0')
   .linkColor(() => '#4a4238')
   .nodeAutoColorBy('file')
@@ -30,4 +36,14 @@ const g = new ForceGraph3D(document.getElementById('graph'))
       (n.verified ? '✔ Trích dẫn khớp' : '⚠ Cần kiểm tra lại');
     g.cameraPosition({ x: n.x, y: n.y, z: n.z + 150 }, n, 1000);
   });
+// Lọc theo chủ đề. Thư viện sửa trực tiếp dữ liệu nên luôn đưa bản sao
+document.getElementById('topic').onchange = e => {
+  const nodes = window.GRAPH.nodes.filter(n => n.file.startsWith(e.target.value));
+  const ids = new Set(nodes.map(n => n.id));
+  const links = window.GRAPH.links.filter(l => ids.has(l.source) && ids.has(l.target));
+  g.graphData(structuredClone({ nodes, links }));
+  // Canh khung theo các khái niệm có nối, để vài nút rời không làm hình bị thu nhỏ
+  const linked = new Set(links.flatMap(l => [l.source, l.target]));
+  setTimeout(() => g.zoomToFit(600, 60, n => linked.has(n.id)), 2500);
+};
 </script>

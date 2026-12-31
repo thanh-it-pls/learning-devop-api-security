@@ -737,6 +737,276 @@ window.GRAPH = {
       "file": "03-bao-mat-api/04-nextjs.md",
       "page": null,
       "verified": true
+    },
+    {
+      "id": "pbackup",
+      "name": "Backup",
+      "desc": "Phải khôi phục thử mới tin được.",
+      "quote": "Backup DB tự động và đã khôi phục thử",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/06-checklist.md"
+    },
+    {
+      "id": "pslsa",
+      "name": "SBOM và SLSA",
+      "desc": "Ký image và ghi nguồn gốc build khi quy mô lớn.",
+      "quote": "SBOM, ký image, nguồn gốc build theo SLSA",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/06-checklist.md"
+    },
+    {
+      "id": "p06-0",
+      "name": "Latency và throughput",
+      "desc": "Thời gian một việc và số việc mỗi đơn vị thời gian.",
+      "quote": "thời gian để xong một việc.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/06-san-sang-va-nhat-quan.md"
+    },
+    {
+      "id": "p06-1",
+      "name": "Mức nhất quán",
+      "desc": "Yếu, cuối cùng, mạnh.",
+      "quote": "Có thể thấy, có thể không",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/06-san-sang-va-nhat-quan.md"
+    },
+    {
+      "id": "p06-2",
+      "name": "Failover",
+      "desc": "Máy dự phòng tiếp quản khi máy chính chết.",
+      "quote": "Máy chờ theo dõi nhịp tim (heartbeat)",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/06-san-sang-va-nhat-quan.md"
+    },
+    {
+      "id": "p06-3",
+      "name": "Nối tiếp và song song",
+      "desc": "Cách ghép ảnh hưởng tới độ sẵn sàng.",
+      "quote": "giả định hai máy hỏng độc lập.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/06-san-sang-va-nhat-quan.md"
+    },
+    {
+      "id": "p07-0",
+      "name": "DNS",
+      "desc": "Đổi tên miền thành địa chỉ IP, cache theo TTL.",
+      "quote": "DNS đổi tên miền thành địa chỉ IP.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/07-dns-cdn-proxy.md"
+    },
+    {
+      "id": "p07-1",
+      "name": "Push và Pull CDN",
+      "desc": "Bạn đẩy file lên, hoặc CDN tự kéo.",
+      "quote": "CDN tự lấy khi có người hỏi lần đầu",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/07-dns-cdn-proxy.md"
+    },
+    {
+      "id": "p07-2",
+      "name": "Reverse proxy",
+      "desc": "Mặt tiền đứng trước server.",
+      "quote": "là mặt tiền duy nhất mà client thấy.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/07-dns-cdn-proxy.md"
+    },
+    {
+      "id": "p07-3",
+      "name": "Service discovery",
+      "desc": "Giúp các dịch vụ tìm thấy nhau.",
+      "quote": "giữ danh sách tên, địa chỉ, cổng và kiểm tra sức khỏe.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/07-dns-cdn-proxy.md"
+    },
+    {
+      "id": "p08-0",
+      "name": "Federation",
+      "desc": "Chia database theo chức năng.",
+      "quote": "Thay một database khổng lồ bằng ba database",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/08-mo-rong-database.md"
+    },
+    {
+      "id": "p08-1",
+      "name": "Denormalization",
+      "desc": "Chép thừa dữ liệu để đọc nhanh.",
+      "quote": "lưu sẵn kết quả join",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/08-mo-rong-database.md"
+    },
+    {
+      "id": "p08-2",
+      "name": "Bốn loại NoSQL",
+      "desc": "Key-value, document, wide column, graph.",
+      "quote": "Khóa trỏ tới tài liệu JSON",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/08-mo-rong-database.md"
+    },
+    {
+      "id": "p09-0",
+      "name": "TCP và UDP",
+      "desc": "Đảm bảo đầy đủ, hoặc nhanh và chấp nhận mất.",
+      "quote": "Đủ, đúng thứ tự, gửi lại khi mất",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/09-giao-tiep-va-qua-tai.md"
+    },
+    {
+      "id": "p09-1",
+      "name": "RPC và REST",
+      "desc": "Xoay quanh hành động, hoặc tài nguyên.",
+      "quote": "Client gắn chặt với server",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/09-giao-tiep-va-qua-tai.md"
+    },
+    {
+      "id": "p09-2",
+      "name": "Back pressure",
+      "desc": "Giới hạn hàng đợi khi quá tải.",
+      "quote": "giới hạn độ dài hàng đợi",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/09-giao-tiep-va-qua-tai.md"
+    },
+    {
+      "id": "p10-0",
+      "name": "Bảng độ trễ",
+      "desc": "Bậc độ lớn của các thao tác.",
+      "quote": "Giá trị của bảng là tỷ lệ",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/10-con-so-va-bai-toan.md"
+    },
+    {
+      "id": "p10-1",
+      "name": "Fan-out",
+      "desc": "Chép sẵn lúc ghi, hoặc gom lúc đọc.",
+      "quote": "người thường thì chép sẵn, người nổi tiếng thì gộp vào lúc đọc.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/10-con-so-va-bai-toan.md"
+    },
+    {
+      "id": "p10-2",
+      "name": "LRU cache",
+      "desc": "Đầy thì bỏ mục lâu không dùng.",
+      "quote": "đầy thì bỏ mục lâu nhất không ai dùng.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/10-con-so-va-bai-toan.md"
+    },
+    {
+      "id": "p11-0",
+      "name": "Base62",
+      "desc": "Mã hóa dùng chữ và số, hợp cho URL.",
+      "quote": "chữ và số, dùng được trong URL",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/11-pastebin-va-mint.md"
+    },
+    {
+      "id": "p11-1",
+      "name": "Object storage",
+      "desc": "Nơi giữ nội dung file lớn.",
+      "quote": "giữ nội dung.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/11-pastebin-va-mint.md"
+    },
+    {
+      "id": "p11-2",
+      "name": "Phân loại giao dịch",
+      "desc": "Bảng tra người bán ra danh mục.",
+      "quote": "bảng tra người bán → danh mục",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/11-pastebin-va-mint.md"
+    },
+    {
+      "id": "p12-0",
+      "name": "BFS",
+      "desc": "Duyệt đồ thị theo từng lớp gần trước.",
+      "quote": "xét bạn của mình trước, rồi bạn của bạn.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/12-mang-xa-hoi-va-xep-hang.md"
+    },
+    {
+      "id": "p12-1",
+      "name": "MapReduce",
+      "desc": "Chia việc tính toán lớn ra nhiều máy rồi gộp.",
+      "quote": "cộng số lượng theo (danh mục, sản phẩm), rồi sắp xếp.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/12-mang-xa-hoi-va-xep-hang.md"
+    },
+    {
+      "id": "p13-0",
+      "name": "Mở rộng theo điểm nghẽn",
+      "desc": "Đo rồi mới sửa đúng chỗ.",
+      "quote": "đo tải → tìm chỗ nghẽn → sửa đúng chỗ đó → đo lại",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/13-mo-rong-tren-aws.md"
+    },
+    {
+      "id": "p13-1",
+      "name": "Autoscaling",
+      "desc": "Tự thêm bớt máy theo tải.",
+      "quote": "Tải lên xuống theo giờ",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/13-mo-rong-tren-aws.md"
+    },
+    {
+      "id": "p14-0",
+      "name": "Hash map",
+      "desc": "Hàm băm chọn ô, đụng độ thì nối chuỗi.",
+      "quote": "hàm băm key % size chọn ô.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/14-oop-hashmap-lru-bai-do-xe.md"
+    },
+    {
+      "id": "p14-1",
+      "name": "Thiết kế hướng đối tượng",
+      "desc": "Chia trách nhiệm cho các lớp.",
+      "quote": "chốt giả định → tìm các đối tượng → giao trách nhiệm cho từng lớp",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/14-oop-hashmap-lru-bai-do-xe.md"
+    },
+    {
+      "id": "p15-0",
+      "name": "Chuỗi trách nhiệm",
+      "desc": "Cấp này không xử lý được thì chuyển cấp trên.",
+      "quote": "mỗi cấp xử lý được thì làm, không thì chuyển lên.",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/15-oop-tong-dai-bo-bai-chat.md"
+    },
+    {
+      "id": "p15-1",
+      "name": "Kế thừa lớp",
+      "desc": "Luật riêng đặt ở lớp con.",
+      "quote": "Luật riêng nằm ở lớp con",
+      "page": null,
+      "verified": true,
+      "file": "02-system-design/15-oop-tong-dai-bo-bai-chat.md"
     }
   ],
   "links": [
@@ -1199,6 +1469,156 @@ window.GRAPH = {
       "source": "sec",
       "target": "action",
       "relation": "kiểm soát từng"
+    },
+    {
+      "source": "sd",
+      "target": "p06-0",
+      "relation": "đo bằng"
+    },
+    {
+      "source": "sd",
+      "target": "p06-1",
+      "relation": "chọn"
+    },
+    {
+      "source": "cap",
+      "target": "p06-1",
+      "relation": "đánh đổi"
+    },
+    {
+      "source": "replication",
+      "target": "p06-2",
+      "relation": "cần cho"
+    },
+    {
+      "source": "sd",
+      "target": "p06-3",
+      "relation": "tính sẵn sàng"
+    },
+    {
+      "source": "sd",
+      "target": "p07-0",
+      "relation": "đi qua"
+    },
+    {
+      "source": "cdn",
+      "target": "p07-1",
+      "relation": "hai kiểu"
+    },
+    {
+      "source": "lb",
+      "target": "p07-2",
+      "relation": "gần với"
+    },
+    {
+      "source": "micro",
+      "target": "p07-3",
+      "relation": "cần"
+    },
+    {
+      "source": "replication",
+      "target": "p08-0",
+      "relation": "cách mở rộng khác"
+    },
+    {
+      "source": "sharding",
+      "target": "p08-0",
+      "relation": "chia theo chức năng"
+    },
+    {
+      "source": "postgres",
+      "target": "p08-1",
+      "relation": "đọc nhanh hơn"
+    },
+    {
+      "source": "postgres",
+      "target": "p08-2",
+      "relation": "so với"
+    },
+    {
+      "source": "sd",
+      "target": "p09-0",
+      "relation": "giao tiếp"
+    },
+    {
+      "source": "micro",
+      "target": "p09-1",
+      "relation": "gọi nhau bằng"
+    },
+    {
+      "source": "queue",
+      "target": "p09-2",
+      "relation": "giới hạn"
+    },
+    {
+      "source": "estimate",
+      "target": "p10-0",
+      "relation": "dựa vào"
+    },
+    {
+      "source": "queue",
+      "target": "p10-1",
+      "relation": "thực hiện bằng"
+    },
+    {
+      "source": "cacheaside",
+      "target": "p10-2",
+      "relation": "đầy thì bỏ"
+    },
+    {
+      "source": "estimate",
+      "target": "p11-0",
+      "relation": "dùng cho"
+    },
+    {
+      "source": "postgres",
+      "target": "p11-1",
+      "relation": "tách file khỏi"
+    },
+    {
+      "source": "queue",
+      "target": "p11-2",
+      "relation": "chạy sau"
+    },
+    {
+      "source": "sharding",
+      "target": "p12-0",
+      "relation": "chạy trên nhiều"
+    },
+    {
+      "source": "queue",
+      "target": "p12-1",
+      "relation": "xử lý theo lô"
+    },
+    {
+      "source": "horizontal",
+      "target": "p13-0",
+      "relation": "hướng dẫn"
+    },
+    {
+      "source": "horizontal",
+      "target": "p13-1",
+      "relation": "tự động hóa"
+    },
+    {
+      "source": "index",
+      "target": "p14-0",
+      "relation": "tra cứu như"
+    },
+    {
+      "source": "sd",
+      "target": "p14-1",
+      "relation": "bổ sung"
+    },
+    {
+      "source": "p14-1",
+      "target": "p15-0",
+      "relation": "ví dụ của"
+    },
+    {
+      "source": "p14-1",
+      "target": "p15-1",
+      "relation": "kỹ thuật của"
     }
   ]
 };

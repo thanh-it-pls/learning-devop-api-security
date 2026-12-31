@@ -1,0 +1,30 @@
+{
+  "file": "02-system-design/10-con-so-va-bai-toan.md",
+  "concepts": [
+    {
+      "id": "10-0",
+      "name": "Bảng độ trễ",
+      "desc": "Bậc độ lớn của các thao tác.",
+      "quote": "Giá trị của bảng là tỷ lệ",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "10-1",
+      "name": "Fan-out",
+      "desc": "Chép sẵn lúc ghi, hoặc gom lúc đọc.",
+      "quote": "người thường thì chép sẵn, người nổi tiếng thì gộp vào lúc đọc.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "10-2",
+      "name": "LRU cache",
+      "desc": "Đầy thì bỏ mục lâu không dùng.",
+      "quote": "đầy thì bỏ mục lâu nhất không ai dùng.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}
