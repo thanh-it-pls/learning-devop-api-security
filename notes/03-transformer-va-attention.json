@@ -1,0 +1,30 @@
+{
+  "file": "04-ai/03-transformer-va-attention.md",
+  "concepts": [
+    {
+      "id": "ai03-0",
+      "name": "Transformer",
+      "desc": "Kiến trúc xếp chồng attention và feed-forward.",
+      "quote": "mô hình xếp chồng hàng chục khối như vậy.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai03-1",
+      "name": "Attention",
+      "desc": "Mỗi token tính nên chú ý vào đâu.",
+      "quote": "nên chú ý bao nhiêu đến từng token khác.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai03-2",
+      "name": "KV cache",
+      "desc": "Giữ lại Key và Value cũ để sinh nhanh hơn.",
+      "quote": "để không phải tính lại khi sinh token mới.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

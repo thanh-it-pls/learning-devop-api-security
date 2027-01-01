@@ -1007,6 +1007,276 @@ window.GRAPH = {
       "page": null,
       "verified": true,
       "file": "02-system-design/15-oop-tong-dai-bo-bai-chat.md"
+    },
+    {
+      "id": "ai",
+      "name": "AI",
+      "desc": "Cách LLM, RAG và agent hoạt động.",
+      "quote": "Trả lời câu hỏi, viết code, dịch thuật đều là kết quả của việc đoán lặp đi lặp lại.",
+      "file": "04-ai/01-llm-la-gi.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai01-0",
+      "name": "LLM",
+      "desc": "Mô hình đoán token tiếp theo.",
+      "quote": "nhìn đoạn chữ đã có và đoán token tiếp theo",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/01-llm-la-gi.md"
+    },
+    {
+      "id": "ai01-1",
+      "name": "Temperature",
+      "desc": "Chỉnh mức ngẫu nhiên khi chọn token.",
+      "quote": "Tập trung vào lựa chọn chắc nhất, ít bất ngờ",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/01-llm-la-gi.md"
+    },
+    {
+      "id": "ai01-2",
+      "name": "Hallucination",
+      "desc": "Nói sai nhưng nghe hợp lý.",
+      "quote": "mô hình chọn chữ nghe hợp lý, không tra sự thật.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/01-llm-la-gi.md"
+    },
+    {
+      "id": "ai01-3",
+      "name": "Cửa sổ ngữ cảnh",
+      "desc": "Số token mô hình nhìn được mỗi lần.",
+      "quote": "chỉ nhìn được một số token nhất định mỗi lần.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/01-llm-la-gi.md"
+    },
+    {
+      "id": "ai02-0",
+      "name": "Token",
+      "desc": "Mẩu chữ được đổi thành số.",
+      "quote": "Mẩu từ là điểm cân bằng.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/02-token-va-embedding.md"
+    },
+    {
+      "id": "ai02-1",
+      "name": "BPE",
+      "desc": "Gộp dần cặp hay đứng cạnh nhau.",
+      "quote": "tìm cặp đứng cạnh nhau nhiều nhất rồi gộp thành một token mới.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/02-token-va-embedding.md"
+    },
+    {
+      "id": "ai02-2",
+      "name": "Embedding",
+      "desc": "Vector đại diện cho ý nghĩa.",
+      "quote": "Nghĩa gần nhau thì vector gần nhau",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/02-token-va-embedding.md"
+    },
+    {
+      "id": "ai03-0",
+      "name": "Transformer",
+      "desc": "Kiến trúc xếp chồng attention và feed-forward.",
+      "quote": "mô hình xếp chồng hàng chục khối như vậy.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/03-transformer-va-attention.md"
+    },
+    {
+      "id": "ai03-1",
+      "name": "Attention",
+      "desc": "Mỗi token tính nên chú ý vào đâu.",
+      "quote": "nên chú ý bao nhiêu đến từng token khác.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/03-transformer-va-attention.md"
+    },
+    {
+      "id": "ai03-2",
+      "name": "KV cache",
+      "desc": "Giữ lại Key và Value cũ để sinh nhanh hơn.",
+      "quote": "để không phải tính lại khi sinh token mới.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/03-transformer-va-attention.md"
+    },
+    {
+      "id": "ai04-0",
+      "name": "Pre-training",
+      "desc": "Học từ lượng chữ khổng lồ.",
+      "quote": "Biết ngôn ngữ và kiến thức chung, nhưng chỉ biết viết tiếp",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/04-huan-luyen-va-fine-tuning.md"
+    },
+    {
+      "id": "ai04-1",
+      "name": "Fine-tuning",
+      "desc": "Dạy thêm cho mô hình có sẵn.",
+      "quote": "Cần giọng văn hoặc hành vi ổn định, prompt đã quá dài",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/04-huan-luyen-va-fine-tuning.md"
+    },
+    {
+      "id": "ai04-2",
+      "name": "LoRA",
+      "desc": "Chỉ học thêm vài ma trận nhỏ.",
+      "quote": "đóng băng mô hình gốc và chỉ học thêm vài ma trận nhỏ gắn kèm.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/04-huan-luyen-va-fine-tuning.md"
+    },
+    {
+      "id": "ai04-3",
+      "name": "Quantization",
+      "desc": "Lưu trọng số bằng ít bit hơn.",
+      "quote": "Lưu trọng số bằng ít bit hơn.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/04-huan-luyen-va-fine-tuning.md"
+    },
+    {
+      "id": "ai05-0",
+      "name": "Prompt",
+      "desc": "Đầu vào hướng dẫn mô hình.",
+      "quote": "Định dạng đầu ra mong muốn.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/05-viet-prompt.md"
+    },
+    {
+      "id": "ai05-1",
+      "name": "Few-shot",
+      "desc": "Kèm vài ví dụ trong prompt.",
+      "quote": "Kèm vài ví dụ đầu vào và đầu ra",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/05-viet-prompt.md"
+    },
+    {
+      "id": "ai05-2",
+      "name": "Chain-of-thought",
+      "desc": "Suy luận từng bước rồi kết luận.",
+      "quote": "Cho mô hình suy luận từng bước rồi mới kết luận",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/05-viet-prompt.md"
+    },
+    {
+      "id": "ai06-0",
+      "name": "RAG",
+      "desc": "Tìm tài liệu liên quan rồi đưa vào prompt.",
+      "quote": "tìm đoạn liên quan trong kho tài liệu rồi đưa kèm vào prompt.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/06-rag-co-ban.md"
+    },
+    {
+      "id": "ai06-1",
+      "name": "Chunking",
+      "desc": "Cắt tài liệu thành đoạn nhỏ.",
+      "quote": "Nên cắt theo tiêu đề và đoạn văn thay vì đếm ký tự",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/06-rag-co-ban.md"
+    },
+    {
+      "id": "ai06-2",
+      "name": "Vector database",
+      "desc": "Nơi lưu và tìm vector.",
+      "quote": "Lưu vector cùng nội dung và nguồn vào vector database.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/06-rag-co-ban.md"
+    },
+    {
+      "id": "ai07-0",
+      "name": "Hybrid search",
+      "desc": "Gộp tìm theo từ khóa và theo nghĩa.",
+      "quote": "gộp tìm theo từ khóa",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/07-rag-nang-cao.md"
+    },
+    {
+      "id": "ai07-1",
+      "name": "Re-ranking",
+      "desc": "Chấm lại các đoạn đã tìm được.",
+      "quote": "chỉ giữ vài đoạn tốt nhất.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/07-rag-nang-cao.md"
+    },
+    {
+      "id": "ai07-2",
+      "name": "Agentic RAG",
+      "desc": "Mô hình tự quyết tìm gì và tìm lại khi cần.",
+      "quote": "tìm gì, tìm ở đâu, kết quả đủ chưa, có cần tìm lại không.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/07-rag-nang-cao.md"
+    },
+    {
+      "id": "ai08-0",
+      "name": "Tool",
+      "desc": "Hàm mô hình có thể yêu cầu gọi.",
+      "quote": "là một hàm do bạn viết mà mô hình có thể yêu cầu gọi.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/08-agent-va-tool.md"
+    },
+    {
+      "id": "ai08-1",
+      "name": "Agent",
+      "desc": "LLM dùng tool trong vòng lặp.",
+      "quote": "là LLM dùng tool trong một vòng lặp cho tới khi xong việc",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/08-agent-va-tool.md"
+    },
+    {
+      "id": "ai08-2",
+      "name": "MCP",
+      "desc": "Chuẩn chung nối AI với công cụ.",
+      "quote": "là chuẩn chung để nối ứng dụng AI với công cụ và dữ liệu.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/08-agent-va-tool.md"
+    },
+    {
+      "id": "ai09-0",
+      "name": "Đánh giá LLM",
+      "desc": "Chạy lại bộ câu hỏi mỗi khi thay đổi.",
+      "quote": "Chạy lại mỗi khi đổi prompt, mô hình hoặc dữ liệu.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/09-danh-gia-va-bao-mat-ai.md"
+    },
+    {
+      "id": "ai09-1",
+      "name": "Prompt injection",
+      "desc": "Giấu mệnh lệnh trong dữ liệu.",
+      "quote": "kẻ xấu có thể giấu mệnh lệnh trong dữ liệu.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/09-danh-gia-va-bao-mat-ai.md"
+    },
+    {
+      "id": "ai10-0",
+      "name": "Lộ trình AI engineer",
+      "desc": "Xây ứng dụng bằng mô hình có sẵn.",
+      "quote": "gọi mô hình qua API, làm RAG, agent, đánh giá, triển khai.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/10-lo-trinh-hoc-ai.md"
     }
   ],
   "links": [
@@ -1619,6 +1889,151 @@ window.GRAPH = {
       "source": "p14-1",
       "target": "p15-1",
       "relation": "kỹ thuật của"
+    },
+    {
+      "source": "ai",
+      "target": "ai01-0",
+      "relation": ""
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai01-1",
+      "relation": "chỉnh bằng"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai01-2",
+      "relation": "dễ mắc"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai01-3",
+      "relation": "bị giới hạn bởi"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai02-0",
+      "relation": "đọc theo"
+    },
+    {
+      "source": "ai02-0",
+      "target": "ai02-1",
+      "relation": "tạo ra bằng"
+    },
+    {
+      "source": "ai02-0",
+      "target": "ai02-2",
+      "relation": "biến thành"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai03-0",
+      "relation": "xây trên"
+    },
+    {
+      "source": "ai03-0",
+      "target": "ai03-1",
+      "relation": "cốt lõi là"
+    },
+    {
+      "source": "ai03-1",
+      "target": "ai03-2",
+      "relation": "tăng tốc bằng"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai04-0",
+      "relation": "bắt đầu từ"
+    },
+    {
+      "source": "ai04-0",
+      "target": "ai04-1",
+      "relation": "tiếp theo là"
+    },
+    {
+      "source": "ai04-1",
+      "target": "ai04-2",
+      "relation": "làm nhẹ bằng"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai04-3",
+      "relation": "nén bằng"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai05-0",
+      "relation": "điều khiển bằng"
+    },
+    {
+      "source": "ai05-0",
+      "target": "ai05-1",
+      "relation": "kỹ thuật"
+    },
+    {
+      "source": "ai05-0",
+      "target": "ai05-2",
+      "relation": "kỹ thuật"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai06-0",
+      "relation": "bổ sung kiến thức bằng"
+    },
+    {
+      "source": "ai06-0",
+      "target": "ai06-1",
+      "relation": "cần"
+    },
+    {
+      "source": "ai06-0",
+      "target": "ai06-2",
+      "relation": "tìm trong"
+    },
+    {
+      "source": "ai06-0",
+      "target": "ai07-0",
+      "relation": "cải thiện bằng"
+    },
+    {
+      "source": "ai06-0",
+      "target": "ai07-1",
+      "relation": "cải thiện bằng"
+    },
+    {
+      "source": "ai06-0",
+      "target": "ai07-2",
+      "relation": "mở rộng thành"
+    },
+    {
+      "source": "ai08-1",
+      "target": "ai08-0",
+      "relation": "dùng"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai08-1",
+      "relation": "nâng thành"
+    },
+    {
+      "source": "ai08-0",
+      "target": "ai08-2",
+      "relation": "kết nối qua"
+    },
+    {
+      "source": "ai01-0",
+      "target": "ai09-0",
+      "relation": "kiểm tra bằng"
+    },
+    {
+      "source": "ai08-1",
+      "target": "ai09-1",
+      "relation": "bị tấn công bởi"
+    },
+    {
+      "source": "ai",
+      "target": "ai10-0",
+      "relation": "học theo"
     }
   ]
 };

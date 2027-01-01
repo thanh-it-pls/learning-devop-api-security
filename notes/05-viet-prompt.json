@@ -1,0 +1,30 @@
+{
+  "file": "04-ai/05-viet-prompt.md",
+  "concepts": [
+    {
+      "id": "ai05-0",
+      "name": "Prompt",
+      "desc": "Đầu vào hướng dẫn mô hình.",
+      "quote": "Định dạng đầu ra mong muốn.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai05-1",
+      "name": "Few-shot",
+      "desc": "Kèm vài ví dụ trong prompt.",
+      "quote": "Kèm vài ví dụ đầu vào và đầu ra",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai05-2",
+      "name": "Chain-of-thought",
+      "desc": "Suy luận từng bước rồi kết luận.",
+      "quote": "Cho mô hình suy luận từng bước rồi mới kết luận",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

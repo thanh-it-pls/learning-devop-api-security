@@ -1,0 +1,30 @@
+{
+  "file": "04-ai/08-agent-va-tool.md",
+  "concepts": [
+    {
+      "id": "ai08-0",
+      "name": "Tool",
+      "desc": "Hàm mô hình có thể yêu cầu gọi.",
+      "quote": "là một hàm do bạn viết mà mô hình có thể yêu cầu gọi.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai08-1",
+      "name": "Agent",
+      "desc": "LLM dùng tool trong vòng lặp.",
+      "quote": "là LLM dùng tool trong một vòng lặp cho tới khi xong việc",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai08-2",
+      "name": "MCP",
+      "desc": "Chuẩn chung nối AI với công cụ.",
+      "quote": "là chuẩn chung để nối ứng dụng AI với công cụ và dữ liệu.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

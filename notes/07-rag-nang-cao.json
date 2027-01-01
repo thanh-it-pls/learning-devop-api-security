@@ -1,0 +1,30 @@
+{
+  "file": "04-ai/07-rag-nang-cao.md",
+  "concepts": [
+    {
+      "id": "ai07-0",
+      "name": "Hybrid search",
+      "desc": "Gộp tìm theo từ khóa và theo nghĩa.",
+      "quote": "gộp tìm theo từ khóa",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai07-1",
+      "name": "Re-ranking",
+      "desc": "Chấm lại các đoạn đã tìm được.",
+      "quote": "chỉ giữ vài đoạn tốt nhất.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai07-2",
+      "name": "Agentic RAG",
+      "desc": "Mô hình tự quyết tìm gì và tìm lại khi cần.",
+      "quote": "tìm gì, tìm ở đâu, kết quả đủ chưa, có cần tìm lại không.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

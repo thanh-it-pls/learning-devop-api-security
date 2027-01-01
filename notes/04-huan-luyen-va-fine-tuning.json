@@ -1,0 +1,38 @@
+{
+  "file": "04-ai/04-huan-luyen-va-fine-tuning.md",
+  "concepts": [
+    {
+      "id": "ai04-0",
+      "name": "Pre-training",
+      "desc": "Học từ lượng chữ khổng lồ.",
+      "quote": "Biết ngôn ngữ và kiến thức chung, nhưng chỉ biết viết tiếp",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai04-1",
+      "name": "Fine-tuning",
+      "desc": "Dạy thêm cho mô hình có sẵn.",
+      "quote": "Cần giọng văn hoặc hành vi ổn định, prompt đã quá dài",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai04-2",
+      "name": "LoRA",
+      "desc": "Chỉ học thêm vài ma trận nhỏ.",
+      "quote": "đóng băng mô hình gốc và chỉ học thêm vài ma trận nhỏ gắn kèm.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai04-3",
+      "name": "Quantization",
+      "desc": "Lưu trọng số bằng ít bit hơn.",
+      "quote": "Lưu trọng số bằng ít bit hơn.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

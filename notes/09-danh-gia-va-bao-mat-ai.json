@@ -1,0 +1,22 @@
+{
+  "file": "04-ai/09-danh-gia-va-bao-mat-ai.md",
+  "concepts": [
+    {
+      "id": "ai09-0",
+      "name": "Đánh giá LLM",
+      "desc": "Chạy lại bộ câu hỏi mỗi khi thay đổi.",
+      "quote": "Chạy lại mỗi khi đổi prompt, mô hình hoặc dữ liệu.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai09-1",
+      "name": "Prompt injection",
+      "desc": "Giấu mệnh lệnh trong dữ liệu.",
+      "quote": "kẻ xấu có thể giấu mệnh lệnh trong dữ liệu.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

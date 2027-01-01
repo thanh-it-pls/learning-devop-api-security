@@ -1,0 +1,30 @@
+{
+  "file": "04-ai/02-token-va-embedding.md",
+  "concepts": [
+    {
+      "id": "ai02-0",
+      "name": "Token",
+      "desc": "Mẩu chữ được đổi thành số.",
+      "quote": "Mẩu từ là điểm cân bằng.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai02-1",
+      "name": "BPE",
+      "desc": "Gộp dần cặp hay đứng cạnh nhau.",
+      "quote": "tìm cặp đứng cạnh nhau nhiều nhất rồi gộp thành một token mới.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai02-2",
+      "name": "Embedding",
+      "desc": "Vector đại diện cho ý nghĩa.",
+      "quote": "Nghĩa gần nhau thì vector gần nhau",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

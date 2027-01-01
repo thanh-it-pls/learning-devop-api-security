@@ -1,0 +1,38 @@
+{
+  "file": "04-ai/01-llm-la-gi.md",
+  "concepts": [
+    {
+      "id": "ai01-0",
+      "name": "LLM",
+      "desc": "Mô hình đoán token tiếp theo.",
+      "quote": "nhìn đoạn chữ đã có và đoán token tiếp theo",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai01-1",
+      "name": "Temperature",
+      "desc": "Chỉnh mức ngẫu nhiên khi chọn token.",
+      "quote": "Tập trung vào lựa chọn chắc nhất, ít bất ngờ",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai01-2",
+      "name": "Hallucination",
+      "desc": "Nói sai nhưng nghe hợp lý.",
+      "quote": "mô hình chọn chữ nghe hợp lý, không tra sự thật.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai01-3",
+      "name": "Cửa sổ ngữ cảnh",
+      "desc": "Số token mô hình nhìn được mỗi lần.",
+      "quote": "chỉ nhìn được một số token nhất định mỗi lần.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

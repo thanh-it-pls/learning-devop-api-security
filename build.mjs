@@ -7,6 +7,7 @@ const topics = [
   { id: "01-devops", name: "DevOps", desc: "Đưa code từ máy bạn lên production và giữ cho nó chạy ổn định." },
   { id: "02-system-design", name: "System Design", desc: "Thiết kế hệ thống chịu được tải, lỗi và dữ liệu lớn dần." },
   { id: "03-bao-mat-api", name: "Bảo mật API", desc: "Các lỗ hổng hay gặp và cách phòng thủ, có ví dụ Next.js." },
+  { id: "04-ai", name: "AI", desc: "LLM, RAG và agent hoạt động thế nào, kèm code nhỏ chạy được." },
 ];
 
 for (const topic of topics) {

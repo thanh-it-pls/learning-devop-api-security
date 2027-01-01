@@ -1,0 +1,14 @@
+{
+  "file": "04-ai/10-lo-trinh-hoc-ai.md",
+  "concepts": [
+    {
+      "id": "ai10-0",
+      "name": "Lộ trình AI engineer",
+      "desc": "Xây ứng dụng bằng mô hình có sẵn.",
+      "quote": "gọi mô hình qua API, làm RAG, agent, đánh giá, triển khai.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

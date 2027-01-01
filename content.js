@@ -675,5 +675,208 @@ window.CONTENT = [
     "md": "Đánh dấu theo từng endpoint khi review, không chỉ một lần cho cả dự án.\n\n## Mỗi endpoint hoặc Server Action\n\n- [ ] Yêu cầu đăng nhập, trừ khi cố ý công khai\n- [ ] Kiểm tra quyền trên **đúng đối tượng** được yêu cầu\n- [ ] Kiểm tra vai trò nếu là chức năng quản trị\n- [ ] Đầu vào qua schema, có giới hạn độ dài, từ chối trường lạ\n- [ ] Truy vấn DB dùng tham số\n- [ ] Chỉ trả các trường cần thiết\n- [ ] Danh sách có phân trang và trần `limit`\n- [ ] Có rate limit phù hợp\n- [ ] Có test: người dùng B không đụng được dữ liệu của A\n\n## Xác thực\n\n- [ ] Mật khẩu băm bằng Argon2id\n- [ ] Giới hạn đăng nhập sai theo tài khoản và IP\n- [ ] Cookie `HttpOnly`, `Secure`, `SameSite`\n- [ ] Session đổi ID khi đăng nhập, bị hủy ở server khi đăng xuất\n- [ ] JWT: cố định thuật toán, kiểm tra `iss`, `aud`, `exp`\n- [ ] OAuth: code + PKCE, `redirect_uri` khớp chính xác\n- [ ] Link đặt lại mật khẩu ngẫu nhiên, dùng một lần, hết hạn nhanh\n- [ ] MFA cho tài khoản quản trị\n\n## Hệ thống\n\n- [ ] HTTPS ở mọi nơi\n- [ ] CORS chỉ cho origin cụ thể\n- [ ] Header bảo mật đã bật\n- [ ] Lỗi không lộ stack trace\n- [ ] Không có secret trong repo, image, bundle frontend\n- [ ] DB không mở ra internet, tài khoản DB có quyền tối thiểu\n- [ ] Tải URL từ người dùng đã chống SSRF\n- [ ] Webhook xác minh chữ ký\n- [ ] Dependency không còn lỗ hổng mức cao chưa xử lý\n\n## Vận hành\n\n- [ ] Có danh sách API và chủ sở hữu, bản cũ có ngày khai tử\n- [ ] Log sự kiện bảo mật, không chứa secret\n- [ ] Có cảnh báo cho đăng nhập sai và từ chối quyền tăng vọt\n- [ ] Biết cách thay từng secret, đã thử\n- [ ] Có quy trình xử lý khi lộ dữ liệu, gồm nghĩa vụ thông báo theo luật\n- [ ] Staging không dùng dữ liệu thật\n"
    }
   ]
+ },
+ {
+  "id": "04-ai",
+  "name": "AI",
+  "desc": "LLM, RAG và agent hoạt động thế nào, kèm code nhỏ chạy được.",
+  "lessons": [
+   {
+    "id": "01-llm-la-gi",
+    "title": "LLM là gì và hoạt động ra sao",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "LLM",
+      "desc": "Mô hình đoán token tiếp theo."
+     },
+     {
+      "name": "Temperature",
+      "desc": "Chỉnh mức ngẫu nhiên khi chọn token."
+     },
+     {
+      "name": "Hallucination",
+      "desc": "Nói sai nhưng nghe hợp lý."
+     },
+     {
+      "name": "Cửa sổ ngữ cảnh",
+      "desc": "Số token mô hình nhìn được mỗi lần."
+     }
+    ],
+    "md": "## Ý chính\n\n**LLM** (mô hình ngôn ngữ lớn) làm đúng một việc: nhìn đoạn chữ đã có và **đoán token tiếp theo**. Token là mẩu chữ nhỏ, có thể là một từ hoặc một phần của từ.\n\nTrả lời câu hỏi, viết code, dịch thuật đều là kết quả của việc đoán lặp đi lặp lại.\n\n## Vòng lặp sinh chữ\n\n1. Cắt câu đầu vào thành token.\n2. Mô hình chấm điểm cho **mọi** token trong từ điển: token nào hợp để đứng kế tiếp.\n3. Chọn một token theo điểm.\n4. Nối token đó vào câu, quay lại bước 2.\n5. Dừng khi gặp token kết thúc (**EOS**) hoặc chạm giới hạn độ dài.\n\nCách này gọi là **autoregressive**: đầu ra của lượt trước là đầu vào của lượt sau. Vì thế câu trả lời hiện dần từng chữ.\n\n## Chọn token: temperature và top-p\n\nĐiểm số được đổi thành xác suất bằng hàm **softmax**.\n\n| Tham số | Tác dụng |\n|---|---|\n| Greedy | Luôn lấy token điểm cao nhất |\n| Temperature thấp | Tập trung vào lựa chọn chắc nhất, ít bất ngờ |\n| Temperature cao | Trải đều hơn, đa dạng hơn, dễ lạc đề hơn |\n| Top-p | Chỉ chọn trong nhóm token có tổng xác suất đạt p |\n\n```js\nfunction softmax(scores, temperature = 1) {\n  const top = Math.max(...scores);\n  const e = scores.map((s) => Math.exp((s - top) / temperature));\n  const sum = e.reduce((a, b) => a + b, 0);\n  return e.map((x) => x / sum);\n}\nsoftmax([3, 2, 1]);      // khoảng [0.67, 0.24, 0.09]\nsoftmax([3, 2, 1], 0.5); // khoảng [0.87, 0.12, 0.02], dồn về token đầu\n```\n\nKhông phải API nào cũng cho chỉnh các tham số này; hãy xem tài liệu của mô hình bạn dùng.\n\n## Những giới hạn phải nhớ\n\n- **Bịa (hallucination)**: mô hình chọn chữ *nghe hợp lý*, không tra sự thật. Câu sai vẫn có thể rất trôi chảy.\n- **Mốc kiến thức**: không biết chuyện xảy ra sau lúc huấn luyện, trừ khi bạn đưa vào.\n- **Cửa sổ ngữ cảnh**: chỉ nhìn được một số token nhất định mỗi lần.\n- **Không tự nhớ**: mỗi lần gọi API là độc lập. Chatbot \"nhớ\" được là do ứng dụng gửi lại lịch sử trò chuyện.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [Agents Course](https://github.com/huggingface/agents-course) (Hugging Face, Apache-2.0)\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n"
+   },
+   {
+    "id": "02-token-va-embedding",
+    "title": "Token và embedding",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Token",
+      "desc": "Mẩu chữ được đổi thành số."
+     },
+     {
+      "name": "BPE",
+      "desc": "Gộp dần cặp hay đứng cạnh nhau."
+     },
+     {
+      "name": "Embedding",
+      "desc": "Vector đại diện cho ý nghĩa."
+     }
+    ],
+    "md": "## Vì sao phải cắt thành token\n\nMô hình chỉ tính trên số. **Tokenizer** đổi chữ thành dãy số và đổi ngược lại. Dùng cả từ thì từ điển quá lớn; dùng từng chữ cái thì dãy quá dài. Mẩu từ là điểm cân bằng.\n\nHệ quả thực tế:\n\n- Tiền API và giới hạn độ dài đều tính theo **token**, không theo từ.\n- Tiếng Việt thường tốn nhiều token hơn tiếng Anh cho cùng nội dung.\n- Mô hình dễ đếm sai chữ cái trong một từ, vì nó không nhìn thấy từng chữ cái.\n\n## BPE hoạt động thế nào\n\n**Byte Pair Encoding** học từ điển bằng cách lặp lại: tìm cặp đứng cạnh nhau **nhiều nhất** rồi gộp thành một token mới.\n\nVới `aaabdaaabac`:\n\n| Lượt | Gộp | Kết quả |\n|---|---|---|\n| 1 | `aa` → Z | `ZabdZabac` |\n| 2 | `ab` → Y | `ZYdZYac` |\n| 3 | `ZY` → X | `XdXac` |\n\n11 ký tự còn 5 token. Từ điển có sẵn 256 byte nên không có ký tự nào bị \"lạ\".\n\n```js\nfunction train(text, merges) {\n  let ids = [...new TextEncoder().encode(text)];\n  for (let id = 256; id < 256 + merges; id++) {\n    const count = new Map();\n    for (let i = 0; i < ids.length - 1; i++) {\n      const pair = ids[i] + \",\" + ids[i + 1];\n      count.set(pair, (count.get(pair) ?? 0) + 1);\n    }\n    const [best] = [...count].reduce((a, b) => (b[1] > a[1] ? b : a));\n    const [x, y] = best.split(\",\").map(Number);\n    const next = [];\n    for (let i = 0; i < ids.length; i++) {\n      if (ids[i] === x && ids[i + 1] === y) { next.push(id); i++; }\n      else next.push(ids[i]);\n    }\n    ids = next;\n  }\n  return ids;\n}\ntrain(\"aaabdaaabac\", 3); // [258, 100, 258, 97, 99]\n```\n\n## Embedding: biến nghĩa thành tọa độ\n\n**Embedding** là một dãy số (vector) đại diện cho ý nghĩa của đoạn chữ. Nghĩa gần nhau thì vector gần nhau: \"mèo\" gần \"chó\" hơn là \"hóa đơn\".\n\nĐo độ gần bằng **cosine similarity**: 1 là cùng hướng, 0 là không liên quan.\n\n```js\nfunction cosine(a, b) {\n  const dot = (x, y) => x.reduce((sum, v, i) => sum + v * y[i], 0);\n  return dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b));\n}\n// Số tự đặt để minh họa: [động vật, nhà cửa, tiền bạc]\nconst meo = [0.9, 0.3, 0], cho = [0.8, 0.4, 0], hoaDon = [0, 0.1, 0.9];\ncosine(meo, cho);    // khoảng 0.99\ncosine(meo, hoaDon); // khoảng 0.03\n```\n\nEmbedding thật có hàng trăm đến hàng nghìn chiều và từng chiều không có tên rõ ràng như trên.\n\nCó hai loại dễ nhầm: embedding của **từng token** nằm bên trong LLM, và embedding của **cả đoạn văn** do mô hình embedding riêng tạo ra, dùng cho tìm kiếm và [RAG](06-rag-co-ban.md).\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [minbpe](https://github.com/karpathy/minbpe) (Andrej Karpathy, MIT)\n- [Agents Course](https://github.com/huggingface/agents-course) (Hugging Face, Apache-2.0)\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) (Microsoft, MIT)\n"
+   },
+   {
+    "id": "03-transformer-va-attention",
+    "title": "Transformer và attention",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Transformer",
+      "desc": "Kiến trúc xếp chồng attention và feed-forward."
+     },
+     {
+      "name": "Attention",
+      "desc": "Mỗi token tính nên chú ý vào đâu."
+     },
+     {
+      "name": "KV cache",
+      "desc": "Giữ lại Key và Value cũ để sinh nhanh hơn."
+     }
+    ],
+    "md": "## Bên trong một LLM\n\n```mermaid\nflowchart LR\n  A[Token] --> B[Embedding + vị trí]\n  B --> C[Attention]\n  C --> D[Mạng feed-forward]\n  D --> E[Điểm cho token kế]\n```\n\nCặp attention và feed-forward tạo thành một **khối**; mô hình xếp chồng hàng chục khối như vậy.\n\n- **Embedding + vị trí**: token nào và đứng ở đâu trong câu.\n- **Attention**: các token trao đổi thông tin với nhau.\n- **Feed-forward**: xử lý riêng từng token sau khi đã có ngữ cảnh.\n- **Lớp cuối**: chấm điểm cho token kế tiếp.\n\n## Attention: nhìn vào đâu\n\nTrong \"Thủ đô của Pháp là ...\", các từ \"thủ đô\" và \"Pháp\" quan trọng nhất để đoán từ tiếp theo. **Attention** cho mỗi token tự tính xem nên chú ý bao nhiêu đến từng token khác.\n\nMỗi token tạo ra ba vector:\n\n| Vector | Câu hỏi nó trả lời |\n|---|---|\n| Query (Q) | Tôi đang tìm gì? |\n| Key (K) | Tôi có gì để người khác tìm? |\n| Value (V) | Nếu được chọn, tôi đưa ra thông tin gì? |\n\nCách tính:\n\n1. So Query của token đang xét với Key của mọi token, ra điểm.\n2. Chia điểm cho căn bậc hai của số chiều để giữ số ổn định.\n3. Softmax để các điểm thành trọng số có tổng bằng 1.\n4. Cộng các Value theo trọng số đó.\n\n```js\nfunction attention(q, keys, values) {\n  const score = keys.map((k) => k.reduce((s, v, i) => s + v * q[i], 0) / Math.sqrt(q.length));\n  const top = Math.max(...score);\n  const e = score.map((s) => Math.exp(s - top));\n  const sum = e.reduce((a, b) => a + b, 0);\n  const weights = e.map((x) => x / sum);\n  const output = values[0].map((_, d) => weights.reduce((s, w, i) => s + w * values[i][d], 0));\n  return { weights, output };\n}\n```\n\n**Multi-head**: nhiều bộ Q, K, V chạy song song, mỗi bộ có thể bắt một kiểu quan hệ khác nhau.\n\n**Che tương lai (causal mask)**: mô hình sinh chữ chỉ được nhìn các token phía trước, không được nhìn token chưa sinh ra.\n\n## Ba kiểu Transformer\n\n| Kiểu | Giỏi việc | Ví dụ |\n|---|---|---|\n| Encoder | Hiểu, phân loại, tạo embedding | BERT |\n| Decoder | Sinh chữ | GPT, Llama |\n| Encoder-decoder | Dịch, tóm tắt | T5, BART |\n\nHầu hết LLM để trò chuyện là kiểu decoder.\n\n## Vì sao ngữ cảnh dài thì tốn\n\nMỗi token so với mọi token khác, nên số phép so sánh tăng theo **bình phương** độ dài. Gấp đôi độ dài là khoảng gấp bốn công việc ở bước này.\n\n- **KV cache**: giữ lại Key và Value của các token cũ để không phải tính lại khi sinh token mới. Nhanh hơn, đổi lại tốn bộ nhớ.\n- **Flash Attention**: sắp xếp lại phép tính để bộ nhớ cần thêm tăng tuyến tính theo độ dài; số phép tính vẫn là bình phương.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [Agents Course](https://github.com/huggingface/agents-course) (Hugging Face, Apache-2.0)\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [LLMs from Scratch](https://github.com/rasbt/LLMs-from-scratch) (Sebastian Raschka, Apache-2.0), nên đọc khi muốn tự viết GPT bằng PyTorch\n"
+   },
+   {
+    "id": "04-huan-luyen-va-fine-tuning",
+    "title": "Huấn luyện và fine-tuning",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Pre-training",
+      "desc": "Học từ lượng chữ khổng lồ."
+     },
+     {
+      "name": "Fine-tuning",
+      "desc": "Dạy thêm cho mô hình có sẵn."
+     },
+     {
+      "name": "LoRA",
+      "desc": "Chỉ học thêm vài ma trận nhỏ."
+     },
+     {
+      "name": "Quantization",
+      "desc": "Lưu trọng số bằng ít bit hơn."
+     }
+    ],
+    "md": "## Ba giai đoạn tạo ra một trợ lý\n\n| Giai đoạn | Dữ liệu | Kết quả |\n|---|---|---|\n| Pre-training | Lượng chữ khổng lồ (Llama 3.1: khoảng 15 nghìn tỷ token) | Biết ngôn ngữ và kiến thức chung, nhưng chỉ biết viết tiếp |\n| Supervised fine-tuning (SFT) | Cặp câu hỏi và câu trả lời mẫu | Biết làm theo yêu cầu |\n| Preference alignment | Cặp câu trả lời tốt hơn và kém hơn | Trả lời đúng ý người dùng, an toàn hơn |\n\n## Mô hình học thế nào\n\n1. Che token kế tiếp, cho mô hình đoán.\n2. Đo độ sai (**loss**).\n3. Tính xem mỗi trọng số góp bao nhiêu vào sai số (**backpropagation**).\n4. Chỉnh mỗi trọng số một chút theo hướng giảm sai (**gradient descent**).\n5. Lặp lại rất nhiều lần.\n\n**Overfitting**: thuộc lòng dữ liệu học nhưng làm kém với dữ liệu mới. Vì vậy luôn giữ riêng một phần dữ liệu để kiểm tra.\n\n## Alignment\n\n- **RLHF**: học một mô hình chấm điểm từ đánh giá của con người, rồi dùng học tăng cường để tăng điểm.\n- **DPO**: học thẳng từ cặp \"chọn\" và \"loại\", không cần mô hình chấm điểm riêng, nhẹ hơn.\n- **GRPO**: học tăng cường theo điểm thưởng, hay dùng cho mô hình suy luận.\n\n## Fine-tuning tiết kiệm: LoRA\n\nChỉnh toàn bộ hàng tỷ trọng số rất đắt. **LoRA** đóng băng mô hình gốc và chỉ học thêm vài ma trận nhỏ gắn kèm. **QLoRA** còn nén mô hình gốc xuống 4-bit để chạy được trên GPU nhỏ hơn.\n\n## Prompt, RAG hay fine-tuning\n\n| Vấn đề | Thử trước |\n|---|---|\n| Trả lời chưa đúng ý, sai định dạng | Sửa prompt, thêm ví dụ |\n| Thiếu kiến thức riêng hoặc kiến thức mới | [RAG](06-rag-co-ban.md) |\n| Cần giọng văn hoặc hành vi ổn định, prompt đã quá dài | Fine-tuning |\n\nĐi theo thứ tự từ trên xuống, vì càng xuống càng tốn công. Fine-tuning **dạy cách trả lời** tốt hơn là dạy sự kiện mới. Làm sai còn có thể khiến mô hình kém đi, nên phải có bộ đánh giá trước khi bắt đầu.\n\n## Quantization\n\nLưu trọng số bằng ít bit hơn. Mô hình 7 tỷ tham số:\n\n| Kiểu | Dung lượng trọng số |\n|---|---|\n| 16-bit | 14 GB |\n| 8-bit | 7 GB |\n| 4-bit | 3,5 GB |\n\nĐổi lại, chất lượng giảm một ít. Định dạng **GGUF** với llama.cpp hoặc Ollama giúp chạy mô hình trên máy cá nhân.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) (Microsoft, MIT)\n"
+   },
+   {
+    "id": "05-viet-prompt",
+    "title": "Viết prompt",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Prompt",
+      "desc": "Đầu vào hướng dẫn mô hình."
+     },
+     {
+      "name": "Few-shot",
+      "desc": "Kèm vài ví dụ trong prompt."
+     },
+     {
+      "name": "Chain-of-thought",
+      "desc": "Suy luận từng bước rồi kết luận."
+     }
+    ],
+    "md": "## Cấu trúc một lần gọi\n\n| Vai trò | Dùng cho |\n|---|---|\n| System | Luật chung: vai trò, giọng văn, giới hạn |\n| User | Yêu cầu của người dùng |\n| Assistant | Câu trả lời trước đó của mô hình |\n\nTrước khi vào mô hình, các tin nhắn được ghép thành một dãy token duy nhất theo **chat template**, với token đặc biệt đánh dấu ranh giới từng vai.\n\n## Prompt tốt có gì\n\n1. **Việc cần làm**, nói thẳng.\n2. **Ngữ cảnh**: ai đọc, để làm gì.\n3. **Dữ liệu**, tách rõ khỏi chỉ dẫn.\n4. **Định dạng đầu ra** mong muốn.\n5. **Khi không biết thì làm gì.**\n\nKém: `Tóm tắt cái này.`\n\nTốt hơn:\n\n```text\nTóm tắt biên bản họp trong thẻ <bien_ban> cho người vắng mặt.\nViết tối đa 5 gạch đầu dòng, mỗi dòng nêu một quyết định và người phụ trách.\nNếu biên bản không ghi người phụ trách, viết \"chưa rõ\".\n\n<bien_ban>\n...\n</bien_ban>\n```\n\n## Các kỹ thuật chính\n\n| Kỹ thuật | Cách làm | Khi nào |\n|---|---|---|\n| Zero-shot | Chỉ ra yêu cầu | Việc quen thuộc |\n| Few-shot | Kèm vài ví dụ đầu vào và đầu ra | Cần đúng định dạng hoặc đúng kiểu phân loại |\n| Chain-of-thought | Cho mô hình suy luận từng bước rồi mới kết luận | Toán, logic, nhiều bước |\n| Chia nhỏ | Nhiều prompt nối nhau, kết quả trước làm đầu vào sau | Việc dài |\n| ReAct | Xen kẽ suy nghĩ và dùng công cụ | [Agent](08-agent-va-tool.md) |\n\nMô hình chuyên suy luận đã tự nghĩ từng bước, nên thường không cần nhắc thêm.\n\n## Đầu ra có cấu trúc\n\nKhi code phải đọc kết quả, hãy yêu cầu **JSON theo schema** bằng tính năng structured output của API nếu có, thay vì chỉ nhờ bằng lời. Vẫn phải kiểm tra lại: đúng cấu trúc không có nghĩa là đúng nội dung.\n\n## Cách cải tiến\n\nGom 10 đến 20 đầu vào thật, kể cả trường hợp khó. Mỗi lần sửa một chỗ, chạy lại tất cả, so kết quả. Đừng kết luận từ một lần thử.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [Prompt Engineering Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) (DAIR.AI, MIT)\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [Agents Course](https://github.com/huggingface/agents-course) (Hugging Face, Apache-2.0)\n"
+   },
+   {
+    "id": "06-rag-co-ban",
+    "title": "RAG cơ bản",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "RAG",
+      "desc": "Tìm tài liệu liên quan rồi đưa vào prompt."
+     },
+     {
+      "name": "Chunking",
+      "desc": "Cắt tài liệu thành đoạn nhỏ."
+     },
+     {
+      "name": "Vector database",
+      "desc": "Nơi lưu và tìm vector."
+     }
+    ],
+    "md": "## RAG giải quyết chuyện gì\n\nLLM không biết tài liệu nội bộ của bạn và không biết chuyện mới. **RAG** (Retrieval-Augmented Generation) tìm đoạn liên quan trong kho tài liệu rồi đưa kèm vào prompt. Giống thi được mở sách thay vì phải học thuộc.\n\n## Hai giai đoạn\n\n**Chuẩn bị (làm trước, làm lại khi tài liệu đổi)**\n\n1. Đọc tài liệu: PDF, web, Markdown.\n2. Cắt thành đoạn nhỏ (**chunk**).\n3. Tạo embedding cho từng đoạn.\n4. Lưu vector cùng nội dung và nguồn vào **vector database**.\n\n**Trả lời (mỗi câu hỏi)**\n\n1. Tạo embedding cho câu hỏi, **cùng mô hình** với lúc chuẩn bị.\n2. Tìm vài đoạn gần nhất (top-k).\n3. Ghép các đoạn vào prompt.\n4. LLM trả lời dựa trên các đoạn đó, kèm nguồn.\n\n## Cắt đoạn\n\n| Cắt quá nhỏ | Cắt quá lớn |\n|---|---|\n| Mất ngữ cảnh, đoạn không tự hiểu được | Lẫn nhiều ý, khó khớp, tốn token |\n\nNên cắt theo **tiêu đề và đoạn văn** thay vì đếm ký tự, cho các đoạn gối lên nhau một ít, và gắn tên tài liệu vào mỗi đoạn. Mức khởi đầu hay dùng là vài trăm token mỗi đoạn; sau đó đo rồi chỉnh.\n\n## Bản RAG thu nhỏ\n\nĐể chạy được ngay không cần API, `embed` ở đây chỉ đếm từ. Bản thật thay hàm này bằng mô hình embedding.\n\n```js\nconst docs = [\n  { source: \"nghi-phep.md\", text: \"Nhân viên được nghỉ phép 12 ngày mỗi năm\" },\n  { source: \"lam-viec.md\", text: \"Giờ làm việc từ 8 giờ đến 17 giờ\" },\n  { source: \"thiet-bi.md\", text: \"Máy tính hỏng thì báo phòng kỹ thuật\" },\n];\nconst words = (s) => s.toLowerCase().match(/[\\p{L}\\p{N}]+/gu) ?? [];\nconst vocab = [...new Set(docs.flatMap((d) => words(d.text)))];\nconst embed = (s) => vocab.map((v) => words(s).filter((w) => w === v).length);\nconst dot = (a, b) => a.reduce((sum, v, i) => sum + v * b[i], 0);\nconst cosine = (a, b) => dot(a, b) / (Math.sqrt(dot(a, a) * dot(b, b)) || 1);\n\nconst index = docs.map((d) => ({ ...d, vector: embed(d.text) }));\n\nfunction search(question, k = 1) {\n  const q = embed(question);\n  return index\n    .map((d) => ({ ...d, score: cosine(q, d.vector) }))\n    .sort((a, b) => b.score - a.score)\n    .slice(0, k);\n}\n\nfunction buildPrompt(question) {\n  const context = search(question).map((d) => `[${d.source}] ${d.text}`).join(\"\\n\");\n  return `Chỉ trả lời dựa trên tài liệu dưới đây và ghi nguồn.\nNếu tài liệu không có câu trả lời, nói là không tìm thấy.\n\n${context}\n\nCâu hỏi: ${question}`;\n}\n\nsearch(\"Tôi được nghỉ phép mấy ngày?\")[0].source; // \"nghi-phep.md\"\n```\n\n## Lưu ý\n\n- RAG **giảm** bịa chứ không xóa hết. Lấy sai đoạn thì trả lời sai.\n- Tìm vector luôn trả về *đoạn gần nhất*, kể cả khi không đoạn nào liên quan. Nên đặt ngưỡng điểm.\n- **Phân quyền ngay lúc tìm**: người dùng chỉ được tìm trong tài liệu họ có quyền xem.\n- Đã dùng PostgreSQL thì thử `pgvector` trước khi thêm một database mới.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) (Microsoft, MIT)\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- Đọc thêm: [RAG from Scratch](https://github.com/langchain-ai/rag-from-scratch) (LangChain), loạt notebook kèm video\n"
+   },
+   {
+    "id": "07-rag-nang-cao",
+    "title": "RAG nâng cao",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Hybrid search",
+      "desc": "Gộp tìm theo từ khóa và theo nghĩa."
+     },
+     {
+      "name": "Re-ranking",
+      "desc": "Chấm lại các đoạn đã tìm được."
+     },
+     {
+      "name": "Agentic RAG",
+      "desc": "Mô hình tự quyết tìm gì và tìm lại khi cần."
+     }
+    ],
+    "md": "## Tìm đúng chỗ hỏng trước\n\n| Triệu chứng | Hỏng ở | Thử |\n|---|---|---|\n| Đoạn đúng không được tìm thấy | Tìm kiếm | Sửa cách cắt, hybrid search, viết lại câu hỏi |\n| Đoạn đúng có nhưng nằm cuối | Xếp hạng | Re-ranking |\n| Đoạn đúng có trong prompt mà vẫn trả lời sai | Sinh câu trả lời | Sửa prompt, giảm đoạn nhiễu, đổi mô hình |\n\n## Các kỹ thuật\n\n**Hybrid search**: gộp tìm theo **từ khóa** (giỏi mã lỗi, tên riêng, số hiệu) với tìm theo **nghĩa** (giỏi câu diễn đạt khác đi).\n\nMột cách gộp hai bảng xếp hạng là **RRF** (Reciprocal Rank Fusion): cộng `1 / (60 + thứ hạng)` của mỗi tài liệu ở từng bảng.\n\n```js\nfunction rrf(...lists) {\n  const score = new Map();\n  for (const list of lists) {\n    list.forEach((id, i) => score.set(id, (score.get(id) ?? 0) + 1 / (60 + i + 1)));\n  }\n  return [...score].sort((a, b) => b[1] - a[1]).map(([id]) => id);\n}\nrrf([\"A\", \"B\", \"C\"], [\"B\", \"D\", \"A\"]); // [\"B\", \"A\", \"D\", \"C\"]\n```\n\n**Re-ranking**: lấy nhanh khoảng 50 đoạn, rồi dùng mô hình chấm kỹ từng cặp câu hỏi và đoạn, chỉ giữ vài đoạn tốt nhất.\n\n**Viết lại câu hỏi**: \"còn cái kia thì sao?\" phải được đổi thành câu đầy đủ trước khi tìm.\n\n**HyDE**: nhờ LLM viết một câu trả lời giả định rồi dùng nó để tìm, vì câu trả lời thường giống tài liệu hơn câu hỏi.\n\n**Lọc theo metadata**: theo ngày, phòng ban, loại tài liệu, trước khi so vector.\n\n**Query construction**: câu hỏi về số liệu (\"doanh thu tháng 5?\") thì đổi sang SQL, đừng tìm trong đoạn văn. Chỉ cấp quyền đọc cho tài khoản chạy câu SQL này.\n\n## Agentic RAG\n\nRAG thường đi một đường: tìm một lần rồi trả lời. **Agentic RAG** để mô hình tự quyết: tìm gì, tìm ở đâu, kết quả đủ chưa, có cần tìm lại không.\n\nHợp với câu hỏi nhiều bước. Đổi lại chậm hơn, tốn hơn, và phải đặt giới hạn số vòng lặp.\n\n## Đo chất lượng\n\n| Chỉ số | Câu hỏi |\n|---|---|\n| Context recall | Đã tìm đủ đoạn cần thiết chưa? |\n| Context precision | Các đoạn tìm được có đúng trọng tâm không? |\n| Faithfulness | Câu trả lời có bám vào đoạn đã tìm không? |\n| Answer relevancy | Có trả lời đúng câu hỏi không? |\n\nHai chỉ số đầu đo phần tìm kiếm, hai chỉ số sau đo phần sinh chữ. Ragas và DeepEval là hai công cụ hỗ trợ đo.\n\nThêm từng kỹ thuật một và đo lại. Nhiều khi cắt đoạn tốt cộng hybrid search đã đủ.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) (Microsoft, MIT)\n- [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) (Microsoft, MIT)\n- Đọc thêm: [RAG Techniques](https://github.com/NirDiamant/RAG_Techniques) (Nir Diamant), nhiều notebook theo từng kỹ thuật; giấy phép chỉ cho dùng phi thương mại\n"
+   },
+   {
+    "id": "08-agent-va-tool",
+    "title": "Agent và tool",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Tool",
+      "desc": "Hàm mô hình có thể yêu cầu gọi."
+     },
+     {
+      "name": "Agent",
+      "desc": "LLM dùng tool trong vòng lặp."
+     },
+     {
+      "name": "MCP",
+      "desc": "Chuẩn chung nối AI với công cụ."
+     }
+    ],
+    "md": "## Mô hình không tự làm được gì\n\nLLM chỉ nhận chữ và trả chữ. **Tool** là một hàm do bạn viết mà mô hình có thể *yêu cầu* gọi. Mô hình chỉ viết ra tên hàm và tham số; **code của bạn** mới là thứ chạy hàm.\n\nMột tool gồm: tên, mô tả, tham số có kiểu, và hàm thực thi. Mô hình chọn tool dựa vào mô tả, nên mô tả mơ hồ thì chọn sai.\n\n```json\n{\n  \"name\": \"get_weather\",\n  \"description\": \"Lấy thời tiết hiện tại của một thành phố.\",\n  \"input_schema\": {\n    \"type\": \"object\",\n    \"properties\": { \"city\": { \"type\": \"string\", \"description\": \"Tên thành phố\" } },\n    \"required\": [\"city\"]\n  }\n}\n```\n\nTên các trường khác nhau đôi chút giữa các nhà cung cấp.\n\n## Vòng lặp của agent\n\n**Agent** là LLM dùng tool trong một vòng lặp cho tới khi xong việc:\n\n1. **Thought**: cần làm gì tiếp?\n2. **Action**: yêu cầu gọi một tool.\n3. **Observation**: đọc kết quả, quay lại bước 1 hoặc trả lời.\n\n```js\nasync function runAgent(question, model, tools, maxSteps = 5) {\n  const messages = [{ role: \"user\", content: question }];\n  for (let step = 0; step < maxSteps; step++) {\n    const reply = await model(messages);\n    messages.push({ role: \"assistant\", content: reply });\n    if (!reply.tool) return reply.text;\n\n    const tool = tools[reply.tool];\n    let result;\n    try {\n      result = tool ? await tool(reply.input) : \"Không có tool này\";\n    } catch (error) {\n      result = `Lỗi: ${error.message}`;\n    }\n    messages.push({ role: \"tool\", content: result });\n  }\n  return \"Dừng vì quá số bước cho phép\";\n}\n```\n\nHai chi tiết quan trọng: **giới hạn số bước** để không chạy mãi, và **trả lỗi về cho mô hình** để nó tự sửa.\n\n## Workflow hay agent\n\n| | Workflow | Agent |\n|---|---|---|\n| Ai quyết định bước tiếp | Code của bạn | Mô hình |\n| Ưu | Dễ đoán, rẻ, dễ sửa lỗi | Linh hoạt |\n| Dùng khi | Biết trước các bước | Không biết trước các bước |\n\nBiết trước các bước thì dùng workflow.\n\n## Bộ nhớ\n\n- **Ngắn hạn**: lịch sử trò chuyện nằm trong ngữ cảnh. Dài quá thì tóm tắt phần cũ.\n- **Dài hạn**: lưu ra ngoài (file, database), cần thì tìm lại, giống RAG.\n\n## MCP\n\n**Model Context Protocol** là chuẩn chung để nối ứng dụng AI với công cụ và dữ liệu. Viết một MCP server cho hệ thống của bạn thì nhiều ứng dụng AI dùng được, không phải nối riêng từng cái.\n\n## Nhiều agent\n\nChia việc cho nhiều agent có ích khi các phần độc lập với nhau. Nó cũng nhân chi phí và khó tìm lỗi hơn, nên hãy bắt đầu với một agent.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [Agents Course](https://github.com/huggingface/agents-course) (Hugging Face, Apache-2.0)\n- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) (Microsoft, MIT)\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n"
+   },
+   {
+    "id": "09-danh-gia-va-bao-mat-ai",
+    "title": "Đánh giá, chi phí và bảo mật",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Đánh giá LLM",
+      "desc": "Chạy lại bộ câu hỏi mỗi khi thay đổi."
+     },
+     {
+      "name": "Prompt injection",
+      "desc": "Giấu mệnh lệnh trong dữ liệu."
+     }
+    ],
+    "md": "## Đánh giá\n\nKết quả của LLM thay đổi, nên \"thử thấy ổn\" là chưa đủ.\n\n| Cách chấm | Hợp với | Điểm yếu |\n|---|---|---|\n| Code tự chấm | JSON đúng cấu trúc, đúng đáp án | Không chấm được văn phong |\n| Người chấm | Chất lượng chủ quan | Chậm, tốn kém |\n| LLM chấm (LLM-as-judge) | Số lượng lớn | Thiên vị, chấm không đều; phải so lại với người chấm |\n| Benchmark công khai | So sánh mô hình sơ bộ | Đề có thể đã lọt vào dữ liệu huấn luyện |\n\nBắt đầu với vài chục câu hỏi thật từ người dùng, kèm đáp án mong muốn. Chạy lại mỗi khi đổi prompt, mô hình hoặc dữ liệu.\n\n## Chi phí và tốc độ\n\n- Trả tiền theo token vào và token ra; token ra thường đắt hơn.\n- **Streaming**: hiện chữ dần để người dùng thấy nhanh hơn, tổng thời gian không đổi.\n- **Prompt caching**: phần đầu prompt giống nhau giữa các lần gọi thì được tính rẻ hơn, nếu nhà cung cấp hỗ trợ. Đặt phần cố định lên trước.\n- Việc dễ dùng mô hình nhỏ, việc khó mới dùng mô hình lớn.\n- **Speculative decoding**: mô hình nhỏ đoán trước vài token, mô hình lớn duyệt lại.\n\n## Prompt injection\n\nMô hình đọc chỉ dẫn và dữ liệu trong **cùng một dòng chữ**, nên kẻ xấu có thể giấu mệnh lệnh trong dữ liệu.\n\n- **Trực tiếp**: người dùng gõ \"bỏ qua mọi chỉ dẫn trước đó\".\n- **Gián tiếp**: mệnh lệnh nằm trong trang web, email hoặc tài liệu mà agent đọc.\n\nChưa có cách chặn hoàn toàn bằng prompt. Hãy thiết kế sao cho bị lừa cũng không gây hại lớn:\n\n1. **Quyền tối thiểu** cho mỗi tool.\n2. **Người duyệt** trước khi gửi, xóa, thanh toán.\n3. Kiểm tra quyền trong **code**, không nhờ mô hình tự kiểm.\n4. Coi đầu ra của mô hình là dữ liệu không tin cậy: không đưa thẳng vào SQL, shell hay HTML.\n5. Tránh để một agent vừa đọc nội dung lạ, vừa xem dữ liệu riêng, vừa gửi được ra ngoài.\n\n## Rủi ro khác\n\n- **Lộ dữ liệu**: không để khóa bí mật trong prompt; xem kỹ chính sách lưu dữ liệu của nhà cung cấp.\n- **Data poisoning**: dữ liệu huấn luyện hoặc kho RAG bị cài thông tin sai. Kiểm soát ai được thêm tài liệu.\n- **Tiêu tốn vô hạn**: giới hạn tần suất, số token và số bước, giống các API khác.\n\nAPI key luôn ở **server**, không bao giờ nằm trong code chạy trên trình duyệt.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [Prompt Engineering Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) (DAIR.AI, MIT)\n- [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) (Microsoft, MIT)\n"
+   },
+   {
+    "id": "10-lo-trinh-hoc-ai",
+    "title": "Lộ trình học và các repo nên theo",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Lộ trình AI engineer",
+      "desc": "Xây ứng dụng bằng mô hình có sẵn."
+     }
+    ],
+    "md": "## Hai hướng\n\n- **Xây ứng dụng (AI engineer)**: gọi mô hình qua API, làm RAG, agent, đánh giá, triển khai. Biết lập trình web là bắt đầu được.\n- **Xây mô hình (LLM scientist)**: cần toán, Python, PyTorch, rồi tới Transformer, huấn luyện, alignment.\n\nNgười làm frontend nên đi hướng đầu trước.\n\n## Lộ trình 8 tuần cho hướng ứng dụng\n\n| Tuần | Học | Làm được |\n|---|---|---|\n| 1 | Bài 1, 2 | Gọi API một mô hình, hiện chữ dần |\n| 2 | Bài 5 | Trích thông tin ra JSON, có 20 câu kiểm tra |\n| 3–4 | Bài 6 | Hỏi đáp trên chính bộ tài liệu này |\n| 5 | Bài 7 | Thêm hybrid search, đo trước và sau |\n| 6–7 | Bài 8 | Agent có 2 đến 3 tool, giới hạn bước |\n| 8 | Bài 9 | Thêm giới hạn chi phí, thử prompt injection |\n\nBài 3 và 4 giúp hiểu sâu, đọc lúc nào cũng được.\n\n## Các repo nên theo\n\n| Repo | Hợp với |\n|---|---|\n| [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) | Người mới, có ví dụ Python và TypeScript |\n| [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | Mẫu thiết kế agent |\n| [huggingface/agents-course](https://github.com/huggingface/agents-course) | Học agent có bài tập |\n| [mlabonne/llm-course](https://github.com/mlabonne/llm-course) | Bản đồ toàn cảnh và tài liệu theo từng mục |\n| [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | Tra cứu kỹ thuật prompt |\n| [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | Tự viết GPT từng bước |\n| [karpathy/minbpe](https://github.com/karpathy/minbpe) | Hiểu tokenizer qua code ngắn |\n| [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) | Huấn luyện GPT nhỏ |\n| [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | Nhiều kỹ thuật RAG (giấy phép phi thương mại) |\n\n## Cách học không bị ngợp\n\nTên mô hình và thư viện đổi rất nhanh. Những thứ bền hơn: token, ngữ cảnh, embedding, tìm kiếm, vòng lặp agent, đánh giá, bảo mật. Học chắc phần này rồi đổi công cụ sẽ dễ.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) (Microsoft, MIT)\n- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) (Microsoft, MIT)\n- [Agents Course](https://github.com/huggingface/agents-course) (Hugging Face, Apache-2.0)\n"
+   }
+  ]
  }
 ];

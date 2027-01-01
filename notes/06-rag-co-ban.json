@@ -1,0 +1,30 @@
+{
+  "file": "04-ai/06-rag-co-ban.md",
+  "concepts": [
+    {
+      "id": "ai06-0",
+      "name": "RAG",
+      "desc": "Tìm tài liệu liên quan rồi đưa vào prompt.",
+      "quote": "tìm đoạn liên quan trong kho tài liệu rồi đưa kèm vào prompt.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai06-1",
+      "name": "Chunking",
+      "desc": "Cắt tài liệu thành đoạn nhỏ.",
+      "quote": "Nên cắt theo tiêu đề và đoạn văn thay vì đếm ký tự",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai06-2",
+      "name": "Vector database",
+      "desc": "Nơi lưu và tìm vector.",
+      "quote": "Lưu vector cùng nội dung và nguồn vào vector database.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}
