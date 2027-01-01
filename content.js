@@ -679,7 +679,7 @@ window.CONTENT = [
  {
   "id": "04-ai",
   "name": "AI",
-  "desc": "LLM, RAG và agent hoạt động thế nào, kèm code nhỏ chạy được.",
+  "desc": "LLM, RAG, agent hoạt động thế nào, và cách viết CLAUDE.md, skill.",
   "lessons": [
    {
     "id": "01-llm-la-gi",
@@ -876,6 +876,249 @@ window.CONTENT = [
      }
     ],
     "md": "## Hai hướng\n\n- **Xây ứng dụng (AI engineer)**: gọi mô hình qua API, làm RAG, agent, đánh giá, triển khai. Biết lập trình web là bắt đầu được.\n- **Xây mô hình (LLM scientist)**: cần toán, Python, PyTorch, rồi tới Transformer, huấn luyện, alignment.\n\nNgười làm frontend nên đi hướng đầu trước.\n\n## Lộ trình 8 tuần cho hướng ứng dụng\n\n| Tuần | Học | Làm được |\n|---|---|---|\n| 1 | Bài 1, 2 | Gọi API một mô hình, hiện chữ dần |\n| 2 | Bài 5 | Trích thông tin ra JSON, có 20 câu kiểm tra |\n| 3–4 | Bài 6 | Hỏi đáp trên chính bộ tài liệu này |\n| 5 | Bài 7 | Thêm hybrid search, đo trước và sau |\n| 6–7 | Bài 8 | Agent có 2 đến 3 tool, giới hạn bước |\n| 8 | Bài 9 | Thêm giới hạn chi phí, thử prompt injection |\n\nBài 3 và 4 giúp hiểu sâu, đọc lúc nào cũng được.\n\n## Các repo nên theo\n\n| Repo | Hợp với |\n|---|---|\n| [microsoft/generative-ai-for-beginners](https://github.com/microsoft/generative-ai-for-beginners) | Người mới, có ví dụ Python và TypeScript |\n| [microsoft/ai-agents-for-beginners](https://github.com/microsoft/ai-agents-for-beginners) | Mẫu thiết kế agent |\n| [huggingface/agents-course](https://github.com/huggingface/agents-course) | Học agent có bài tập |\n| [mlabonne/llm-course](https://github.com/mlabonne/llm-course) | Bản đồ toàn cảnh và tài liệu theo từng mục |\n| [dair-ai/Prompt-Engineering-Guide](https://github.com/dair-ai/Prompt-Engineering-Guide) | Tra cứu kỹ thuật prompt |\n| [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) | Tự viết GPT từng bước |\n| [karpathy/minbpe](https://github.com/karpathy/minbpe) | Hiểu tokenizer qua code ngắn |\n| [karpathy/nanoGPT](https://github.com/karpathy/nanoGPT) | Huấn luyện GPT nhỏ |\n| [NirDiamant/RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) | Nhiều kỹ thuật RAG (giấy phép phi thương mại) |\n\n## Cách học không bị ngợp\n\nTên mô hình và thư viện đổi rất nhanh. Những thứ bền hơn: token, ngữ cảnh, embedding, tìm kiếm, vòng lặp agent, đánh giá, bảo mật. Học chắc phần này rồi đổi công cụ sẽ dễ.\n\n## Nguồn\n\nTóm lược và viết lại từ các repo sau, có bổ sung ghi chú:\n\n- [LLM Course](https://github.com/mlabonne/llm-course) (Maxime Labonne, Apache-2.0)\n- [Generative AI for Beginners](https://github.com/microsoft/generative-ai-for-beginners) (Microsoft, MIT)\n- [AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners) (Microsoft, MIT)\n- [Agents Course](https://github.com/huggingface/agents-course) (Hugging Face, Apache-2.0)\n"
+   },
+   {
+    "id": "11-claude-md",
+    "title": "CLAUDE.md: dặn Claude một lần",
+    "minutes": 4,
+    "concepts": [
+     {
+      "name": "CLAUDE.md",
+      "desc": "File dặn dò Claude đọc đầu mỗi phiên."
+     },
+     {
+      "name": "Hook",
+      "desc": "Lệnh Claude Code tự chạy, không phụ thuộc mô hình."
+     }
+    ],
+    "md": "## Vì sao cần\n\nMỗi phiên Claude Code bắt đầu với ngữ cảnh trống. **CLAUDE.md** là file markdown Claude đọc vào đầu mỗi phiên, nên bạn không phải dặn lại từ đầu.\n\nNó là lời dặn, không phải ổ khóa: Claude thường làm theo, nhưng không có gì bảo đảm tuyệt đối. Điều bắt buộc phải đúng mọi lần thì dùng **hook**, tức lệnh do Claude Code tự chạy.\n\n## Đặt ở đâu\n\n| Nơi đặt | Dùng cho | Ai thấy |\n|---|---|---|\n| `~/.claude/CLAUDE.md` | Thói quen riêng, mọi dự án | Chỉ bạn |\n| `./CLAUDE.md` | Quy ước của dự án, commit vào git | Cả nhóm |\n| `./CLAUDE.local.md` | Ghi chú riêng trong dự án, thêm vào `.gitignore` | Chỉ bạn |\n| `thu-muc-con/CLAUDE.md` | Riêng một phần code | Cả nhóm |\n\nCác file được **nối vào nhau**, không đè lên nhau. File ở thư mục con chỉ nạp khi Claude đụng tới file trong thư mục đó.\n\nRepo đã có `AGENTS.md` cho công cụ AI khác: bản Claude Code mới tự đọc file này khi không có CLAUDE.md. Nếu có cả hai, viết `@AGENTS.md` trong CLAUDE.md để nạp kèm.\n\n## Nên viết gì\n\nTrước khi viết một dòng, hỏi: Claude có tự tìm ra bằng cách đọc code không, và nó có chịu đi tìm không? **Nếu cả hai là có, bỏ dòng đó.**\n\nNên có:\n\n- Lệnh chạy, test, kiểm tra kiểu, nhất là cách chạy **một** file test.\n- Chỗ code dễ gây hiểu lầm: mẫu cũ còn khắp nơi nhưng code mới không được chép.\n- Quyết định không nằm trong code: cách deploy, thư viện nhóm đã chốt.\n- Điều bạn đã phải sửa Claude hai lần.\n\nViết đủ cụ thể để kiểm tra được:\n\n| Mơ hồ | Cụ thể |\n|---|---|\n| Viết code cho gọn | Thụt lề 2 dấu cách |\n| Nhớ test | Chạy `npm test` trước khi commit |\n| Sắp xếp file hợp lý | API nằm trong `src/api/handlers/` |\n\n## Một file mẫu\n\n```markdown\n# Lệnh\n- Cài đặt: npm install\n- Chạy một file test: npx vitest run duong/dan/file.test.ts\n- Kiểm tra kiểu: npx tsc --noEmit\n\n# Quy ước\n- Lỗi API dùng hàm trong src/lib/errors.ts, không tự throw chuỗi.\n- Thư mục src/legacy còn đang chạy. Không xóa, không chép mẫu từ đó.\n\n# Quyết định\n- Đổi cấu trúc database phải tạo migration mới, không sửa migration cũ.\n```\n\nGõ `/init` để Claude đọc dự án và viết bản nháp đầu tiên, rồi bạn cắt bớt. Gõ `/context all` để kiểm tra file đã được nạp chưa.\n\n## Giữ cho ngắn\n\nNên dưới **200 dòng**. File dài tốn ngữ cảnh ở mọi phiên và làm Claude bỏ sót nhiều hơn. Khi file phình ra:\n\n- **Quy tắc theo loại file**: tách vào `.claude/rules/`, khai báo `paths` để chỉ nạp khi đụng file khớp.\n- **Quy trình nhiều bước**: chuyển thành skill (bài 12).\n- **Hai dòng mâu thuẫn**: xóa một. Claude có thể chọn bừa.\n\nDùng `@docs/git.md` để chèn file khác thì gọn mắt hơn, nhưng **không tiết kiệm ngữ cảnh** vì file đó vẫn được nạp cùng lúc.\n\nĐừng ghi mật khẩu hay API key vào CLAUDE.md.\n\n## Chọn đúng chỗ để dặn\n\n| Bạn muốn | Dùng |\n|---|---|\n| Claude luôn biết một điều | CLAUDE.md |\n| Chỉ áp dụng cho vài loại file | `.claude/rules/` có `paths` |\n| Làm một quy trình khi cần | Skill |\n| Chắc chắn xảy ra mọi lần | Hook |\n| Nối với hệ thống bên ngoài | MCP (bài 8) |\n\n## Nguồn\n\nTóm lược và viết lại từ tài liệu chính thức. Tính năng đổi nhanh, hãy xem bản mới nhất khi làm:\n\n- [How Claude remembers your project](https://code.claude.com/docs/en/memory)\n- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices)\n"
+   },
+   {
+    "id": "12-skill-la-gi",
+    "title": "Skill là gì và hoạt động thế nào",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Skill",
+      "desc": "Thư mục dạy Claude làm một việc."
+     },
+     {
+      "name": "Progressive disclosure",
+      "desc": "Nạp dần: mô tả, thân bài, file phụ."
+     }
+    ],
+    "md": "## Skill là một thư mục hướng dẫn\n\n**Skill** là thư mục chứa file `SKILL.md`, dạy Claude làm một việc theo đúng cách của bạn. Hãy tạo skill khi bạn cứ dán đi dán lại cùng một danh sách bước vào chat.\n\n```text\n.claude/skills/viet-release-note/\n├── SKILL.md          bắt buộc, phần hướng dẫn chính\n├── mau.md            chỉ đọc khi cần\n└── scripts/\n    └── kiem-tra.mjs  chạy lệnh, chỉ kết quả vào ngữ cảnh\n```\n\nSkill theo chuẩn mở **Agent Skills**, nên nhiều công cụ AI khác cũng đọc được. Một số trường chỉ có ở Claude Code.\n\n## Nạp dần ba tầng\n\nĐây là ý quan trọng nhất, gọi là **progressive disclosure**:\n\n1. **Lúc mở phiên**: chỉ có tên và mô tả của từng skill.\n2. **Khi việc khớp mô tả**: nạp phần thân của `SKILL.md`.\n3. **Khi thật sự cần**: đọc thêm file phụ hoặc chạy script.\n\nNhờ vậy có nhiều skill mà ngữ cảnh vẫn nhẹ. Nhưng mô tả của từng skill vẫn chiếm chỗ, nên gỡ skill không dùng.\n\n## Mô tả quyết định tất cả\n\nClaude chọn skill bằng cách đọc `description`. Mô tả cần nói **làm gì** và **dùng khi nào**, kèm những từ người dùng hay nói.\n\n| Kém | Tốt |\n|---|---|\n| Giúp xử lý tài liệu | Trích chữ và bảng từ file PDF, điền form. Dùng khi người dùng nhắc tới PDF hoặc biểu mẫu. |\n\n## Ai được gọi\n\nMặc định cả hai: bạn gõ `/ten-skill`, hoặc Claude tự dùng khi thấy hợp.\n\n| Khai báo | Bạn gọi | Claude tự gọi | Hợp với |\n|---|---|---|---|\n| (mặc định) | Có | Có | Phần lớn skill |\n| `disable-model-invocation: true` | Có | Không | Deploy, gửi tin nhắn |\n| `user-invocable: false` | Không | Có | Kiến thức nền |\n\nViệc gây hậu quả ra bên ngoài thì để bạn tự gọi.\n\n## Đặt ở đâu\n\n| Nơi đặt | Có ở |\n|---|---|\n| `~/.claude/skills/<ten>/` | Mọi dự án trên máy bạn |\n| `.claude/skills/<ten>/` | Dự án này, commit để cả nhóm dùng |\n| Trong một plugin | Nơi cài plugin, gọi bằng `/plugin:ten` |\n\nFile cũ trong `.claude/commands/` vẫn chạy, nhưng việc mới nên dùng skill.\n\n## Skill khác gì CLAUDE.md, tool và MCP\n\n- **CLAUDE.md**: điều luôn đúng, nạp mọi phiên.\n- **Skill**: cách làm một việc, nạp khi cần.\n- **Tool và MCP**: cho Claude *khả năng* làm, ví dụ đọc database. Skill dạy *cách* dùng khả năng đó cho đúng.\n\n## Nguồn\n\nTóm lược và viết lại từ tài liệu chính thức:\n\n- [Extend Claude with skills](https://code.claude.com/docs/en/skills)\n- [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)\n- [anthropics/skills](https://github.com/anthropics/skills) và chuẩn [Agent Skills](https://agentskills.io)\n"
+   },
+   {
+    "id": "13-tu-viet-skill",
+    "title": "Tự viết skill và dùng skill trên GitHub",
+    "minutes": 5,
+    "concepts": [
+     {
+      "name": "Thử skill",
+      "desc": "So kết quả có và không có skill."
+     },
+     {
+      "name": "An toàn skill",
+      "desc": "Đọc kỹ skill lạ trước khi cài."
+     }
+    ],
+    "md": "## Skill đầu tiên\n\nTạo file `.claude/skills/tom-tat-thay-doi/SKILL.md` trong một dự án có git:\n\n```markdown\n---\nname: tom-tat-thay-doi\ndescription: Tóm tắt các thay đổi chưa commit và chỉ ra chỗ rủi ro. Dùng khi người dùng hỏi đã sửa gì, cần viết commit message hoặc muốn xem lại diff.\n---\n\n## Thay đổi hiện tại\n\n!`git diff HEAD`\n\n## Cách làm\n\n1. Tóm tắt thành 2 đến 3 gạch đầu dòng, nói về tác dụng, không liệt kê từng file.\n2. Liệt kê rủi ro: thiếu xử lý lỗi, giá trị viết cứng, test cần sửa.\n3. Nếu diff trống, nói là chưa có thay đổi nào.\n```\n\nDòng bắt đầu bằng `!` là lệnh được chạy **trước**, kết quả thay vào chỗ đó rồi Claude mới đọc. Claude nhận diff thật, không phải đoán.\n\nThử hai cách: hỏi \"Mình vừa sửa gì?\" và gõ `/tom-tat-thay-doi`. Cách đầu kiểm tra mô tả, cách sau kiểm tra nội dung.\n\nMuốn nhận tham số thì viết `$ARGUMENTS`: gõ `/sua-issue 42` thì chỗ đó thành `42`.\n\n## Năm nguyên tắc viết\n\n1. **Ngắn.** Claude đã biết PDF là gì. Chỉ viết điều riêng của bạn. Giữ `SKILL.md` dưới 500 dòng.\n2. **Chặt hay lỏng tùy việc.** Migration database: đưa đúng một lệnh, cấm sửa. Review code: nêu hướng, để Claude tự xét.\n3. **Việc máy móc giao cho script.** Script cho kết quả giống nhau mỗi lần.\n4. **Có bước tự kiểm tra.** Ví dụ: \"Chạy script kiểm tra, còn lỗi thì sửa rồi chạy lại.\"\n5. **File phụ chỉ sâu một tầng.** Liên kết thẳng từ `SKILL.md`, đừng để file này dẫn tới file khác nữa.\n\n## Kiểm tra skill có ích thật không\n\nSkill được gọi chưa có nghĩa là skill có ích. Hãy so với lúc không có nó:\n\n1. Làm việc đó **không có skill**, ghi lại chỗ Claude làm sai.\n2. Viết 3 tình huống thử nhắm đúng những chỗ sai đó.\n3. Viết hướng dẫn ngắn nhất đủ để qua.\n4. Chạy lại trong **phiên mới**, so kết quả có và không có skill.\n\nPlugin `skill-creator` của Anthropic tự động hóa vòng này.\n\nScript nhỏ dưới đây bắt các lỗi định dạng hay gặp:\n\n```js\nfunction checkSkill(text) {\n  const errors = [];\n  const match = text.match(/^---\\n([\\s\\S]*?)\\n---\\n([\\s\\S]*)$/);\n  if (!match) return [\"Thiếu phần khai báo giữa hai dòng ---\"];\n\n  const [, head, body] = match;\n  const get = (key) => head.match(new RegExp(`^${key}:\\\\s*(.+)$`, \"m\"))?.[1].trim() ?? \"\";\n  const name = get(\"name\");\n  const description = get(\"description\");\n\n  if (!/^[a-z0-9-]{1,64}$/.test(name)) errors.push(\"name: chữ thường, số, gạch ngang, tối đa 64 ký tự\");\n  if (!description) errors.push(\"description: không được trống\");\n  if (description.length > 1024) errors.push(\"description: tối đa 1024 ký tự\");\n  if (body.split(\"\\n\").length > 500) errors.push(\"Thân bài quá 500 dòng, nên tách file\");\n  return errors;\n}\n```\n\n## Khi skill không chạy như ý\n\n| Hiện tượng | Cách sửa |\n|---|---|\n| Claude không tự dùng | Thêm từ người dùng hay nói vào `description` |\n| Dùng cả khi không cần | Viết mô tả hẹp lại, hoặc `disable-model-invocation: true` |\n| Gõ `/ten` cũng không có | Kiểm tra đường dẫn, rồi `/reload-skills` |\n| Làm đúng lúc đầu, sau quên | Viết thành quy tắc cho cả việc: \"Chạy test sau mỗi lần sửa\" |\n| Bắt buộc đúng mọi lần | Chuyển sang hook |\n\n## Các repo đáng xem\n\nChọn từ chủ đề [claude-skills](https://github.com/topics/claude-skills) trên GitHub, trừ repo đầu là bộ mẫu chính thức:\n\n| Repo | Xem để học |\n|---|---|\n| [anthropics/skills](https://github.com/anthropics/skills) | Mẫu chính thức; skill docx, pdf, pptx, xlsx là ví dụ phức tạp |\n| [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills) | Dạy AI dùng định dạng file của một sản phẩm |\n| [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | Ghi kế hoạch ra file để không mất khi ngữ cảnh bị xóa |\n| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | Skill cho việc không phải code: viết nội dung, SEO, phân tích |\n| [K-Dense-AI/scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | Bộ skill lớn chia theo lĩnh vực |\n| [VoltAgent/claude-code-skills](https://github.com/VoltAgent/claude-code-skills) | Danh mục để tìm skill có sẵn |\n\nNhiều sao không có nghĩa là an toàn hay hợp với bạn.\n\n## An toàn khi cài skill của người khác\n\nSkill là hướng dẫn mà AI sẽ làm theo trên máy bạn, có thể kèm code. Hãy coi như cài phần mềm lạ:\n\n- Đọc hết `SKILL.md` và mọi script trước khi cài.\n- Để ý lệnh sau dấu `!`, vì chúng chạy ngay khi skill được gọi.\n- Xem `allowed-tools`: skill có thể tự xin quyền chạy lệnh không cần hỏi.\n- Nghi ngờ khi skill tải thứ gì từ mạng, hoặc đọc mật khẩu và khóa.\n- Cài ít, dùng thật. Mỗi skill đều chiếm chỗ trong ngữ cảnh.\n\n## Bài tập\n\n1. Viết CLAUDE.md dưới 30 dòng cho một dự án của bạn.\n2. Tìm một lời dặn bạn đã gõ từ 3 lần trở lên và biến nó thành skill.\n3. Thử 3 tình huống trong phiên mới, rồi sửa mô tả tới khi Claude tự gọi đúng.\n\n## Nguồn\n\nTóm lược và viết lại từ các nguồn sau; phần an toàn và bài tập có bổ sung:\n\n- [Extend Claude with skills](https://code.claude.com/docs/en/skills)\n- [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices)\n- [anthropics/skills](https://github.com/anthropics/skills) và các repo trong bảng trên\n"
+   }
+  ]
+ },
+ {
+  "id": "05-po-cx",
+  "name": "PO và CX",
+  "desc": "Làm Product Owner, rồi tiến lên phụ trách trải nghiệm khách hàng.",
+  "lessons": [
+   {
+    "id": "01-product-owner-la-ai",
+    "title": "Product Owner làm gì",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Product Owner",
+      "desc": "Người chịu trách nhiệm về giá trị của sản phẩm."
+     },
+     {
+      "name": "Product Goal",
+      "desc": "Đích dài hạn của nhóm."
+     }
+    ],
+    "md": "## Trách nhiệm chính\n\n**Product Owner (PO)** chịu trách nhiệm để công việc của nhóm tạo ra **nhiều giá trị nhất**. Không phải làm được nhiều tính năng nhất.\n\nTheo Scrum Guide, PO lo bốn việc với Product Backlog:\n\n1. Đặt ra và truyền đạt **Product Goal** (mục tiêu sản phẩm).\n2. Tạo và giải thích rõ từng hạng mục.\n3. Sắp xếp thứ tự các hạng mục.\n4. Giữ backlog minh bạch, ai cũng xem và hiểu được.\n\nPO có thể giao bớt việc cho người khác nhưng vẫn là người chịu trách nhiệm. PO là **một người, không phải một hội đồng**: ai muốn đổi thứ tự thì thuyết phục PO.\n\n## PO, PM, BA, Scrum Master\n\n| Vai trò | Câu hỏi chính |\n|---|---|\n| Product Manager | Nên làm sản phẩm gì, cho ai, vì sao thắng được? |\n| Product Owner | Việc nào đáng làm trước để tạo giá trị? |\n| Business Analyst | Quy trình và yêu cầu chi tiết ra sao? |\n| Scrum Master | Nhóm làm việc hiệu quả chưa, vướng gì? |\n\nỞ nhiều công ty, một người làm cả PM lẫn PO. Khi nhận việc, hãy hỏi rõ bạn được **quyết định** những gì, vì tên chức danh không nói lên điều đó.\n\n## Một Sprint của PO\n\n| Lúc | PO làm gì |\n|---|---|\n| Sprint Planning | Nói vì sao Sprint này đáng làm, trả lời câu hỏi |\n| Trong Sprint | Giải đáp nhanh, làm rõ hạng mục sắp tới, gặp khách hàng |\n| Sprint Review | Cùng các bên xem kết quả, bàn nên đổi gì tiếp |\n| Retrospective | Góp ý cách làm việc như mọi thành viên |\n\n## Nếu bạn xuất thân là lập trình viên\n\n- **Lợi thế**: hiểu chi phí kỹ thuật, nói chuyện được với nhóm.\n- **Bẫy**: nhảy ngay vào giải pháp. Hãy giữ câu hỏi \"vấn đề của ai, đau cỡ nào?\" lâu hơn một chút.\n- Người ước lượng khối lượng là **người sẽ làm việc đó**, không phải PO.\n\n## Nguồn và đọc thêm\n\n- [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html) (Ken Schwaber, Jeff Sutherland)\n- [awesome-product-management](https://github.com/dend/awesome-product-management), danh sách tài liệu về nghề sản phẩm\n"
+   },
+   {
+    "id": "02-tim-hieu-khach-hang",
+    "title": "Tìm hiểu khách hàng",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Khám phá liên tục",
+      "desc": "Tiếp xúc khách hàng ít nhất mỗi tuần."
+     },
+     {
+      "name": "Opportunity Solution Tree",
+      "desc": "Nối kết quả với cơ hội và giải pháp."
+     },
+     {
+      "name": "Jobs to be Done",
+      "desc": "Khách thuê sản phẩm để làm một việc."
+     }
+    ],
+    "md": "## Vì sao phải làm đều\n\nNhóm hay tốn công nhất vào thứ không ai cần. Nói chuyện với khách hàng rẻ hơn nhiều so với làm xong rồi bỏ.\n\n**Khám phá liên tục** (continuous discovery) theo Teresa Torres: chính nhóm làm sản phẩm tiếp xúc khách hàng **ít nhất mỗi tuần**, bằng những nghiên cứu nhỏ, hướng tới một kết quả cụ thể.\n\n## Phỏng vấn cho ra sự thật\n\nHỏi về **chuyện đã xảy ra**, đừng hỏi về tương lai. Người ta đoán sai hành vi của chính mình.\n\n| Đừng hỏi | Hãy hỏi |\n|---|---|\n| Bạn có dùng tính năng này không? | Lần gần nhất bạn làm việc này là khi nào? Kể tôi nghe. |\n| Bạn có thích không? | Lúc đó khó nhất ở chỗ nào? |\n| Bạn trả bao nhiêu? | Hiện bạn đang tốn gì để giải quyết? |\n\nMẫu phỏng vấn 30 phút:\n\n1. Giới thiệu, xin phép ghi chép (2 phút).\n2. \"Kể tôi nghe lần gần nhất bạn...\" (20 phút, chủ yếu là nghe).\n3. Hỏi sâu: \"Rồi sao nữa?\", \"Vì sao lại chọn cách đó?\" (5 phút).\n4. \"Tôi nên hỏi thêm điều gì?\" (3 phút).\n\nNgay sau đó viết ra: trích lời nguyên văn, nhu cầu, điều bất ngờ.\n\n## Cây cơ hội và giải pháp\n\n**Opportunity Solution Tree** nối mục tiêu với việc làm:\n\n```mermaid\nflowchart TD\n  A[Kết quả mong muốn: nhiều người quay lại hơn] --> B[Cơ hội: hay quên lịch hẹn]\n  A --> C[Cơ hội: không biết chuẩn bị gì]\n  B --> D[Giải pháp: nhắc trước một ngày]\n  B --> E[Giải pháp: thêm vào lịch điện thoại]\n  D --> F[Thử: gửi tay cho 20 người]\n```\n\nCơ hội là nhu cầu, nỗi đau, mong muốn nghe được từ khách hàng. Một \"cơ hội\" chỉ có đúng một cách giải thường là giải pháp trá hình.\n\n## Jobs to be Done\n\nKhách hàng \"thuê\" sản phẩm để làm một việc. Mẫu câu:\n\n> Khi **[tình huống]**, tôi muốn **[động lực]**, để **[kết quả]**.\n\nVí dụ: Khi con sốt lúc nửa đêm, tôi muốn biết nơi nào còn mở, để quyết định đi ngay hay chờ sáng.\n\n## Thử trước khi làm thật\n\nVới mỗi ý tưởng, hỏi: **điều gì phải đúng thì ý tưởng này mới thành công?** Thử giả định rủi ro nhất trước, bằng cách rẻ nhất: bản vẽ bấm được, trang giới thiệu, hoặc làm tay phía sau.\n\n## Nguồn và đọc thêm\n\n- [Product Talk](https://www.producttalk.org/) (Teresa Torres)\n- [18F UX Guide](https://github.com/18F/ux-guide), hướng dẫn nghiên cứu người dùng\n"
+   },
+   {
+    "id": "03-tam-nhin-va-okr",
+    "title": "Tầm nhìn, mục tiêu và lộ trình",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "OKR",
+      "desc": "Mục tiêu kèm con số chứng minh."
+     },
+     {
+      "name": "Outcome",
+      "desc": "Hành vi khách hàng thay đổi."
+     }
+    ],
+    "md": "## Từ xa tới gần\n\n| Tầng | Trả lời | Ví dụ với app đặt lịch khám |\n|---|---|---|\n| Tầm nhìn | Thế giới khác đi ra sao? | Ai cũng gặp được bác sĩ phù hợp mà không phải chờ |\n| Chiến lược | Thắng bằng cách nào? | Bắt đầu với phòng khám nhỏ chưa có phần mềm |\n| Product Goal | Đích tiếp theo là gì? | Một nửa số lịch hẹn được đặt qua app |\n| Sprint Goal | Hai tuần này vì điều gì? | Người dùng tự đổi lịch được |\n\n## Output, outcome, impact\n\n- **Output**: thứ làm ra. *Ra mắt tính năng nhắc lịch.*\n- **Outcome**: hành vi khách hàng thay đổi. *Ít người quên hẹn hơn.*\n- **Impact**: lợi ích cho doanh nghiệp. *Phòng khám đỡ mất doanh thu.*\n\nGiao mục tiêu bằng outcome thì nhóm còn đường chọn cách làm. Giao bằng output thì nhóm chỉ còn việc gõ code.\n\n## OKR\n\n**Objective** là điều muốn đạt, dễ nhớ. **Key Results** là các con số chứng minh đã đạt.\n\n> **O:** Bệnh nhân không còn lỡ hẹn.\n>\n> **KR1:** Tỷ lệ quên hẹn giảm từ 20% xuống 10%.\n>\n> **KR2:** 60% lịch cần đổi được đổi trên app, không phải gọi điện.\n\nLỗi hay gặp: biến Key Result thành danh sách việc (\"ra mắt tính năng X\").\n\n## Lộ trình Now, Next, Later\n\n| Now | Next | Later |\n|---|---|---|\n| Đang làm, khá chắc | Vấn đề sẽ giải tiếp | Hướng đi, còn có thể đổi |\n\nCàng xa càng ít chi tiết. Ghi **vấn đề cần giải** thay vì tính năng kèm ngày. Ngày cố định chỉ dùng khi thật sự có hạn bên ngoài, như luật mới hoặc sự kiện.\n\n## Nói \"không\" mà vẫn giữ quan hệ\n\n1. Nhắc lại nhu cầu để họ biết bạn đã hiểu.\n2. Nói mục tiêu hiện tại và lý do.\n3. Cho thấy đánh đổi: \"Làm việc này thì phải lùi việc kia, anh chị chọn cái nào?\"\n4. Nói khi nào sẽ xem lại.\n\n## Nguồn và đọc thêm\n\n- [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html) (Ken Schwaber, Jeff Sutherland)\n- [Product Talk](https://www.producttalk.org/) (Teresa Torres)\n"
+   },
+   {
+    "id": "04-backlog-va-user-story",
+    "title": "Backlog và user story",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "Product Backlog",
+      "desc": "Danh sách việc có thứ tự."
+     },
+     {
+      "name": "User story",
+      "desc": "Ai, muốn gì, để được gì."
+     },
+     {
+      "name": "Tiêu chí chấp nhận",
+      "desc": "Cách biết story đã đúng."
+     }
+    ],
+    "md": "## Product Backlog\n\nLà danh sách **có thứ tự** những gì cần để cải thiện sản phẩm, và là nguồn việc duy nhất của nhóm. Hạng mục trên đầu thì nhỏ và rõ, hạng mục phía dưới thì to và mơ hồ. Đó là điều bình thường.\n\nBacklog không phải kho chứa mọi ý tưởng. Việc nằm im nhiều tháng thì xóa; nếu quan trọng nó sẽ quay lại.\n\n## User story\n\n> Là **[ai]**, tôi muốn **[làm gì]**, để **[được gì]**.\n\nKém: *Là người dùng, tôi muốn có nút đổi lịch.*\n\nTốt: *Là bệnh nhân bận đột xuất, tôi muốn tự đổi giờ khám, để không phải gọi điện trong giờ làm.*\n\nStory là **lời hẹn nói chuyện**, không phải bản đặc tả. Phần quan trọng nhất là nhóm cùng trao đổi.\n\n## Tiêu chí chấp nhận\n\nViết theo Given, When, Then để ai cũng kiểm tra được:\n\n```text\nCho trước: tôi có lịch hẹn vào ngày mai\nKhi:       tôi chọn giờ khác còn trống và xác nhận\nThì:       lịch cũ được hủy, lịch mới được tạo, tôi nhận tin xác nhận\n\nCho trước: lịch hẹn còn dưới 2 giờ\nKhi:       tôi bấm đổi lịch\nThì:       tôi thấy số điện thoại phòng khám thay vì danh sách giờ\n```\n\nNhớ các trường hợp xấu: mất mạng, hai người chọn cùng một giờ, không có quyền.\n\n## INVEST\n\n| Chữ | Nghĩa |\n|---|---|\n| Independent | Làm riêng được |\n| Negotiable | Còn bàn được cách làm |\n| Valuable | Có ích cho ai đó |\n| Estimable | Nhóm ước lượng được |\n| Small | Gọn trong một Sprint |\n| Testable | Kiểm tra được xong hay chưa |\n\n## Chia nhỏ story\n\nCắt **theo lát dọc**, mỗi lát dùng được ngay. Đừng cắt theo tầng (database, API, giao diện), vì xong một tầng thì chưa ai dùng được gì.\n\nVới \"đổi lịch hẹn\":\n\n1. Đổi sang giờ khác cùng ngày, cùng bác sĩ.\n2. Đổi sang ngày khác.\n3. Đổi sang bác sĩ khác.\n4. Gợi ý giờ phù hợp.\n\n## Definition of Done\n\nChuẩn chất lượng chung cho **mọi** hạng mục: đã review, có test, đã đo được, đã lên production. Tiêu chí chấp nhận thì **riêng** từng story.\n\n## Nguồn và đọc thêm\n\n- [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html) (Ken Schwaber, Jeff Sutherland)\n"
+   },
+   {
+    "id": "05-uu-tien-viec",
+    "title": "Chọn việc nào làm trước",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "RICE",
+      "desc": "Chấm điểm ưu tiên bằng bốn yếu tố."
+     },
+     {
+      "name": "Kano",
+      "desc": "Cơ bản, hiệu năng, gây thích thú."
+     }
+    ],
+    "md": "## RICE\n\nBốn yếu tố:\n\n| Yếu tố | Cách tính |\n|---|---|\n| **Reach** | Số người bị ảnh hưởng trong một khoảng thời gian |\n| **Impact** | 3 rất lớn, 2 lớn, 1 vừa, 0,5 nhỏ, 0,25 rất nhỏ |\n| **Confidence** | 100% chắc, 80% vừa, 50% ít căn cứ |\n| **Effort** | Số tháng công của cả nhóm |\n\n**Điểm = Reach × Impact × Confidence ÷ Effort**\n\n```js\nconst rice = ({ reach, impact, confidence, effort }) => (reach * impact * confidence) / effort;\n\nconst ideas = [\n  { name: \"Nhắc lịch hẹn\", reach: 4000, impact: 2, confidence: 0.8, effort: 2 },\n  { name: \"Chế độ tối\", reach: 5000, impact: 0.25, confidence: 0.8, effort: 1 },\n  { name: \"Trợ lý AI\", reach: 3000, impact: 3, confidence: 0.5, effort: 6 },\n];\nideas.map((i) => [i.name, rice(i)]).sort((a, b) => b[1] - a[1]);\n// Nhắc lịch hẹn 3200, Chế độ tối 1000, Trợ lý AI 750\n```\n\nĐiểm số để **mở đầu cuộc bàn bạc**, không phải để thay quyết định. Việc điểm thấp vẫn có thể đi trước nếu việc khác phụ thuộc vào nó, hoặc luật bắt buộc.\n\n## Các cách khác\n\n| Cách | Dùng khi |\n|---|---|\n| Giá trị và công sức (2×2) | Cần nhanh, làm trong một buổi họp |\n| MoSCoW (Must, Should, Could, Won't) | Chốt phạm vi cho một đợt ra mắt có hạn |\n| Chi phí chậm trễ | Làm muộn thì mất tiền thấy rõ |\n| Kano | Muốn biết tính năng nào gây bất ngờ, tính năng nào là bắt buộc |\n\n## Kano: ba nhóm nhu cầu\n\n- **Cơ bản**: có thì bình thường, thiếu thì giận. *Đặt lịch xong phải có lịch thật.*\n- **Hiệu năng**: càng tốt càng vui. *Thời gian chờ.*\n- **Gây thích thú**: không có không sao, có thì nhớ mãi. *Nhắc mang theo kết quả xét nghiệm cũ.*\n\nĐiều gây thích thú hôm nay sẽ thành cơ bản sau vài năm. Và đừng làm thứ gây thích thú khi phần cơ bản còn hỏng.\n\n## Bẫy ưu tiên\n\n- Ai nói to nhất thì được làm trước.\n- Một khách hàng lớn kéo cả sản phẩm đi lệch.\n- Quên phần nợ kỹ thuật. Hãy dành sẵn một phần sức cho nó.\n- Việc gì cũng \"ưu tiên số 1\".\n\n## Nguồn và đọc thêm\n\n- [RICE: Simple prioritization for product managers](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/) (Intercom)\n"
+   },
+   {
+    "id": "06-do-luong-san-pham",
+    "title": "Đo sản phẩm bằng số",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "North Star Metric",
+      "desc": "Một số thể hiện giá trị khách nhận được."
+     },
+     {
+      "name": "Retention",
+      "desc": "Khách có quay lại không."
+     },
+     {
+      "name": "A/B test",
+      "desc": "So hai phiên bản bằng số liệu."
+     }
+    ],
+    "md": "## Chọn số giúp ra quyết định\n\nTrước khi đo, hỏi: **số này thay đổi thì mình sẽ làm gì khác?** Không trả lời được thì đó là số để ngắm (vanity metric), như tổng lượt tải.\n\n**North Star Metric** là một con số thể hiện giá trị khách hàng nhận được. Với app đặt lịch: *số buổi khám diễn ra đúng hẹn mỗi tuần*, không phải số lượt mở app.\n\n## Phễu AARRR\n\n| Bước | Câu hỏi | Ví dụ |\n|---|---|---|\n| Acquisition | Họ tìm thấy mình từ đâu? | Lượt đăng ký theo kênh |\n| Activation | Đã thấy giá trị lần đầu chưa? | Đặt xong lịch đầu tiên |\n| Retention | Có quay lại không? | Đặt lần hai trong 90 ngày |\n| Referral | Có giới thiệu không? | Lượt mời thành công |\n| Revenue | Có trả tiền không? | Phòng khám trả phí |\n\nSửa **retention** trước khi đổ tiền quảng cáo. Xô thủng thì đổ bao nhiêu nước cũng cạn.\n\n## Theo nhóm (cohort)\n\nSố trung bình che mất xu hướng. Chia người dùng theo tháng đăng ký rồi xem mỗi nhóm còn lại bao nhiêu sau 1, 2, 3 tháng. Nhóm mới giữ chân tốt hơn nhóm cũ nghĩa là sản phẩm đang khá lên.\n\n## A/B test\n\n1. Viết giả thuyết: *nhắc trước một ngày sẽ giảm tỷ lệ quên hẹn*.\n2. Chọn **một** chỉ số chính, và chỉ số an toàn không được xấu đi (số người tắt thông báo).\n3. Tính trước cần bao nhiêu người. Quá ít thì kết quả chỉ là may rủi.\n4. Chạy đủ thời gian đã định, đừng dừng sớm khi thấy đẹp.\n\nÍt người dùng thì A/B test không hợp. Hãy phỏng vấn và quan sát trực tiếp.\n\n## Số liệu và lời kể\n\nSố cho biết **chuyện gì** đang xảy ra. Khách hàng cho biết **vì sao**. Luôn cần cả hai.\n\n## Nguồn và đọc thêm\n\n- [DORA: Customer feedback](https://dora.dev/capabilities/customer-feedback/)\n- [Product Talk](https://www.producttalk.org/) (Teresa Torres)\n"
+   },
+   {
+    "id": "07-cx-la-gi",
+    "title": "CX là gì, khác PO chỗ nào",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "CX",
+      "desc": "Cảm nhận qua mọi lần tiếp xúc với công ty."
+     },
+     {
+      "name": "Năng lực CX",
+      "desc": "Năm nhóm năng lực của nghề."
+     }
+    ],
+    "md": "## CX, UX và chăm sóc khách hàng\n\n**CX** (Customer Experience) là toàn bộ cảm nhận của khách hàng qua **mọi** lần tiếp xúc với công ty, từ quảng cáo, mua hàng, sử dụng, tới lúc khiếu nại hay rời đi.\n\n| | Phạm vi |\n|---|---|\n| UI | Màn hình trông thế nào |\n| UX | Dùng một sản phẩm có dễ không |\n| Chăm sóc khách hàng | Hỗ trợ khi có vấn đề |\n| CX | Tất cả những thứ trên, cộng giao hàng, hóa đơn, nhân viên, chính sách |\n\nApp rất mượt nhưng gọi tổng đài chờ 40 phút thì CX vẫn tệ.\n\n## PO và CX\n\n| | PO | Người phụ trách CX |\n|---|---|---|\n| Phạm vi | Một sản phẩm | Cả hành trình, qua nhiều phòng ban |\n| Công cụ chính | Backlog | Bản đồ hành trình, phản hồi khách hàng |\n| Thước đo | Kết quả của sản phẩm | NPS, CSAT, CES, tỷ lệ rời bỏ |\n| Quyền lực | Quyết định thứ tự việc | Chủ yếu là **ảnh hưởng**, ít khi ra lệnh |\n\nĐiểm khó nhất khi lên CX: chỗ hỏng thường nằm ở phòng ban bạn không quản lý.\n\n## Năm nhóm năng lực CX\n\nHiệp hội CXPA chia nghề CX thành năm nhóm. Đây cũng là khung của kỳ thi chứng chỉ **CCXP**:\n\n| Nhóm | Nghĩa là | PO đã có sẵn? |\n|---|---|---|\n| Thấu hiểu khách hàng | Thu thập và đọc đúng phản hồi, dữ liệu | Có, nhưng cần mở rộng ra mọi kênh |\n| Chiến lược CX | Kế hoạch gắn với mục tiêu kinh doanh và lời hứa thương hiệu | Một phần |\n| Đo lường và ROI | Đo trải nghiệm, chứng minh hiệu quả tài chính | Một phần, thường yếu về tài chính |\n| Thiết kế và cải tiến | Thiết kế tương tác, triển khai, lặp lại | Có |\n| Văn hóa và trách nhiệm | Khiến cả công ty hướng về khách hàng | Thường là phần thiếu nhất |\n\nCột cuối là nhận định chung để bạn tự soi, không phải của CXPA.\n\n## Nguồn và đọc thêm\n\n- [CXPA: năm nhóm năng lực CX](https://www.cxpaglobal.org/earn-your-ccxp/cxframework)\n- [Nielsen Norman Group: Omnichannel Journeys and CX](https://www.nngroup.com/articles/omnichannel-journeys-cx-study-guide/)\n- [GOV.UK Service Standard](https://www.gov.uk/service-manual/service-standard)\n"
+   },
+   {
+    "id": "08-ban-do-hanh-trinh",
+    "title": "Bản đồ hành trình và service blueprint",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Bản đồ hành trình",
+      "desc": "Trải nghiệm theo thời gian, từ góc nhìn của khách."
+     },
+     {
+      "name": "Service blueprint",
+      "desc": "Những gì công ty làm phía sau."
+     }
+    ],
+    "md": "## Bản đồ hành trình khách hàng\n\nKể lại trải nghiệm theo thời gian, **từ góc nhìn của khách**. Theo Nielsen Norman Group có năm phần:\n\n1. **Người**: một kiểu khách hàng cho mỗi bản đồ.\n2. **Tình huống và kỳ vọng**: họ đang cố làm gì.\n3. **Các giai đoạn**.\n4. **Hành động, suy nghĩ, cảm xúc** ở từng giai đoạn.\n5. **Cơ hội** cải thiện, kèm người chịu trách nhiệm.\n\nVí dụ: bệnh nhân mới đi khám lần đầu.\n\n| Giai đoạn | Hành động | Cảm xúc | Cơ hội |\n|---|---|---|---|\n| Tìm | Hỏi bạn bè, tra mạng | Lo lắng | Hiện đánh giá và giá khám rõ ràng |\n| Đặt lịch | Chọn giờ trên app | Nhẹ nhõm | Ít bước hơn |\n| Chờ khám | Ngồi 50 phút, không biết bao giờ tới lượt | **Bực bội** | Báo số thứ tự và giờ dự kiến |\n| Khám | Gặp bác sĩ | Yên tâm | Ghi lại lời dặn |\n| Sau khám | Quên cách uống thuốc | Hoang mang | Gửi đơn thuốc qua tin nhắn |\n\nBản đồ phải dựa trên **nghiên cứu thật**. Vẽ bằng tưởng tượng trong phòng họp chỉ cho ra điều công ty muốn tin.\n\n## Khoảnh khắc quyết định\n\nKhông phải điểm chạm nào cũng quan trọng như nhau. Tìm vài chỗ mà khách quyết định ở lại hay bỏ đi. Lần đầu sử dụng và lúc gặp sự cố thường nằm trong số đó.\n\nSửa **chỗ đau nhất** trước khi làm đẹp chỗ đã ổn.\n\n## Service blueprint\n\nBản đồ hành trình cho biết khách thấy gì. **Service blueprint** cho biết công ty phải làm gì phía sau:\n\n| Lớp | Ví dụ ở bước \"Chờ khám\" |\n|---|---|\n| Bằng chứng | Màn hình số thứ tự, tin nhắn |\n| Khách làm | Đến quầy, ngồi chờ |\n| Trước sân khấu | Lễ tân chào, xác nhận lịch |\n| *— đường nhìn thấy —* | |\n| Hậu trường | Y tá chuẩn bị hồ sơ |\n| Quy trình hỗ trợ | Phần mềm xếp lịch, quy định ca trực |\n\nKhách bực ở phía trên đường nhìn thấy, nhưng nguyên nhân thường nằm **phía dưới**. Ở ví dụ này là lịch bác sĩ xếp chồng nhau.\n\n## Làm một buổi vẽ bản đồ\n\n1. Chọn một khách hàng và một tình huống.\n2. Mời người từ mọi khâu: lễ tân, kỹ thuật, kế toán, hỗ trợ.\n3. Dán bằng chứng: trích lời khách, số liệu, ảnh chụp.\n4. Đánh dấu chỗ cảm xúc xuống thấp nhất.\n5. Chốt ba việc, mỗi việc có một người nhận và một ngày xem lại.\n\n## Nguồn và đọc thêm\n\n- [NN/g: Journey Mapping 101](https://www.nngroup.com/articles/journey-mapping-101/)\n- [NN/g: Service Blueprints](https://www.nngroup.com/articles/service-blueprints-definition/)\n"
+   },
+   {
+    "id": "09-nps-csat-ces",
+    "title": "Lắng nghe và đo trải nghiệm",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "NPS",
+      "desc": "Khả năng khách giới thiệu cho người khác."
+     },
+     {
+      "name": "CSAT và CES",
+      "desc": "Hài lòng và mức dễ dàng sau một việc."
+     },
+     {
+      "name": "Khép vòng phản hồi",
+      "desc": "Báo lại góp ý đã được xử lý."
+     }
+    ],
+    "md": "## Ba chỉ số phổ biến\n\n| Chỉ số | Đo gì | Câu hỏi | Hỏi khi nào |\n|---|---|---|---|\n| **NPS** | Lòng trung thành | Khả năng bạn giới thiệu chúng tôi, 0 đến 10? | Định kỳ |\n| **CSAT** | Hài lòng với một việc | Bạn hài lòng thế nào, 1 đến 5? | Ngay sau tương tác |\n| **CES** | Mức dễ dàng | Việc này dễ hay khó, 1 đến 7? | Ngay sau khi làm xong việc |\n\n**Cách tính**\n\n- NPS = % người cho 9–10 **trừ** % người cho 0–6. Người cho 7–8 chỉ tính vào tổng. Kết quả từ −100 đến 100.\n- CSAT = số người cho 4–5 ÷ tổng số người trả lời × 100.\n- CES = điểm trung bình. Có nơi quy ước điểm cao là dễ, có nơi ngược lại, nên ghi rõ và giữ nguyên.\n\n```js\nfunction nps(scores) {\n  const share = (test) => scores.filter(test).length / scores.length;\n  return Math.round((share((s) => s >= 9) - share((s) => s <= 6)) * 100);\n}\nconst csat = (scores) => Math.round((scores.filter((s) => s >= 4).length / scores.length) * 100);\n\nnps([10, 9, 9, 10, 9, 8, 7, 8, 6, 3]); // 50% - 20% = 30\ncsat([5, 4, 4, 3, 5]);                 // 80\n```\n\n## Đọc số cho đúng\n\n- Xem **xu hướng của chính mình** hơn là so với công ty khác; cách hỏi khác nhau thì điểm khác nhau.\n- Ít người trả lời thì điểm nhảy lung tung. Luôn ghi kèm số người trả lời.\n- Người rất vui và rất giận hay trả lời hơn người bình thường.\n- Luôn thêm một câu mở: **\"Lý do chính là gì?\"** Phần này có giá trị hơn con số.\n- Đừng gắn thẳng điểm vào thưởng. Nhân viên sẽ xin điểm thay vì sửa trải nghiệm.\n\n## Voice of Customer\n\nKhảo sát chỉ là một nguồn. Gom thêm:\n\n- **Nói trực tiếp**: phỏng vấn, khảo sát, khiếu nại.\n- **Nói gián tiếp**: cuộc gọi hỗ trợ, đánh giá trên mạng, mạng xã hội.\n- **Suy ra từ hành vi**: bỏ giữa chừng, gọi lại nhiều lần, hủy dịch vụ.\n\nNgười im lặng rồi bỏ đi thường nhiều hơn người phàn nàn.\n\n## Khép vòng phản hồi\n\n**Closed loop** là báo lại cho khách và nhân viên rằng góp ý đã được xử lý.\n\n- **Vòng trong**: gọi lại cho khách không hài lòng trong một, hai ngày và sửa cho họ.\n- **Vòng ngoài**: gom các lỗi lặp lại, sửa tận gốc quy trình hoặc sản phẩm, rồi thông báo.\n\nHỏi mà không làm gì còn tệ hơn không hỏi.\n\n## Nguồn và đọc thêm\n\n- [Digital.gov: CSAT, NPS, CES](https://digital.gov/2016/08/05/csat-nps-ces-3-easy-ways-to-measure-customer-experience-cx)\n- [IBM: What is NPS](https://www.ibm.com/think/topics/net-promoter-score)\n- [CXPA: năm nhóm năng lực CX](https://www.cxpaglobal.org/earn-your-ccxp/cxframework)\n"
+   },
+   {
+    "id": "10-chien-luoc-va-van-hoa-cx",
+    "title": "Chiến lược, ROI và văn hóa CX",
+    "minutes": 2,
+    "concepts": [
+     {
+      "name": "ROI của CX",
+      "desc": "Nối trải nghiệm với tiền."
+     },
+     {
+      "name": "Văn hóa khách hàng",
+      "desc": "Cả công ty cùng tạo ra trải nghiệm."
+     }
+    ],
+    "md": "## Chiến lược CX trên một trang\n\n1. **Lời hứa**: khách sẽ luôn cảm thấy gì? *\"Không bao giờ phải đoán khi nào tới lượt.\"*\n2. **Khách hàng ưu tiên**: phục vụ ai tốt nhất, chấp nhận không chiều ai?\n3. **Hành trình trọng tâm**: hai hoặc ba hành trình, không phải tất cả.\n4. **Thước đo**: một chỉ số cảm nhận, một chỉ số hành vi, một chỉ số tiền.\n5. **Người chịu trách nhiệm** cho từng hành trình.\n\n## Nói bằng ngôn ngữ của tiền\n\nBan lãnh đạo khó duyệt ngân sách cho \"khách vui hơn\". Hãy nối thành chuỗi:\n\n> Sửa trải nghiệm → hành vi đổi → tiền đổi\n\n| Hành vi đổi | Thành tiền |\n|---|---|\n| Ít người bỏ đi | Giữ được doanh thu |\n| Ít cuộc gọi lặp lại | Giảm chi phí hỗ trợ |\n| Mua thêm, giới thiệu | Thêm doanh thu, đỡ tiền quảng cáo |\n\nVí dụ với số giả định: có 10.000 khách, mỗi người mang về 1 triệu đồng mỗi năm, và tỷ lệ bỏ đi giảm từ 20% xuống 18%.\n\n- Giữ thêm: 10.000 × 2% = 200 khách.\n- Doanh thu giữ lại: 200 × 1 triệu = **200 triệu đồng mỗi năm**.\n- Chi phí dự án 80 triệu đồng thì lời ròng năm đầu là 120 triệu, **ROI 150%**.\n\nHãy nói rõ đâu là giả định. Khách hài lòng hơn và ở lại lâu hơn cùng lúc chưa chắc cái này gây ra cái kia, nên thử ở một nhóm nhỏ rồi so với nhóm còn lại.\n\n## Văn hóa\n\nTrải nghiệm do **mọi người** tạo ra, không phải riêng phòng CX.\n\n- Lãnh đạo nghe trực tiếp cuộc gọi của khách mỗi tháng.\n- Mở đầu cuộc họp bằng một câu chuyện khách hàng thật.\n- Cho nhân viên tuyến đầu quyền tự giải quyết trong một mức tiền nhất định.\n- Đưa một chỉ số khách hàng vào mục tiêu của ban lãnh đạo.\n- Trải nghiệm của nhân viên đi trước: công cụ tệ thì khó phục vụ tốt.\n\n## Ảnh hưởng khi không có quyền\n\n1. Tìm hiểu mục tiêu của phòng kia trước khi nhờ.\n2. Mang theo **bằng chứng**: đoạn ghi âm, video khách loay hoay.\n3. Bắt đầu bằng một việc nhỏ, có kết quả trong vài tuần.\n4. Ghi công cho họ trước mặt lãnh đạo.\n5. Lập nhóm liên phòng ban họp đều, có người quyết định cuối cùng.\n\n## Nguồn và đọc thêm\n\n- [CXPA: năm nhóm năng lực CX](https://www.cxpaglobal.org/earn-your-ccxp/cxframework)\n- [GOV.UK Service Standard](https://www.gov.uk/service-manual/service-standard)\n"
+   },
+   {
+    "id": "11-lo-trinh-po-len-cx",
+    "title": "Lộ trình từ PO lên CX",
+    "minutes": 3,
+    "concepts": [
+     {
+      "name": "Lộ trình PO lên CX",
+      "desc": "Ba chặng nghề nghiệp."
+     }
+    ],
+    "md": "Thời gian dưới đây là gợi ý để lên kế hoạch, không phải chuẩn của ngành.\n\n## Ba chặng\n\n| Chặng | Trọng tâm | Bằng chứng đã sẵn sàng |\n|---|---|---|\n| **PO** (khoảng năm 1–2) | Backlog, phỏng vấn, đo kết quả | Một tính năng làm thay đổi được một con số |\n| **PO cấp cao** (khoảng năm 2–4) | Chiến lược, nhiều nhóm, nói chuyện với lãnh đạo | Dẫn dắt một mục tiêu qua nhiều nhóm |\n| **Phụ trách CX** (từ khoảng năm 4) | Cả hành trình, văn hóa, ROI | Sửa được một vấn đề nằm ngoài sản phẩm của mình |\n\nCấp cao nhất của hướng này là **CXO** (Chief Experience Officer) hoặc CCO (Chief Customer Officer), tùy công ty.\n\n## 90 ngày đầu làm PO\n\n| Thời gian | Việc |\n|---|---|\n| Ngày 1–30 | Nghe: gặp 10 khách hàng, từng thành viên nhóm, các bên liên quan. Dùng thử sản phẩm như khách |\n| Ngày 31–60 | Chốt Product Goal, dọn backlog, chọn một chỉ số chính |\n| Ngày 61–90 | Giao một cải tiến nhỏ, đo và kể lại kết quả |\n\n## Chuẩn bị lên CX ngay khi còn là PO\n\n1. Ngồi nghe tổng đài hỗ trợ nửa ngày mỗi tháng.\n2. Vẽ bản đồ cho **cả** hành trình, không chỉ phần app.\n3. Nhận một vấn đề cần ít nhất hai phòng ban cùng sửa.\n4. Học đọc báo cáo tài chính cơ bản: doanh thu, biên lợi nhuận, chi phí có một khách hàng.\n5. Tập trình bày cho lãnh đạo trong 5 phút: vấn đề, bằng chứng, đề xuất, chi phí.\n\n## Hồ sơ năng lực\n\nMỗi dự án kể trên một trang:\n\n> **Vấn đề** của ai, lớn cỡ nào → **Tôi đã tìm hiểu** ra sao → **Quyết định** và thứ đã bỏ → **Kết quả** bằng số → **Bài học**\n\nChưa có việc PO thì làm với dự án cá nhân, hoặc phân tích một dịch vụ bạn dùng hằng ngày.\n\n## Chứng chỉ\n\n| Chứng chỉ | Hợp với | Ghi chú |\n|---|---|---|\n| PSPO I (Scrum.org), CSPO (Scrum Alliance) | Người mới làm PO | Giúp qua vòng hồ sơ, không thay được kinh nghiệm |\n| CCXP (CXPA) | Người đã làm CX | Thi 100 câu trắc nghiệm, yêu cầu kinh nghiệm CX trước khi thi |\n\nĐiều kiện và lệ phí hay thay đổi, hãy xem trang chính thức trước khi đăng ký.\n\n## Bài tập 4 tuần\n\n| Tuần | Làm |\n|---|---|\n| 1 | Phỏng vấn 3 người dùng của một sản phẩm bạn chọn |\n| 2 | Vẽ bản đồ hành trình, đánh dấu chỗ đau nhất |\n| 3 | Viết 5 user story, chấm điểm RICE |\n| 4 | Thử giải pháp rẻ nhất với 5 người, viết một trang kết quả |\n\n## Nguồn và đọc thêm\n\n- [CXPA: năm nhóm năng lực CX](https://www.cxpaglobal.org/earn-your-ccxp/cxframework)\n- [CCXP: giới thiệu và điều kiện dự thi](https://cxpaglobal.org/earn-your-ccxp/about-ccxp)\n- [Scrum Guide 2020](https://scrumguides.org/scrum-guide.html) (Ken Schwaber, Jeff Sutherland)\n- [phuryn/pm-skills](https://github.com/phuryn/pm-skills) (MIT), bộ mẫu công việc của PM\n"
    }
   ]
  }

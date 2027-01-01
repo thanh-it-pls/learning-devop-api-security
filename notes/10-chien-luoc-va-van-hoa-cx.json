@@ -1,0 +1,22 @@
+{
+  "file": "05-po-cx/10-chien-luoc-va-van-hoa-cx.md",
+  "concepts": [
+    {
+      "id": "pocx10-0",
+      "name": "ROI của CX",
+      "desc": "Nối trải nghiệm với tiền.",
+      "quote": "Sửa trải nghiệm → hành vi đổi → tiền đổi",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx10-1",
+      "name": "Văn hóa khách hàng",
+      "desc": "Cả công ty cùng tạo ra trải nghiệm.",
+      "quote": "Trải nghiệm do mọi người tạo ra, không phải riêng phòng CX.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

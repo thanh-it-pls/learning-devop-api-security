@@ -1,0 +1,22 @@
+{
+  "file": "04-ai/13-tu-viet-skill.md",
+  "concepts": [
+    {
+      "id": "ai13-0",
+      "name": "Thử skill",
+      "desc": "So kết quả có và không có skill.",
+      "quote": "Chạy lại trong phiên mới, so kết quả có và không có skill.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai13-1",
+      "name": "An toàn skill",
+      "desc": "Đọc kỹ skill lạ trước khi cài.",
+      "quote": "Đọc hết SKILL.md và mọi script trước khi cài.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

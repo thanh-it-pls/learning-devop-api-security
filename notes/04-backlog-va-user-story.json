@@ -1,0 +1,30 @@
+{
+  "file": "05-po-cx/04-backlog-va-user-story.md",
+  "concepts": [
+    {
+      "id": "pocx04-0",
+      "name": "Product Backlog",
+      "desc": "Danh sách việc có thứ tự.",
+      "quote": "là nguồn việc duy nhất của nhóm.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx04-1",
+      "name": "User story",
+      "desc": "Ai, muốn gì, để được gì.",
+      "quote": "Story là lời hẹn nói chuyện, không phải bản đặc tả.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx04-2",
+      "name": "Tiêu chí chấp nhận",
+      "desc": "Cách biết story đã đúng.",
+      "quote": "Viết theo Given, When, Then để ai cũng kiểm tra được",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

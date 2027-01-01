@@ -1,0 +1,22 @@
+{
+  "file": "04-ai/12-skill-la-gi.md",
+  "concepts": [
+    {
+      "id": "ai12-0",
+      "name": "Skill",
+      "desc": "Thư mục dạy Claude làm một việc.",
+      "quote": "là thư mục chứa file SKILL.md, dạy Claude làm một việc theo đúng cách của bạn.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai12-1",
+      "name": "Progressive disclosure",
+      "desc": "Nạp dần: mô tả, thân bài, file phụ.",
+      "quote": "Nhờ vậy có nhiều skill mà ngữ cảnh vẫn nhẹ.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

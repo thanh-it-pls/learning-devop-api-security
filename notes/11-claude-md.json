@@ -1,0 +1,22 @@
+{
+  "file": "04-ai/11-claude-md.md",
+  "concepts": [
+    {
+      "id": "ai11-0",
+      "name": "CLAUDE.md",
+      "desc": "File dặn dò Claude đọc đầu mỗi phiên.",
+      "quote": "là file markdown Claude đọc vào đầu mỗi phiên",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "ai11-1",
+      "name": "Hook",
+      "desc": "Lệnh Claude Code tự chạy, không phụ thuộc mô hình.",
+      "quote": "Điều bắt buộc phải đúng mọi lần thì dùng hook, tức lệnh do Claude Code tự chạy.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

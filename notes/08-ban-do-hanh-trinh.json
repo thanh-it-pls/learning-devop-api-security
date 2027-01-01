@@ -1,0 +1,22 @@
+{
+  "file": "05-po-cx/08-ban-do-hanh-trinh.md",
+  "concepts": [
+    {
+      "id": "pocx08-0",
+      "name": "Bản đồ hành trình",
+      "desc": "Trải nghiệm theo thời gian, từ góc nhìn của khách.",
+      "quote": "Kể lại trải nghiệm theo thời gian, từ góc nhìn của khách.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx08-1",
+      "name": "Service blueprint",
+      "desc": "Những gì công ty làm phía sau.",
+      "quote": "cho biết công ty phải làm gì phía sau",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

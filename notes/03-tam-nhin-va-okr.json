@@ -1,0 +1,22 @@
+{
+  "file": "05-po-cx/03-tam-nhin-va-okr.md",
+  "concepts": [
+    {
+      "id": "pocx03-0",
+      "name": "OKR",
+      "desc": "Mục tiêu kèm con số chứng minh.",
+      "quote": "Key Results là các con số chứng minh đã đạt.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx03-1",
+      "name": "Outcome",
+      "desc": "Hành vi khách hàng thay đổi.",
+      "quote": "hành vi khách hàng thay đổi.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

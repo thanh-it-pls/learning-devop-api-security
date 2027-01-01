@@ -1,0 +1,22 @@
+{
+  "file": "05-po-cx/07-cx-la-gi.md",
+  "concepts": [
+    {
+      "id": "pocx07-0",
+      "name": "CX",
+      "desc": "Cảm nhận qua mọi lần tiếp xúc với công ty.",
+      "quote": "là toàn bộ cảm nhận của khách hàng qua mọi lần tiếp xúc với công ty",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx07-1",
+      "name": "Năng lực CX",
+      "desc": "Năm nhóm năng lực của nghề.",
+      "quote": "Hiệp hội CXPA chia nghề CX thành năm nhóm.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

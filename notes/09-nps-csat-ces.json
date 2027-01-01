@@ -1,0 +1,30 @@
+{
+  "file": "05-po-cx/09-nps-csat-ces.md",
+  "concepts": [
+    {
+      "id": "pocx09-0",
+      "name": "NPS",
+      "desc": "Khả năng khách giới thiệu cho người khác.",
+      "quote": "NPS = % người cho 9–10 trừ % người cho 0–6.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx09-1",
+      "name": "CSAT và CES",
+      "desc": "Hài lòng và mức dễ dàng sau một việc.",
+      "quote": "CSAT = số người cho 4–5 ÷ tổng số người trả lời × 100.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx09-2",
+      "name": "Khép vòng phản hồi",
+      "desc": "Báo lại góp ý đã được xử lý.",
+      "quote": "là báo lại cho khách và nhân viên rằng góp ý đã được xử lý.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

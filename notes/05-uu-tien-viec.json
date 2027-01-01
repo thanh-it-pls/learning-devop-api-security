@@ -1,0 +1,22 @@
+{
+  "file": "05-po-cx/05-uu-tien-viec.md",
+  "concepts": [
+    {
+      "id": "pocx05-0",
+      "name": "RICE",
+      "desc": "Chấm điểm ưu tiên bằng bốn yếu tố.",
+      "quote": "Điểm = Reach × Impact × Confidence ÷ Effort",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx05-1",
+      "name": "Kano",
+      "desc": "Cơ bản, hiệu năng, gây thích thú.",
+      "quote": "có thì bình thường, thiếu thì giận.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

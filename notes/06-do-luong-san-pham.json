@@ -1,0 +1,30 @@
+{
+  "file": "05-po-cx/06-do-luong-san-pham.md",
+  "concepts": [
+    {
+      "id": "pocx06-0",
+      "name": "North Star Metric",
+      "desc": "Một số thể hiện giá trị khách nhận được.",
+      "quote": "là một con số thể hiện giá trị khách hàng nhận được.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx06-1",
+      "name": "Retention",
+      "desc": "Khách có quay lại không.",
+      "quote": "Sửa retention trước khi đổ tiền quảng cáo.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx06-2",
+      "name": "A/B test",
+      "desc": "So hai phiên bản bằng số liệu.",
+      "quote": "Chạy đủ thời gian đã định, đừng dừng sớm khi thấy đẹp.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

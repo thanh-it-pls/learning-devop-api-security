@@ -1,0 +1,30 @@
+{
+  "file": "05-po-cx/02-tim-hieu-khach-hang.md",
+  "concepts": [
+    {
+      "id": "pocx02-0",
+      "name": "Khám phá liên tục",
+      "desc": "Tiếp xúc khách hàng ít nhất mỗi tuần.",
+      "quote": "chính nhóm làm sản phẩm tiếp xúc khách hàng ít nhất mỗi tuần",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx02-1",
+      "name": "Opportunity Solution Tree",
+      "desc": "Nối kết quả với cơ hội và giải pháp.",
+      "quote": "Cơ hội là nhu cầu, nỗi đau, mong muốn nghe được từ khách hàng.",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx02-2",
+      "name": "Jobs to be Done",
+      "desc": "Khách thuê sản phẩm để làm một việc.",
+      "quote": "Khách hàng \"thuê\" sản phẩm để làm một việc.",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

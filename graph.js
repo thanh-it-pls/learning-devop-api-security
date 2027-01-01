@@ -1277,6 +1277,294 @@ window.GRAPH = {
       "page": null,
       "verified": true,
       "file": "04-ai/10-lo-trinh-hoc-ai.md"
+    },
+    {
+      "id": "pocx",
+      "name": "PO và CX",
+      "desc": "Từ quản lý sản phẩm tới trải nghiệm khách hàng.",
+      "quote": "Điểm khó nhất khi lên CX: chỗ hỏng thường nằm ở phòng ban bạn không quản lý.",
+      "file": "05-po-cx/07-cx-la-gi.md",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx01-0",
+      "name": "Product Owner",
+      "desc": "Người chịu trách nhiệm về giá trị của sản phẩm.",
+      "quote": "chịu trách nhiệm để công việc của nhóm tạo ra nhiều giá trị nhất",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/01-product-owner-la-ai.md"
+    },
+    {
+      "id": "pocx01-1",
+      "name": "Product Goal",
+      "desc": "Đích dài hạn của nhóm.",
+      "quote": "Đặt ra và truyền đạt Product Goal",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/01-product-owner-la-ai.md"
+    },
+    {
+      "id": "pocx02-0",
+      "name": "Khám phá liên tục",
+      "desc": "Tiếp xúc khách hàng ít nhất mỗi tuần.",
+      "quote": "chính nhóm làm sản phẩm tiếp xúc khách hàng ít nhất mỗi tuần",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/02-tim-hieu-khach-hang.md"
+    },
+    {
+      "id": "pocx02-1",
+      "name": "Opportunity Solution Tree",
+      "desc": "Nối kết quả với cơ hội và giải pháp.",
+      "quote": "Cơ hội là nhu cầu, nỗi đau, mong muốn nghe được từ khách hàng.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/02-tim-hieu-khach-hang.md"
+    },
+    {
+      "id": "pocx02-2",
+      "name": "Jobs to be Done",
+      "desc": "Khách thuê sản phẩm để làm một việc.",
+      "quote": "Khách hàng \"thuê\" sản phẩm để làm một việc.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/02-tim-hieu-khach-hang.md"
+    },
+    {
+      "id": "pocx03-0",
+      "name": "OKR",
+      "desc": "Mục tiêu kèm con số chứng minh.",
+      "quote": "Key Results là các con số chứng minh đã đạt.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/03-tam-nhin-va-okr.md"
+    },
+    {
+      "id": "pocx03-1",
+      "name": "Outcome",
+      "desc": "Hành vi khách hàng thay đổi.",
+      "quote": "hành vi khách hàng thay đổi.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/03-tam-nhin-va-okr.md"
+    },
+    {
+      "id": "pocx04-0",
+      "name": "Product Backlog",
+      "desc": "Danh sách việc có thứ tự.",
+      "quote": "là nguồn việc duy nhất của nhóm.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/04-backlog-va-user-story.md"
+    },
+    {
+      "id": "pocx04-1",
+      "name": "User story",
+      "desc": "Ai, muốn gì, để được gì.",
+      "quote": "Story là lời hẹn nói chuyện, không phải bản đặc tả.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/04-backlog-va-user-story.md"
+    },
+    {
+      "id": "pocx04-2",
+      "name": "Tiêu chí chấp nhận",
+      "desc": "Cách biết story đã đúng.",
+      "quote": "Viết theo Given, When, Then để ai cũng kiểm tra được",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/04-backlog-va-user-story.md"
+    },
+    {
+      "id": "pocx05-0",
+      "name": "RICE",
+      "desc": "Chấm điểm ưu tiên bằng bốn yếu tố.",
+      "quote": "Điểm = Reach × Impact × Confidence ÷ Effort",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/05-uu-tien-viec.md"
+    },
+    {
+      "id": "pocx05-1",
+      "name": "Kano",
+      "desc": "Cơ bản, hiệu năng, gây thích thú.",
+      "quote": "có thì bình thường, thiếu thì giận.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/05-uu-tien-viec.md"
+    },
+    {
+      "id": "pocx06-0",
+      "name": "North Star Metric",
+      "desc": "Một số thể hiện giá trị khách nhận được.",
+      "quote": "là một con số thể hiện giá trị khách hàng nhận được.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/06-do-luong-san-pham.md"
+    },
+    {
+      "id": "pocx06-1",
+      "name": "Retention",
+      "desc": "Khách có quay lại không.",
+      "quote": "Sửa retention trước khi đổ tiền quảng cáo.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/06-do-luong-san-pham.md"
+    },
+    {
+      "id": "pocx06-2",
+      "name": "A/B test",
+      "desc": "So hai phiên bản bằng số liệu.",
+      "quote": "Chạy đủ thời gian đã định, đừng dừng sớm khi thấy đẹp.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/06-do-luong-san-pham.md"
+    },
+    {
+      "id": "pocx07-0",
+      "name": "CX",
+      "desc": "Cảm nhận qua mọi lần tiếp xúc với công ty.",
+      "quote": "là toàn bộ cảm nhận của khách hàng qua mọi lần tiếp xúc với công ty",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/07-cx-la-gi.md"
+    },
+    {
+      "id": "pocx07-1",
+      "name": "Năng lực CX",
+      "desc": "Năm nhóm năng lực của nghề.",
+      "quote": "Hiệp hội CXPA chia nghề CX thành năm nhóm.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/07-cx-la-gi.md"
+    },
+    {
+      "id": "pocx08-0",
+      "name": "Bản đồ hành trình",
+      "desc": "Trải nghiệm theo thời gian, từ góc nhìn của khách.",
+      "quote": "Kể lại trải nghiệm theo thời gian, từ góc nhìn của khách.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/08-ban-do-hanh-trinh.md"
+    },
+    {
+      "id": "pocx08-1",
+      "name": "Service blueprint",
+      "desc": "Những gì công ty làm phía sau.",
+      "quote": "cho biết công ty phải làm gì phía sau",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/08-ban-do-hanh-trinh.md"
+    },
+    {
+      "id": "pocx09-0",
+      "name": "NPS",
+      "desc": "Khả năng khách giới thiệu cho người khác.",
+      "quote": "NPS = % người cho 9–10 trừ % người cho 0–6.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/09-nps-csat-ces.md"
+    },
+    {
+      "id": "pocx09-1",
+      "name": "CSAT và CES",
+      "desc": "Hài lòng và mức dễ dàng sau một việc.",
+      "quote": "CSAT = số người cho 4–5 ÷ tổng số người trả lời × 100.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/09-nps-csat-ces.md"
+    },
+    {
+      "id": "pocx09-2",
+      "name": "Khép vòng phản hồi",
+      "desc": "Báo lại góp ý đã được xử lý.",
+      "quote": "là báo lại cho khách và nhân viên rằng góp ý đã được xử lý.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/09-nps-csat-ces.md"
+    },
+    {
+      "id": "pocx10-0",
+      "name": "ROI của CX",
+      "desc": "Nối trải nghiệm với tiền.",
+      "quote": "Sửa trải nghiệm → hành vi đổi → tiền đổi",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/10-chien-luoc-va-van-hoa-cx.md"
+    },
+    {
+      "id": "pocx10-1",
+      "name": "Văn hóa khách hàng",
+      "desc": "Cả công ty cùng tạo ra trải nghiệm.",
+      "quote": "Trải nghiệm do mọi người tạo ra, không phải riêng phòng CX.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/10-chien-luoc-va-van-hoa-cx.md"
+    },
+    {
+      "id": "pocx11-0",
+      "name": "Lộ trình PO lên CX",
+      "desc": "Ba chặng nghề nghiệp.",
+      "quote": "Nhận một vấn đề cần ít nhất hai phòng ban cùng sửa.",
+      "page": null,
+      "verified": true,
+      "file": "05-po-cx/11-lo-trinh-po-len-cx.md"
+    },
+    {
+      "id": "ai11-0",
+      "name": "CLAUDE.md",
+      "desc": "File dặn dò Claude đọc đầu mỗi phiên.",
+      "quote": "là file markdown Claude đọc vào đầu mỗi phiên",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/11-claude-md.md"
+    },
+    {
+      "id": "ai11-1",
+      "name": "Hook",
+      "desc": "Lệnh Claude Code tự chạy, không phụ thuộc mô hình.",
+      "quote": "Điều bắt buộc phải đúng mọi lần thì dùng hook, tức lệnh do Claude Code tự chạy.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/11-claude-md.md"
+    },
+    {
+      "id": "ai12-0",
+      "name": "Skill",
+      "desc": "Thư mục dạy Claude làm một việc.",
+      "quote": "là thư mục chứa file SKILL.md, dạy Claude làm một việc theo đúng cách của bạn.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/12-skill-la-gi.md"
+    },
+    {
+      "id": "ai12-1",
+      "name": "Progressive disclosure",
+      "desc": "Nạp dần: mô tả, thân bài, file phụ.",
+      "quote": "Nhờ vậy có nhiều skill mà ngữ cảnh vẫn nhẹ.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/12-skill-la-gi.md"
+    },
+    {
+      "id": "ai13-0",
+      "name": "Thử skill",
+      "desc": "So kết quả có và không có skill.",
+      "quote": "Chạy lại trong phiên mới, so kết quả có và không có skill.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/13-tu-viet-skill.md"
+    },
+    {
+      "id": "ai13-1",
+      "name": "An toàn skill",
+      "desc": "Đọc kỹ skill lạ trước khi cài.",
+      "quote": "Đọc hết SKILL.md và mọi script trước khi cài.",
+      "page": null,
+      "verified": true,
+      "file": "04-ai/13-tu-viet-skill.md"
     }
   ],
   "links": [
@@ -2034,6 +2322,166 @@ window.GRAPH = {
       "source": "ai",
       "target": "ai10-0",
       "relation": "học theo"
+    },
+    {
+      "source": "pocx",
+      "target": "pocx01-0",
+      "relation": "bắt đầu từ"
+    },
+    {
+      "source": "pocx01-0",
+      "target": "pocx01-1",
+      "relation": "đặt ra"
+    },
+    {
+      "source": "pocx01-0",
+      "target": "pocx02-0",
+      "relation": "thực hành"
+    },
+    {
+      "source": "pocx02-0",
+      "target": "pocx02-1",
+      "relation": "sắp xếp bằng"
+    },
+    {
+      "source": "pocx02-0",
+      "target": "pocx02-2",
+      "relation": "góc nhìn"
+    },
+    {
+      "source": "pocx01-1",
+      "target": "pocx03-0",
+      "relation": "đo bằng"
+    },
+    {
+      "source": "pocx03-0",
+      "target": "pocx03-1",
+      "relation": "hướng tới"
+    },
+    {
+      "source": "pocx01-0",
+      "target": "pocx04-0",
+      "relation": "sắp xếp"
+    },
+    {
+      "source": "pocx04-0",
+      "target": "pocx04-1",
+      "relation": "gồm"
+    },
+    {
+      "source": "pocx04-1",
+      "target": "pocx04-2",
+      "relation": "kèm theo"
+    },
+    {
+      "source": "pocx04-0",
+      "target": "pocx05-0",
+      "relation": "xếp thứ tự bằng"
+    },
+    {
+      "source": "pocx05-0",
+      "target": "pocx05-1",
+      "relation": "dùng cùng"
+    },
+    {
+      "source": "pocx01-0",
+      "target": "pocx06-0",
+      "relation": "theo dõi"
+    },
+    {
+      "source": "pocx06-0",
+      "target": "pocx06-1",
+      "relation": "phụ thuộc"
+    },
+    {
+      "source": "pocx03-1",
+      "target": "pocx06-2",
+      "relation": "kiểm chứng"
+    },
+    {
+      "source": "pocx",
+      "target": "pocx07-0",
+      "relation": "tiến lên"
+    },
+    {
+      "source": "pocx07-0",
+      "target": "pocx07-1",
+      "relation": "đòi hỏi"
+    },
+    {
+      "source": "pocx07-0",
+      "target": "pocx08-0",
+      "relation": "nhìn thấy qua"
+    },
+    {
+      "source": "pocx08-0",
+      "target": "pocx08-1",
+      "relation": "soi phía sau bằng"
+    },
+    {
+      "source": "pocx07-0",
+      "target": "pocx09-0",
+      "relation": "đo bằng"
+    },
+    {
+      "source": "pocx07-0",
+      "target": "pocx09-1",
+      "relation": "đo bằng"
+    },
+    {
+      "source": "pocx09-0",
+      "target": "pocx09-2",
+      "relation": "phải đi kèm"
+    },
+    {
+      "source": "pocx07-0",
+      "target": "pocx10-0",
+      "relation": "chứng minh bằng"
+    },
+    {
+      "source": "pocx07-0",
+      "target": "pocx10-1",
+      "relation": "dựa vào"
+    },
+    {
+      "source": "pocx",
+      "target": "pocx11-0",
+      "relation": "đi theo"
+    },
+    {
+      "source": "ai08-1",
+      "target": "ai11-0",
+      "relation": "được dặn bằng"
+    },
+    {
+      "source": "ai11-0",
+      "target": "ai11-1",
+      "relation": "khi cần chắc chắn"
+    },
+    {
+      "source": "ai08-1",
+      "target": "ai12-0",
+      "relation": "học việc từ"
+    },
+    {
+      "source": "ai12-0",
+      "target": "ai12-1",
+      "relation": "tiết kiệm nhờ"
+    },
+    {
+      "source": "ai12-0",
+      "target": "ai13-0",
+      "relation": "kiểm chứng bằng"
+    },
+    {
+      "source": "ai12-0",
+      "target": "ai13-1",
+      "relation": "cần"
+    },
+    {
+      "source": "ai11-0",
+      "target": "ai12-0",
+      "relation": "quy trình dài chuyển sang"
     }
   ]
 };

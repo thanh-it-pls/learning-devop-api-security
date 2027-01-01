@@ -1,0 +1,22 @@
+{
+  "file": "05-po-cx/01-product-owner-la-ai.md",
+  "concepts": [
+    {
+      "id": "pocx01-0",
+      "name": "Product Owner",
+      "desc": "Người chịu trách nhiệm về giá trị của sản phẩm.",
+      "quote": "chịu trách nhiệm để công việc của nhóm tạo ra nhiều giá trị nhất",
+      "page": null,
+      "verified": true
+    },
+    {
+      "id": "pocx01-1",
+      "name": "Product Goal",
+      "desc": "Đích dài hạn của nhóm.",
+      "quote": "Đặt ra và truyền đạt Product Goal",
+      "page": null,
+      "verified": true
+    }
+  ],
+  "relations": []
+}

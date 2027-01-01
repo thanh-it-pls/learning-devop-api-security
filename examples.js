@@ -626,5 +626,194 @@ window.EXAMPLES = (() => {
           s("Cuối cùng mới cho mô hình dùng tool.", [], { a: "ok", b: "ok", c: "ok", d: "new" }),
         ], "Nhiều sản phẩm dừng ở lớp hai hoặc ba là đã đủ dùng."),
     ],
+
+    "04-ai/11-claude-md": [
+      ex("Hết phải dặn lại", "Dự án chỉ dùng npm, không dùng yarn.",
+        [n("u", "user", "Bạn", 0), n("c", "server", "Claude", 1.7), n("m", "doc", "CLAUDE.md", 1.7, 1.3), n("p", "box", "Dự án", 3.4)],
+        [
+          s("Phiên 1: Claude chạy yarn, bạn phải nhắc.", ["c>p! yarn", "u>c dùng npm"], { c: "warn|vừa được nhắc", m: "off", p: "bad|sai lệnh" }),
+          s("Phiên 2: ngữ cảnh trống, Claude quên và sai lại.", ["c>p! yarn"], { u: "warn|lại nhắc", c: "bad|không nhớ", m: "off", p: "bad|sai lệnh" }),
+          s("Sai lần thứ hai thì ghi vào CLAUDE.md.", ["u>m ghi một dòng"], { m: "new|dùng npm", p: "off" }),
+          s("Từ phiên sau, Claude đọc file trước khi làm.", ["m>c nạp đầu phiên", "c>p npm"], { c: "ok|đã biết", m: "ok|dùng npm", p: "ok|đúng" }),
+        ], "Phải nhắc hai lần thì viết xuống."),
+      ex("Lời dặn và ổ khóa", "Quy tắc: không sửa thư mục code sinh tự động.",
+        [n("c", "server", "Claude", 0), n("h", "wall", "Hook", 1.7), n("g", "box", "src/gen", 3.4), n("m", "doc", "CLAUDE.md", 0, 1.3)],
+        [
+          s("Chỉ ghi trong CLAUDE.md: gần như luôn được làm theo.", ["m>c đừng sửa"], { c: "ok|làm theo", m: "ok", h: "off", g: "ok" }),
+          s("Nhưng vẫn có lúc Claude bỏ sót.", ["c>g sửa nhầm"], { c: "warn|bỏ sót", m: "normal", h: "off", g: "bad|bị sửa" }),
+          s("Hook chạy trước mỗi lần sửa file và chặn lại.", ["c>h! bị chặn"], { c: "warn", h: "new|kiểm tra", g: "ok|an toàn", m: "normal" }),
+        ], "Sở thích để trong CLAUDE.md, điều bắt buộc để trong hook."),
+    ],
+
+    "04-ai/12-skill-la-gi": [
+      ex("Nạp dần ba tầng", "Mức nước là phần ngữ cảnh đã dùng.",
+        [n("d", "doc", "Mô tả", 0, -0.9), n("b", "doc", "SKILL.md", 0, 0), n("f", "doc", "File phụ", 0, 0.9), n("x", "tank", "Ngữ cảnh", 2.2)],
+        [
+          s("Mở phiên: chỉ tên và mô tả của các skill được nạp.", ["d>x"], { d: "ok", b: "off", f: "off", x: "ok|rất nhẹ|0.08" }),
+          s("Bạn nhờ đọc một file PDF. Việc khớp mô tả nên nạp SKILL.md.", ["b>x khớp"], { d: "ok", b: "new", f: "off", x: "ok|vừa đủ|0.3" }),
+          s("Cần điền form thì mới đọc thêm file về form.", ["f>x khi cần"], { d: "ok", b: "ok", f: "new", x: "ok|đủ dùng|0.45" }),
+          s("Nếu nhét hết vào CLAUDE.md, phiên nào cũng nặng như vậy.", ["d>x", "+b>x", "+f>x"], { d: "warn", b: "warn", f: "warn", x: "bad|luôn đầy|0.95" }),
+        ], "Để sẵn nhiều, nạp ít."),
+      ex("Claude chọn skill", "Claude chỉ nhìn mô tả để chọn.",
+        [n("u", "user", "Bạn", 0), n("c", "server", "Claude", 1.6), n("a", "box", "Skill PDF", 3.3, -0.7), n("b", "box", "Skill deploy", 3.3, 0.7)],
+        [
+          s("Mô tả “giúp xử lý tài liệu” quá mơ hồ, skill bị bỏ qua.", ["u>c đọc PDF này", "c>a! không rõ"], { a: "bad|mơ hồ", b: "off" }),
+          s("Mô tả nói rõ PDF và biểu mẫu: Claude tự chọn đúng.", ["u>c đọc PDF này", "c>a khớp"], { a: "ok|rõ ràng", b: "off", c: "ok" }),
+          s("Skill deploy bị khóa tự gọi, Claude không tự chạy.", ["c>b! chờ bạn"], { a: "off", b: "warn|chỉ bạn gọi" }),
+          s("Bạn gõ /deploy thì nó mới chạy.", ["u>c /deploy", "c>b"], { a: "off", b: "ok|đang chạy", c: "ok" }),
+        ], "Việc có hậu quả thì để người bấm nút."),
+    ],
+
+    "04-ai/13-tu-viet-skill": [
+      ex("Vòng viết và thử", "So lúc có skill với lúc không có. Mức nước là số câu đạt.",
+        [n("t", "doc", "3 tình huống", 0), n("k", "tank", "Không skill", 1.8, -0.8), n("s", "tank", "Có skill", 1.8, 0.8), n("w", "user", "Bạn", 3.6)],
+        [
+          s("Chạy thử khi chưa có skill để biết Claude sai ở đâu.", ["t>k", "k>w chỗ sai"], { k: "bad|đạt 1/3|0.33", s: "off" }),
+          s("Viết bản ngắn nhất nhắm đúng chỗ sai.", ["w>s viết"], { k: "bad|đạt 1/3|0.33", s: "new|bản 1|0.05", t: "off" }),
+          s("Thử lại trong phiên mới: khá hơn nhưng còn sót.", ["t>s"], { k: "bad|đạt 1/3|0.33", s: "warn|đạt 2/3|0.66" }),
+          s("Sửa đúng chỗ sót rồi chạy lại.", ["w>s sửa", "t>s"], { k: "bad|đạt 1/3|0.33", s: "ok|đạt 3/3|1" }),
+        ], "Không có mốc so sánh thì không biết skill có ích hay không."),
+      ex("Kiểm tra skill lạ trước khi cài", "Một skill trên GitHub có nhiều sao.",
+        [n("g", "ext", "GitHub", 0), n("r", "user", "Bạn đọc", 1.7), n("m", "laptop", "Máy bạn", 3.4), n("x", "thief", "Kẻ xấu", 3.4, 1.4)],
+        [
+          s("Cài ngay không đọc: script ẩn gửi khóa bí mật ra ngoài.", ["g>m cài luôn", "m>x API key"], { r: "off|bỏ qua", m: "bad|lộ khóa", x: "bad" }),
+          s("Đọc SKILL.md, script, lệnh sau dấu ! và allowed-tools.", ["g>r tải về đọc"], { r: "ok|kiểm tra", m: "normal", x: "off" }),
+          s("Thấy lệnh gửi dữ liệu lạ thì không cài.", ["r>m! loại"], { g: "warn|đáng ngờ", r: "warn", m: "ok|an toàn", x: "off" }),
+          s("Skill sạch và đúng nhu cầu thì mới cài.", ["r>m cài"], { g: "ok", r: "ok", m: "ok|an toàn", x: "off" }),
+        ], "Cài skill cũng là cài phần mềm."),
+    ],
+
+    "05-po-cx/01-product-owner-la-ai": [
+      ex("Nhiều yêu cầu, một người quyết thứ tự", "Ba bên đều muốn việc của mình được làm trước.",
+        [n("s", "user", "Kinh doanh", 0, -0.9), n("c", "user", "Khách hàng", 0, 0), n("t", "user", "Kỹ thuật", 0, 0.9), n("po", "user", "PO", 1.7), n("b", "queue", "Backlog", 3.2), n("d", "server", "Nhóm làm", 4.7)],
+        [
+          s("Ai cũng giao việc thẳng cho nhóm: nhóm bị kéo về nhiều hướng.", ["s>d", "+c>d", "+t>d"], { d: "bad|quá tải", po: "off|đứng ngoài", b: "off" }),
+          s("Mọi yêu cầu đi qua PO. PO hỏi: cái nào giúp đạt mục tiêu?", ["s>po", "+c>po", "+t>po"], { po: "ok|cân nhắc", d: "off" }),
+          s("PO xếp thứ tự trong backlog, ai cũng xem được.", ["po>b thứ tự"], { po: "ok", b: "new|đã xếp" }),
+          s("Nhóm lấy từ trên xuống và tập trung làm.", ["b>d việc đầu"], { b: "ok", d: "ok|tập trung" }),
+        ], "PO là một người, không phải một hội đồng."),
+    ],
+
+    "05-po-cx/02-tim-hieu-khach-hang": [
+      ex("Từ lời kể tới thử nghiệm", "Mục tiêu: nhiều người quay lại đặt lịch hơn.",
+        [n("u", "user", "Khách hàng", 0), n("c", "doc", "Cơ hội", 1.5), n("a", "box", "Nhắc lịch", 3, -0.6), n("b", "box", "Giảm giá", 3, 0.6), n("t", "user", "20 người thử", 4.5)],
+        [
+          s("Hỏi chuyện đã xảy ra: “Lần gần nhất bạn lỡ hẹn là khi nào?”", ["u>c tôi quên mất"], { c: "new|hay quên", a: "off", b: "off", t: "off" }),
+          s("Nghĩ ra nhiều cách. Giảm giá không chữa được chuyện quên.", ["c>a", "+c>b! lệch"], { c: "ok|hay quên", a: "new", b: "off|bỏ", t: "off" }),
+          s("Nhắn tay cho 20 người trước khi viết code.", ["a>t tin nhắn"], { a: "ok", t: "new|đang thử", b: "off" }),
+          s("Họ đến đúng hẹn nhiều hơn. Giờ mới đáng làm thật.", ["t>a có ích"], { t: "ok|đến đúng hẹn", a: "ok|làm tiếp", b: "off" }),
+        ], "Thử rẻ trước, xây sau."),
+    ],
+
+    "05-po-cx/03-tam-nhin-va-okr": [
+      ex("Output chưa phải kết quả", "Nhóm vừa ra mắt tính năng nhắc lịch.",
+        [n("o", "box", "Tính năng", 0), n("c", "user", "Khách hàng", 1.6), n("b", "db", "Phòng khám", 3.2)],
+        [
+          s("Output: tính năng đã ra mắt. Chưa biết có ích hay không.", ["o>c ra mắt"], { o: "new|đã xong", c: "normal|?", b: "off" }),
+          s("Outcome: khách ít quên hẹn hơn.", [], { o: "ok", c: "ok|20% còn 10%", b: "off" }),
+          s("Impact: phòng khám đỡ mất doanh thu.", ["c>b đến khám"], { o: "ok", c: "ok|20% còn 10%", b: "ok|thu nhiều hơn" }),
+        ], "Mục tiêu nên viết ở mức outcome."),
+    ],
+
+    "05-po-cx/04-backlog-va-user-story": [
+      ex("Chia story theo lát dọc", "Story lớn: “đổi lịch hẹn”.",
+        [n("big", "box", "Đổi lịch", 0), n("a", "box", "Cùng ngày", 1.6, -0.9), n("b", "box", "Khác ngày", 1.6, 0), n("c", "box", "Khác bác sĩ", 1.6, 0.9), n("u", "user", "Bệnh nhân", 3.3)],
+        [
+          s("Làm một lần cả story: nhiều tuần sau mới có thứ để dùng.", ["big>u! chưa xong"], { big: "bad|quá to", a: "off", b: "off", c: "off" }),
+          s("Cắt thành ba lát, mỗi lát dùng được ngay.", ["big>a", "+big>b", "+big>c"], { a: "new", b: "new", c: "new" }),
+          s("Giao lát đầu sau vài ngày và nhận góp ý sớm.", ["a>u dùng được"], { a: "ok|đã giao", b: "normal|tiếp theo", c: "normal|sau nữa", u: "ok|góp ý" }),
+        ], "Cắt theo thứ người dùng làm được, đừng cắt theo tầng kỹ thuật."),
+    ],
+
+    "05-po-cx/05-uu-tien-viec": [
+      ex("Chấm RICE cho ba ý tưởng", "Ý tưởng hào nhoáng chưa chắc đứng đầu.",
+        [n("a", "tank", "Nhắc lịch", 0), n("b", "tank", "Chế độ tối", 1.6), n("c", "tank", "Trợ lý AI", 3.2)],
+        [
+          s("Chỉ nhìn số người chạm tới: chế độ tối cao nhất.", [], { a: "normal|4000|0.8", b: "ok|5000|1", c: "normal|3000|0.6" }),
+          s("Nhân thêm tác động và độ chắc chắn: thứ tự đổi hẳn.", [], { a: "ok|6400|1", b: "normal|1000|0.16", c: "normal|4500|0.7" }),
+          s("Chia cho công sức: nhắc lịch vượt xa phần còn lại.", [], { a: "ok|3200|1", b: "warn|1000|0.31", c: "warn|750|0.23" }),
+        ], "Điểm số giúp bàn bạc rõ hơn, người quyết vẫn là bạn."),
+    ],
+
+    "05-po-cx/06-do-luong-san-pham": [
+      ex("Xô thủng", "Mỗi tháng đổ tiền quảng cáo để có khách mới.",
+        [n("q", "box", "Quảng cáo", 0), n("x", "tank", "Khách đang dùng", 1.6), n("o", "ext", "Rời bỏ", 3.2)],
+        [
+          s("Quảng cáo mang về 1.000 khách mới.", ["q>x 1.000"], { x: "ok|1.000|0.8" }),
+          s("Nhưng 800 người bỏ đi sau một tháng.", ["x>o 800"], { x: "bad|200|0.16", o: "bad|800" }),
+          s("Sửa chỗ làm khách bỏ đi trước.", ["x>o 300"], { x: "ok|700|0.56", o: "warn|300", q: "off|tạm dừng" }),
+          s("Giờ quảng cáo mới đáng tiền.", ["q>x 1.000"], { q: "ok", x: "ok|đầy dần|0.95" }),
+        ], "Sửa retention trước khi mua thêm khách."),
+    ],
+
+    "05-po-cx/07-cx-la-gi": [
+      ex("App tốt, trải nghiệm vẫn tệ", "Một khách hàng đi qua bốn bộ phận.",
+        [n("u", "user", "Khách", 0), n("a", "laptop", "App", 1.5, -0.9), n("g", "server", "Giao hàng", 2.4, 0), n("h", "user", "Tổng đài", 1.5, 0.9)],
+        [
+          s("Đặt hàng trên app rất mượt. PO của app hài lòng.", ["u>a đặt hàng"], { u: "ok|vui", a: "ok|5 sao" }),
+          s("Hàng giao trễ ba ngày, không ai báo.", ["g>u! trễ"], { u: "warn|lo", a: "ok|5 sao", g: "bad|trễ" }),
+          s("Gọi tổng đài phải chờ 40 phút.", ["u>h! chờ 40 phút"], { u: "bad|bỏ đi", a: "ok|5 sao", g: "bad|trễ", h: "bad|nghẽn" }),
+          s("Người làm CX nhìn cả hành trình: báo trễ sớm thì khách khỏi phải gọi.", ["g>u báo trước"], { u: "ok|thông cảm", a: "ok", g: "ok|chủ động", h: "ok|bớt cuộc gọi" }),
+        ], "Khách nhớ cả hành trình, không nhớ riêng app."),
+    ],
+
+    "05-po-cx/08-ban-do-hanh-trinh": [
+      ex("Tìm chỗ đau nhất", "Một lần đi khám của bệnh nhân mới. Mức nước là cảm xúc.",
+        [n("a", "tank", "Đặt lịch", 0), n("b", "tank", "Chờ khám", 1.5), n("c", "tank", "Khám", 3), n("d", "tank", "Về nhà", 4.5)],
+        [
+          s("Đặt lịch nhanh, khách thấy nhẹ nhõm.", ["a>b"], { a: "ok|nhẹ nhõm|0.8", b: "off", c: "off", d: "off" }),
+          s("Ngồi chờ 50 phút, không biết bao giờ tới lượt.", ["b>c"], { a: "ok|nhẹ nhõm|0.8", b: "bad|bực bội|0.15", c: "off", d: "off" }),
+          s("Bác sĩ tận tình, nhưng về nhà lại quên cách uống thuốc.", ["c>d"], { a: "ok|nhẹ nhõm|0.8", b: "bad|bực bội|0.15", c: "ok|yên tâm|0.9", d: "warn|hoang mang|0.4" }),
+          s("Sửa chỗ thấp nhất trước: báo giờ dự kiến tới lượt.", [], { a: "ok|nhẹ nhõm|0.8", b: "new|biết chờ|0.6", c: "ok|yên tâm|0.9", d: "warn|hoang mang|0.4" }),
+        ], "Đừng làm đẹp thêm chỗ đã ổn."),
+      ex("Nhìn xuống hậu trường", "Vì sao khách phải chờ 50 phút?",
+        [n("k", "layer", "Quy định xếp ca", 0, 0, "", 0), n("h", "layer", "Y tá, hồ sơ", 0, 0, "", 1.7), n("t", "layer", "Lễ tân", 0, 0, "", 3.4), n("u", "layer", "Khách hàng", 0, 0, "", 5.1)],
+        [
+          s("Khách bực ở lớp trên cùng.", [], { u: "bad", t: "off", h: "off", k: "off" }),
+          s("Lễ tân làm đúng việc, hồ sơ cũng sẵn sàng.", [], { u: "bad", t: "ok", h: "ok", k: "off" }),
+          s("Gốc rễ ở lớp dưới cùng: hai bệnh nhân bị xếp cùng một giờ.", [], { u: "bad", t: "ok", h: "ok", k: "warn" }),
+          s("Sửa quy định xếp ca thì lớp trên cùng tự hết.", [], { u: "ok", t: "ok", h: "ok", k: "new" }),
+        ], "Chỗ khách kêu ít khi là chỗ cần sửa."),
+    ],
+
+    "05-po-cx/09-nps-csat-ces": [
+      ex("Tính NPS từ 10 câu trả lời", "“Bạn có giới thiệu chúng tôi không?”",
+        [n("d", "tank", "0 đến 6", 0), n("p", "tank", "7 đến 8", 1.5), n("g", "tank", "9 đến 10", 3), n("r", "box", "NPS", 4.5)],
+        [
+          s("Chia 10 người theo điểm họ cho.", [], { d: "bad|2 người|0.2", p: "warn|3 người|0.3", g: "ok|5 người|0.5", r: "off" }),
+          s("Lấy 50% người ủng hộ trừ 20% người không hài lòng.", ["g>r +50", "d>r -20"], { d: "bad|20%|0.2", p: "off|không tính", g: "ok|50%|0.5", r: "new|30" }),
+          s("Gọi lại cho hai người không hài lòng và sửa vấn đề của họ.", [], { d: "new|gọi lại|0.2", p: "warn|3 người|0.3", g: "ok|5 người|0.5", r: "ok|30" }),
+        ], "Con số chỉ là khởi đầu, việc gọi lại mới tạo ra thay đổi."),
+      ex("Khép vòng phản hồi", "Mười khách cùng than một lỗi.",
+        [n("u", "user", "Khách", 0), n("cx", "user", "Nhóm CX", 1.5), n("po", "user", "PO", 3), n("app", "server", "Sản phẩm", 4.5)],
+        [
+          s("Khách góp ý nhưng không ai trả lời.", ["u>cx! im lặng"], { u: "bad|thất vọng", cx: "off", po: "off", app: "off" }),
+          s("Vòng trong: gọi lại và giúp từng người.", ["u>cx góp ý", "cx>u gọi lại"], { u: "ok|được giúp", cx: "ok", po: "off", app: "off" }),
+          s("Vòng ngoài: gom lỗi lặp lại, chuyển cho PO sửa tận gốc.", ["cx>po 10 lần", "po>app sửa"], { cx: "ok", po: "ok|ưu tiên", app: "new|đã sửa" }),
+          s("Báo lại cho khách rằng góp ý của họ đã thành thay đổi.", ["cx>u đã sửa"], { u: "ok|tin tưởng", cx: "ok", po: "ok", app: "ok" }),
+        ], "Hỏi mà không làm gì còn tệ hơn không hỏi."),
+    ],
+
+    "05-po-cx/10-chien-luoc-va-van-hoa-cx": [
+      ex("Nói chuyện ROI với lãnh đạo", "Xin 80 triệu để sửa quy trình chờ.",
+        [n("c", "user", "Bạn", 0), n("x", "box", "Trải nghiệm", 1.5), n("h", "user", "Hành vi khách", 3), n("m", "db", "Doanh thu", 4.5), n("l", "user", "Lãnh đạo", 2.2, 1.2)],
+        [
+          s("“Khách sẽ vui hơn” chưa đủ để được duyệt.", ["c>l! khách vui hơn"], { l: "warn|chưa rõ", x: "off", h: "off", m: "off" }),
+          s("Nối thành chuỗi: bớt chờ thì ít người bỏ đi hơn.", ["c>x bớt chờ", "x>h ở lại"], { x: "new", h: "new|thêm 200 khách", m: "off" }),
+          s("200 khách, mỗi người 1 triệu một năm: giữ được 200 triệu.", ["h>m 200 triệu"], { x: "ok", h: "ok|thêm 200 khách", m: "ok|+200 triệu" }),
+          s("Trình bày chuỗi đó kèm giả định, xin thử ở một chi nhánh.", ["c>l ROI 150%"], { l: "ok|đồng ý thử", x: "ok", h: "ok", m: "ok|+200 triệu" }),
+        ], "Luôn nói rõ số nào là giả định."),
+    ],
+
+    "05-po-cx/11-lo-trinh-po-len-cx": [
+      ex("Phạm vi rộng dần", "Mỗi chặng thêm một lớp, lớp cũ vẫn dùng.",
+        [n("a", "layer", "Backlog, phỏng vấn", 0, 0, "", 0), n("b", "layer", "Chiến lược, nhiều nhóm", 0, 0, "", 1.7), n("c", "layer", "Cả hành trình", 0, 0, "", 3.4), n("d", "layer", "Văn hóa, ROI", 0, 0, "", 5.1)],
+        [
+          s("PO: làm tốt một sản phẩm, chứng minh bằng một con số.", [], { a: "new", b: "off", c: "off", d: "off" }),
+          s("PO cấp cao: dẫn một mục tiêu đi qua nhiều nhóm.", [], { a: "ok", b: "new", c: "off", d: "off" }),
+          s("Bắt đầu làm CX: sửa vấn đề nằm ngoài sản phẩm của mình.", [], { a: "ok", b: "ok", c: "new", d: "off" }),
+          s("Phụ trách CX: thay đổi cách cả công ty nghĩ về khách hàng.", [], { a: "ok", b: "ok", c: "ok", d: "new" }),
+        ], "Tập làm việc của chặng sau ngay khi còn ở chặng trước."),
+    ],
   };
 })();
